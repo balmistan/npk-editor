@@ -2,78 +2,12 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 
-const DB_NAME = 'AppEditorDB';
-const STORE_NAME = 'versionen';
+import {
+  saveVersion,
+  loadLatestVersion
+} from './database/versionDatabase';
 
-function openDatabase() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
-
-    request.onupgradeneeded = () => {
-      const db = request.result;
-
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, {
-          keyPath: 'id',
-          autoIncrement: true
-        });
-      }
-    };
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function saveVersion(fileName, data) {
-  const db = await openDatabase();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, 'readwrite');
-
-    transaction.objectStore(STORE_NAME).add({
-      fileName,
-      data,
-      updatedAt: new Date().toISOString()
-    });
-
-    transaction.oncomplete = () => {
-      db.close();
-      resolve();
-    };
-
-    transaction.onerror = () => {
-      db.close();
-      reject(transaction.error);
-    };
-  });
-}
-
-async function loadLatestVersion() {
-  const db = await openDatabase();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, 'readonly');
-    const request = transaction.objectStore(STORE_NAME).openCursor(null, 'prev');
-
-    request.onsuccess = () => {
-      const cursor = request.result;
-
-      if (cursor) {
-        resolve(cursor.value);
-      } else {
-        resolve(null);
-      }
-
-      db.close();
-    };
-
-    request.onerror = () => {
-      db.close();
-      reject(request.error);
-    };
-  });
-}
+import { readJsonFile } from './services/jsonService';
 
 function App() {
   const [fileName, setFileName] = useState('');
@@ -102,8 +36,7 @@ function App() {
     if (!file) return;
 
     try {
-      const text = await file.text();
-      const json = JSON.parse(text);
+      const json = await readJsonFile(file);
 
       await saveVersion(file.name, json);
 
