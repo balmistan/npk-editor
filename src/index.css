@@ -1,8 +1,18 @@
+* {
+  box-sizing: border-box;
+}
 
 :root {
-  font-family: Arial, sans-serif;
-  color: #222;
-  background: #f5f6f8;
+  font-family: Inter, Arial, sans-serif;
+  color: #1f2937;
+  background: #f3f5f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  min-width: 320px;
+  background: #f3f5f8;
 }
 
 body {
@@ -10,4 +20,3 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
-

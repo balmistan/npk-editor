@@ -1,85 +1,527 @@
-
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import './App.css';
 
-import {
-  saveVersion,
-  loadLatestVersion
-} from './database/versionDatabase';
-
+import { saveVersion, loadLatestVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 
+const DAYS = [
+  { label: 'Montag', key: 'montagtabelle' },
+  { label: 'Dienstag', key: 'dienstagtabelle' },
+  { label: 'Mittwoch', key: 'mittwochtabelle' },
+  { label: 'Donnerstag', key: 'donnerstagtabelle' },
+  { label: 'Freitag', key: 'freitagtabelle' },
+  { label: 'Samstag', key: 'samstagtabelle' },
+  { label: 'Sonntag', key: 'sonntagtabelle' },
+];
+
+const COLORS = ['blue', 'green', 'orange', 'violet', 'black'];
+
+function cloneData(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function isInfoRow(row) {
+  if (!Array.isArray(row)) return false;
+
+  // Attualmente le righe INFO sono strutturate come:
+  // [["INFO FREITAG TABELLA 1 : F2"]]
+  if (
+    row.length === 1 &&
+    Array.isArray(row[0]) &&
+    row[0].length === 1 &&
+    typeof row[0][0] === 'string' &&
+    row[0][0].startsWith('INFO ')
+  ) {
+    return true;
+  }
+
+  // Compatibilità anche con una possibile variante non annidata.
+  return row.length === 1 &&
+    typeof row[0] === 'string' &&
+    row[0].startsWith('INFO ');
+}
+
+function getInfoText(row) {
+  if (!Array.isArray(row)) return '';
+  const value = Array.isArray(row[0]) ? row[0][0] : row[0];
+  if (typeof value !== 'string') return '';
+  return value.includes(':') ? value.split(':').pop().trim() : value;
+}
+
+function normalizeNpkData(source) {
+  const data = cloneData(source);
+
+  for (const day of DAYS) {
+    const tables = data?.[day.key];
+    if (!Array.isArray(tables)) continue;
+
+    tables.forEach((table) => {
+      if (!Array.isArray(table)) return;
+
+      table.forEach((row) => {
+        if (!Array.isArray(row) || isInfoRow(row) || row.length < 5) return;
+
+        // Indice 3: identificativo turno. Indice 4: codice attività.
+        row[3] = String(row[3] ?? '');
+        row[4] = String(row[4] ?? '');
+      });
+    });
+  }
+
+  return data;
+}
+
+function validateNpkData(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('Die JSON-Wurzel muss ein Objekt sein.');
+  }
+
+  const hasDay = DAYS.some(day => Array.isArray(data[day.key]));
+  if (!hasDay) {
+    throw new Error('Keine gültigen Tages-Tabellen gefunden.');
+  }
+}
+
 function App() {
-  const [fileName, setFileName] = useState('');
   const [data, setData] = useState(null);
-  const [status, setStatus] = useState('Daten werden geladen ...');
+  const [fileName, setFileName] = useState('');
+  const [status, setStatus] = useState('Bitte eine Daten.json-Datei laden.');
+  const [selectedDay, setSelectedDay] = useState('montagtabelle');
+  const [selectedTable, setSelectedTable] = useState(0);
+  const [selectedRow, setSelectedRow] = useState(null);
+  const [editorText, setEditorText] = useState('');
+  const [showJsonEditor, setShowJsonEditor] = useState(false);
 
   useEffect(() => {
     loadLatestVersion()
       .then(version => {
-        if (version) {
-          setFileName(version.fileName);
-          setData(version.data);
-          setStatus('Gespeicherte Daten geladen.');
-        } else {
-          setStatus('Keine gespeicherten Daten vorhanden.');
+        if (!version) {
+          setStatus('Keine lokal gespeicherten Daten vorhanden.');
+          return;
         }
+
+        const normalized = normalizeNpkData(version.data);
+        setData(normalized);
+        setFileName(version.fileName || 'Daten.json');
+        setEditorText(JSON.stringify(normalized, null, 2));
+        setStatus('Letzter lokaler Datenstand wurde geladen.');
       })
-      .catch(() => {
-        setStatus('Datenbank konnte nicht geöffnet werden.');
+      .catch(error => {
+        console.error(error);
+        setStatus('Lokaler Speicher konnte nicht geöffnet werden.');
       });
   }, []);
 
+  const availableDays = useMemo(
+    () => DAYS.filter(day => Array.isArray(data?.[day.key])),
+    [data]
+  );
+
+  const tables = data?.[selectedDay] ?? [];
+  const currentTable = tables[selectedTable] ?? [];
+
+  const activities = useMemo(() => {
+    return currentTable
+      .map((row, index) => ({ row, index }))
+      .filter(item => Array.isArray(item.row) && !isInfoRow(item.row) && item.row.length >= 5);
+  }, [currentTable]);
+
+  const infoRow = currentTable.find(isInfoRow);
+
+  const selectedActivity = selectedRow === null
+    ? null
+    : activities.find(item => item.index === selectedRow) ?? null;
+
+  useEffect(() => {
+    if (!data || availableDays.length === 0) return;
+
+    if (!availableDays.some(day => day.key === selectedDay)) {
+      setSelectedDay(availableDays[0].key);
+      setSelectedTable(0);
+      setSelectedRow(null);
+    }
+  }, [data, availableDays, selectedDay]);
+
+  useEffect(() => {
+    if (selectedTable >= tables.length) {
+      setSelectedTable(0);
+      setSelectedRow(null);
+    }
+  }, [selectedTable, tables.length]);
+
+  function updateJsonText(nextData) {
+    setEditorText(JSON.stringify(nextData, null, 2));
+  }
+
   async function handleFileChange(event) {
     const file = event.target.files?.[0];
-
     if (!file) return;
 
     try {
-      const json = await readJsonFile(file);
+      const parsed = await readJsonFile(file);
+      validateNpkData(parsed);
+      const normalized = normalizeNpkData(parsed);
 
-      await saveVersion(file.name, json);
+      await saveVersion(file.name, normalized);
 
+      setData(normalized);
       setFileName(file.name);
-      setData(json);
-      setStatus('JSON-Datei erfolgreich gespeichert!');
+      setSelectedDay(DAYS.find(day => Array.isArray(normalized[day.key]))?.key ?? 'montagtabelle');
+      setSelectedTable(0);
+      setSelectedRow(null);
+      updateJsonText(normalized);
+      setStatus('JSON-Datei geladen und lokal gespeichert.');
     } catch (error) {
       console.error(error);
-      setStatus('Fehler beim Laden oder Speichern der Datei.');
+      setStatus(`Fehler beim Laden: ${error.message || 'Ungültige JSON-Datei.'}`);
     }
 
     event.target.value = '';
   }
 
+  function handleDayChange(event) {
+    setSelectedDay(event.target.value);
+    setSelectedTable(0);
+    setSelectedRow(null);
+  }
+
+  function handleTableChange(event) {
+    setSelectedTable(Number(event.target.value));
+    setSelectedRow(null);
+  }
+
+  function updateSelectedActivity(fieldIndex, value) {
+    if (!selectedActivity || !data) return;
+
+    const nextData = cloneData(data);
+    const row = nextData[selectedDay][selectedTable][selectedActivity.index];
+
+    if (fieldIndex === 2) {
+      row[2] = [value.time, value.color];
+    } else {
+      row[fieldIndex] = value;
+    }
+
+    if (fieldIndex === 3 || fieldIndex === 4) {
+      row[fieldIndex] = String(value);
+    }
+
+    setData(nextData);
+    updateJsonText(nextData);
+    setStatus('Änderung übernommen. Bitte lokal speichern.');
+  }
+
+  async function handleSave() {
+    if (!data) return;
+
+    try {
+      const normalized = normalizeNpkData(data);
+      await saveVersion(fileName || 'Daten.json', normalized);
+      setData(normalized);
+      updateJsonText(normalized);
+      setStatus('Änderungen wurden als neue lokale Version gespeichert.');
+    } catch (error) {
+      console.error(error);
+      setStatus('Fehler beim Speichern im lokalen Speicher.');
+    }
+  }
+
+  function handleJsonSave() {
+    try {
+      const parsed = JSON.parse(editorText);
+      validateNpkData(parsed);
+      const normalized = normalizeNpkData(parsed);
+
+      setData(normalized);
+      updateJsonText(normalized);
+      setSelectedRow(null);
+      setSelectedTable(0);
+      setStatus('JSON geprüft und in den Editor übernommen. Bitte lokal speichern.');
+    } catch (error) {
+      setStatus(`JSON-Fehler: ${error.message || 'Bitte Inhalt überprüfen.'}`);
+    }
+  }
+
+  function handleDownload() {
+    if (!data) return;
+
+    try {
+      const normalized = normalizeNpkData(data);
+      const blob = new Blob(
+        [JSON.stringify(normalized, null, 2)],
+        { type: 'application/json;charset=utf-8' }
+      );
+      const url = URL.createObjectURL(blob);
+      const originalName = (fileName || 'Daten.json').replace(/\.json$/i, '');
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = `${originalName}_bearbeitet.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      // Ritarda la revoca per consentire al browser di avviare il download.
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus('JSON-Datei wurde zum Download vorbereitet.');
+    } catch (error) {
+      console.error(error);
+      setStatus('Fehler beim Erstellen des JSON-Downloads.');
+    }
+  }
+
   return (
     <main className="app">
-      <header className="header">
-        <h1>App Editor</h1>
-        <p>Daten verwalten und bearbeiten</p>
+      <header className="app-header">
+        <div>
+          <p className="eyebrow">BALMISTAN</p>
+          <h1>App Editor</h1>
+          <p className="subtitle">Wochen- und Schichtplanung bearbeiten</p>
+        </div>
+        <div className="header-actions">
+          <label className="button button-primary upload-button">
+            Daten.json laden
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={handleFileChange}
+              hidden
+            />
+          </label>
+        </div>
       </header>
 
-      <section className="upload-section">
-        <h2>Daten laden</h2>
+      <div className="status-bar" role="status">{status}</div>
 
-        <label className="upload-button">
-          JSON-Datei auswählen
-          <input
-            type="file"
-            accept=".json,application/json"
-            onChange={handleFileChange}
-            hidden
-          />
-        </label>
+      {data && (
+        <>
+          <section className="toolbar panel">
+            <div className="field">
+              <label htmlFor="day-select">Wochentag</label>
+              <select id="day-select" value={selectedDay} onChange={handleDayChange}>
+                {availableDays.map(day => (
+                  <option key={day.key} value={day.key}>{day.label}</option>
+                ))}
+              </select>
+            </div>
 
-        {fileName && (
-          <p className="file-name">
-            Datei: {fileName}
-          </p>
-        )}
+            <div className="field">
+              <label htmlFor="table-select">Tabelle</label>
+              <select id="table-select" value={selectedTable} onChange={handleTableChange}>
+                {tables.map((_, index) => (
+                  <option key={index} value={index}>Tabelle {index + 1}</option>
+                ))}
+              </select>
+            </div>
 
-        <p>{status}</p>
-      </section>
+            <div className="file-indicator">
+              <span className="muted-label">Datei</span>
+              <strong>{fileName}</strong>
+            </div>
+          </section>
+
+          <section className="panel activity-panel">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">{availableDays.find(day => day.key === selectedDay)?.label}</p>
+                <h2>Aktivitäten – Tabelle {selectedTable + 1}</h2>
+              </div>
+              <span className="count-badge">{activities.length} Aktivitäten</span>
+            </div>
+
+            {infoRow && (
+              <div className="info-row">
+                <span className="info-label">Schichtinformation</span>
+                <strong>{getInfoText(infoRow)}</strong>
+              </div>
+            )}
+
+            <div className="table-scroll">
+              <table className="activity-table">
+                <thead>
+                  <tr>
+                    <th>Ort</th>
+                    <th>Aktivität</th>
+                    <th>Uhrzeit</th>
+                    <th>Farbe</th>
+                    <th>Schicht</th>
+                    <th>Code</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {activities.map(({ row, index }) => (
+                    <tr
+                      key={index}
+                      className={selectedRow === index ? 'selected' : ''}
+                      onClick={() => setSelectedRow(index)}
+                      tabIndex={0}
+                      onKeyDown={event => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          setSelectedRow(index);
+                        }
+                      }}
+                    >
+                      <td>{row[0] || '–'}</td>
+                      <td className="activity-name">{row[1]}</td>
+                      <td className="nowrap">{Array.isArray(row[2]) ? row[2][0] : '–'}</td>
+                      <td>
+                        <span className={`color-dot color-${String(row[2]?.[1] || '').toLowerCase()}`} />
+                        {row[2]?.[1] || '–'}
+                      </td>
+                      <td>{String(row[3] ?? '')}</td>
+                      <td>{String(row[4] ?? '')}</td>
+                    </tr>
+                  ))}
+                  {activities.length === 0 && (
+                    <tr><td colSpan="6" className="empty-state">Keine Aktivitäten in dieser Tabelle.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="panel edit-panel">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">BEARBEITUNG</p>
+                <h2>Aktivität ändern</h2>
+              </div>
+              {selectedActivity && <span className="selected-indicator">Zeile ausgewählt</span>}
+            </div>
+
+            {!selectedActivity ? (
+              <p className="empty-editor">Wähle oben eine Aktivität aus, um sie hier zu bearbeiten.</p>
+            ) : (
+              <ActivityEditor
+                key={`${selectedDay}-${selectedTable}-${selectedActivity.index}`}
+                row={selectedActivity.row}
+                onChange={updateSelectedActivity}
+              />
+            )}
+          </section>
+
+          <section className="bottom-actions">
+            <button className="button button-secondary" onClick={() => setShowJsonEditor(value => !value)}>
+              {showJsonEditor ? 'JSON-Editor schließen' : 'JSON-Editor anzeigen'}
+            </button>
+            <div className="primary-actions">
+              <button className="button button-secondary" onClick={handleDownload}>
+                JSON herunterladen
+              </button>
+              <button className="button button-primary" onClick={handleSave}>
+                Lokal speichern
+              </button>
+            </div>
+          </section>
+
+          {showJsonEditor && (
+            <section className="panel json-panel">
+              <div className="section-heading">
+                <div>
+                  <p className="eyebrow">ERWEITERT</p>
+                  <h2>JSON direkt bearbeiten</h2>
+                </div>
+              </div>
+              <textarea
+                className="json-editor"
+                value={editorText}
+                onChange={event => setEditorText(event.target.value)}
+                spellCheck={false}
+                aria-label="JSON-Daten bearbeiten"
+              />
+              <button className="button button-secondary" onClick={handleJsonSave}>
+                JSON prüfen und übernehmen
+              </button>
+            </section>
+          )}
+        </>
+      )}
+
+      {!data && (
+        <section className="welcome-panel panel">
+          <div className="welcome-icon">NPK</div>
+          <h2>Planungsdaten laden</h2>
+          <p>Lade deine lokale <strong>Daten.json</strong>-Datei, um die Wochen- und Schichtplanung zu bearbeiten.</p>
+          <label className="button button-primary upload-button">
+            JSON-Datei auswählen
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={handleFileChange}
+              hidden
+            />
+          </label>
+        </section>
+      )}
     </main>
+  );
+}
+
+function ActivityEditor({ row, onChange }) {
+  const time = Array.isArray(row[2]) ? row[2][0] ?? '' : '';
+  const color = Array.isArray(row[2]) ? row[2][1] ?? '' : '';
+
+  return (
+    <div className="edit-grid">
+      <div className="field">
+        <label htmlFor="edit-location">Ort / Bereich</label>
+        <input
+          id="edit-location"
+          value={row[0] ?? ''}
+          onChange={event => onChange(0, event.target.value)}
+        />
+      </div>
+
+      <div className="field field-wide">
+        <label htmlFor="edit-description">Aktivität / Beschreibung</label>
+        <input
+          id="edit-description"
+          value={row[1] ?? ''}
+          onChange={event => onChange(1, event.target.value)}
+        />
+      </div>
+
+      <div className="field">
+        <label htmlFor="edit-time">Uhrzeit</label>
+        <input
+          id="edit-time"
+          value={time}
+          placeholder="06:00-07:00"
+          onChange={event => onChange(2, { time: event.target.value, color })}
+        />
+      </div>
+
+      <div className="field">
+        <label htmlFor="edit-color">Farbe</label>
+        <select
+          id="edit-color"
+          value={color}
+          onChange={event => onChange(2, { time, color: event.target.value })}
+        >
+          {!COLORS.includes(color) && color && <option value={color}>{color}</option>}
+          {COLORS.map(option => <option key={option} value={option}>{option}</option>)}
+        </select>
+      </div>
+
+      <div className="field">
+        <label htmlFor="edit-shift">Schicht (immer Text)</label>
+        <input
+          id="edit-shift"
+          value={String(row[3] ?? '')}
+          onChange={event => onChange(3, event.target.value)}
+        />
+      </div>
+
+      <div className="field">
+        <label htmlFor="edit-code">Tätigkeitscode (immer Text)</label>
+        <input
+          id="edit-code"
+          value={String(row[4] ?? '')}
+          onChange={event => onChange(4, event.target.value)}
+        />
+      </div>
+    </div>
   );
 }
 
