@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import CodeMirror from '@uiw/react-codemirror';
+import { json } from '@codemirror/lang-json';
 import './App.css';
 
 import { saveVersion, loadLatestVersion } from './database/versionDatabase';
@@ -454,13 +456,25 @@ function App() {
                   <h2>JSON direkt bearbeiten</h2>
                 </div>
               </div>
-              <textarea
-                className="json-editor"
-                value={editorText}
-                onChange={event => setEditorText(event.target.value)}
-                spellCheck={false}
-                aria-label="JSON-Daten bearbeiten"
-              />
+              <div className="json-editor">
+                <CodeMirror
+                  value={editorText}
+                  height="420px"
+                  extensions={[json()]}
+                  onChange={value => setEditorText(value)}
+                  basicSetup={{
+                    lineNumbers: true,
+                    foldGutter: true,
+                    highlightActiveLine: true,
+                    bracketMatching: true,
+                    closeBrackets: true,
+                    autocompletion: true,
+                    indentOnInput: true,
+                    tabSize: 2,
+                  }}
+                  aria-label="JSON-Daten bearbeiten"
+                />
+              </div>
               <button className="button button-secondary" onClick={handleJsonSave}>
                 JSON prüfen und übernehmen
               </button>
