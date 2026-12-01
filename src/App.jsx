@@ -333,9 +333,21 @@ function App() {
           <h1>App Editor</h1>
           <p className="subtitle">JSON-Daten lokal verwalten und bearbeiten</p>
         </div>
-        <div className="header-actions">
+      </header>
+
+      <div className="status-bar" role="status">{status}</div>
+
+      <section className="panel file-actions-panel">
+        <div className="file-actions-heading">
+          <div>
+            <p className="eyebrow">DATEIVERWALTUNG</p>
+            <h2>Datei öffnen</h2>
+            <p>Wähle eine eigene JSON-Datei oder lade die Beispieldaten.</p>
+          </div>
+        </div>
+        <div className="file-actions">
           <label className="button button-primary upload-button">
-            Eigene JSON-Datei öffnen
+            JSON-Datei auswählen
             <input
               type="file"
               accept=".json,application/json"
@@ -343,10 +355,11 @@ function App() {
               hidden
             />
           </label>
+          <button className="button button-example" onClick={handleExampleLoad}>
+            Beispieldaten laden
+          </button>
         </div>
-      </header>
-
-      <div className="status-bar" role="status">{status}</div>
+      </section>
 
       {savedVersions.length > 0 && (
         <section className="panel versions-panel">
@@ -548,19 +561,7 @@ function App() {
         <section className="welcome-panel panel">
           <div className="welcome-icon">JSON</div>
           <h2>Planungsdaten laden</h2>
-          <p>Lade eine eigene JSON-Datei oder öffne die Beispieldaten, um den Editor auszuprobieren.</p>
-          <label className="button button-primary upload-button">
-            JSON-Datei auswählen
-            <input
-              type="file"
-              accept=".json,application/json"
-              onChange={handleFileChange}
-              hidden
-            />
-          </label>
-          <button className="button button-secondary" onClick={handleExampleLoad}>
-            Beispieldaten laden – Logistikzentrum Dresden
-          </button>
+          <p>Nutze oben die Dateiverwaltung, um eine eigene JSON-Datei zu öffnen oder die Beispieldaten auszuprobieren.</p>
         </section>
       )}
     </main>
