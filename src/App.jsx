@@ -103,7 +103,7 @@ function App() {
 
         const normalized = normalizePlanData(version.data);
         setData(normalized);
-        setFileName(version.fileName || 'Daten.json');
+        setFileName(version.fileName || 'daten.json');
         setEditorText(JSON.stringify(normalized, null, 2));
         setStatus('Letzter lokaler Datenstand wurde geladen.');
       })
@@ -236,7 +236,7 @@ function App() {
 
     try {
       const normalized = normalizePlanData(data);
-      await saveVersion(fileName || 'Daten.json', normalized);
+      await saveVersion(fileName || 'daten.json', normalized);
       setData(normalized);
       updateJsonText(normalized);
       setStatus('Änderungen wurden als neue lokale Version gespeichert.');
@@ -272,7 +272,7 @@ function App() {
         { type: 'application/json;charset=utf-8' }
       );
       const url = URL.createObjectURL(blob);
-      const originalName = (fileName || 'Daten.json').replace(/\.json$/i, '');
+      const originalName = (fileName || 'daten.json').replace(/\.json$/i, '');
       const link = document.createElement('a');
 
       link.href = url;
@@ -471,7 +471,7 @@ function App() {
 
       {!data && (
         <section className="welcome-panel panel">
-          <div className="welcome-icon">NPK</div>
+          <div className="welcome-icon">JSON</div>
           <h2>Planungsdaten laden</h2>
           <p>Lade eine eigene JSON-Datei oder öffne die Beispieldaten, um den Editor auszuprobieren.</p>
           <label className="button button-primary upload-button">
