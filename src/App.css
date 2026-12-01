@@ -109,7 +109,7 @@ textarea {
 
 .field input:focus,
 .field select:focus,
-.json-editor:focus {
+.json-editor .cm-editor.cm-focused {
   border-color: #3977a8;
   box-shadow: 0 0 0 3px rgba(57, 119, 168, .12);
 }
@@ -341,19 +341,37 @@ textarea {
 }
 
 .json-editor {
-  display: block;
   width: 100%;
-  min-height: 360px;
-  padding: 14px;
   margin-bottom: 14px;
+  overflow: hidden;
   border: 1px solid #cfd7e2;
   border-radius: 8px;
-  background: #111827;
-  color: #e5e7eb;
+  background: #fff;
+}
+
+.json-editor .cm-editor {
+  min-height: 360px;
+  font-size: 13px;
+}
+
+.json-editor .cm-editor.cm-focused {
+  outline: none;
+  border-color: #3977a8;
+  box-shadow: 0 0 0 3px rgba(57, 119, 168, .12);
+}
+
+.json-editor .cm-scroller {
+  min-height: 360px;
+  max-height: 70vh;
+  overflow: auto;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.55;
-  resize: vertical;
+  line-height: 1.6;
+}
+
+.json-editor .cm-gutters {
+  border-right: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #94a3b8;
 }
 
 .welcome-panel {
