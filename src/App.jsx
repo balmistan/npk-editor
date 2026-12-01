@@ -3,7 +3,7 @@ import CodeMirror from '@uiw/react-codemirror';
 import { json } from '@codemirror/lang-json';
 import './App.css';
 
-import { saveVersion, loadLatestVersion } from './database/versionDatabase';
+import { saveVersion, loadLatestVersion, loadVersions, loadVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 import lagerData from './data/lager.json';
 
@@ -94,10 +94,13 @@ function App() {
   const [selectedRow, setSelectedRow] = useState(null);
   const [editorText, setEditorText] = useState('');
   const [showJsonEditor, setShowJsonEditor] = useState(false);
+  const [savedVersions, setSavedVersions] = useState([]);
 
   useEffect(() => {
-    loadLatestVersion()
-      .then(version => {
+    Promise.all([loadLatestVersion(), loadVersions()])
+      .then(([version, versions]) => {
+        setSavedVersions(versions);
+
         if (!version) {
           setStatus('Keine lokal gespeicherten Daten vorhanden.');
           return;
@@ -156,12 +159,40 @@ function App() {
     setEditorText(JSON.stringify(nextData, null, 2));
   }
 
+  async function refreshSavedVersions() {
+    setSavedVersions(await loadVersions());
+  }
+
+  async function handleOpenVersion(id) {
+    try {
+      const version = await loadVersion(id);
+      if (!version) {
+        setStatus('Diese lokale Version wurde nicht gefunden.');
+        return;
+      }
+
+      const normalized = normalizePlanData(version.data);
+      setData(normalized);
+      setFileName(version.fileName || 'daten.json');
+      setSelectedDay(DAYS.find(day => Array.isArray(normalized[day.key]))?.key ?? 'montagtabelle');
+      setSelectedTable(0);
+      setSelectedRow(null);
+      updateJsonText(normalized);
+      setShowJsonEditor(false);
+      setStatus(`Lokale Version „${version.fileName}“ wurde geöffnet.`);
+    } catch (error) {
+      console.error(error);
+      setStatus('Die lokale Version konnte nicht geöffnet werden.');
+    }
+  }
+
 
   async function handleExampleLoad() {
     try {
       const normalized = normalizePlanData(lagerData);
       validatePlanData(normalized);
       await saveVersion('lager-beispiel.json', normalized);
+      await refreshSavedVersions();
       setData(normalized);
       setFileName('lager-beispiel.json');
       setSelectedDay('montagtabelle');
@@ -185,6 +216,7 @@ function App() {
       const normalized = normalizePlanData(parsed);
 
       await saveVersion(file.name, normalized);
+      await refreshSavedVersions();
 
       setData(normalized);
       setFileName(file.name);
@@ -239,6 +271,7 @@ function App() {
     try {
       const normalized = normalizePlanData(data);
       await saveVersion(fileName || 'daten.json', normalized);
+      await refreshSavedVersions();
       setData(normalized);
       updateJsonText(normalized);
       setStatus('Änderungen wurden als neue lokale Version gespeichert.');
@@ -314,6 +347,34 @@ function App() {
       </header>
 
       <div className="status-bar" role="status">{status}</div>
+
+      {savedVersions.length > 0 && (
+        <section className="panel versions-panel">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">LOKALER SPEICHER</p>
+              <h2>Meine Dateien</h2>
+            </div>
+            <span className="count-badge">{savedVersions.length} Versionen</span>
+          </div>
+          <div className="versions-list">
+            {savedVersions.map(version => (
+              <div className="version-item" key={version.id}>
+                <div className="version-details">
+                  <strong>{version.fileName || 'daten.json'}</strong>
+                  <span>{version.updatedAt ? new Date(version.updatedAt).toLocaleString('de-DE') : 'Datum unbekannt'}</span>
+                </div>
+                <button
+                  className="button button-secondary"
+                  onClick={() => handleOpenVersion(version.id)}
+                >
+                  Öffnen
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="privacy-panel" aria-labelledby="privacy-title">
         <div>
