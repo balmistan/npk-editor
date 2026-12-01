@@ -3,6 +3,7 @@ import './App.css';
 
 import { saveVersion, loadLatestVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
+import lagerData from './data/lager.json';
 
 const DAYS = [
   { label: 'Montag', key: 'montagtabelle' },
@@ -48,7 +49,7 @@ function getInfoText(row) {
   return value.includes(':') ? value.split(':').pop().trim() : value;
 }
 
-function normalizeNpkData(source) {
+function normalizePlanData(source) {
   const data = cloneData(source);
 
   for (const day of DAYS) {
@@ -71,7 +72,7 @@ function normalizeNpkData(source) {
   return data;
 }
 
-function validateNpkData(data) {
+function validatePlanData(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     throw new Error('Die JSON-Wurzel muss ein Objekt sein.');
   }
@@ -85,7 +86,7 @@ function validateNpkData(data) {
 function App() {
   const [data, setData] = useState(null);
   const [fileName, setFileName] = useState('');
-  const [status, setStatus] = useState('Bitte eine Daten.json-Datei laden.');
+  const [status, setStatus] = useState('Bitte eine JSON-Datei laden oder die Beispieldaten öffnen.');
   const [selectedDay, setSelectedDay] = useState('montagtabelle');
   const [selectedTable, setSelectedTable] = useState(0);
   const [selectedRow, setSelectedRow] = useState(null);
@@ -100,7 +101,7 @@ function App() {
           return;
         }
 
-        const normalized = normalizeNpkData(version.data);
+        const normalized = normalizePlanData(version.data);
         setData(normalized);
         setFileName(version.fileName || 'Daten.json');
         setEditorText(JSON.stringify(normalized, null, 2));
@@ -153,14 +154,33 @@ function App() {
     setEditorText(JSON.stringify(nextData, null, 2));
   }
 
+
+  async function handleExampleLoad() {
+    try {
+      const normalized = normalizePlanData(lagerData);
+      validatePlanData(normalized);
+      await saveVersion('lager-beispiel.json', normalized);
+      setData(normalized);
+      setFileName('lager-beispiel.json');
+      setSelectedDay('montagtabelle');
+      setSelectedTable(0);
+      setSelectedRow(null);
+      updateJsonText(normalized);
+      setStatus('Beispieldaten geladen und lokal gespeichert.');
+    } catch (error) {
+      console.error(error);
+      setStatus('Beispieldaten konnten nicht geladen werden.');
+    }
+  }
+
   async function handleFileChange(event) {
     const file = event.target.files?.[0];
     if (!file) return;
 
     try {
       const parsed = await readJsonFile(file);
-      validateNpkData(parsed);
-      const normalized = normalizeNpkData(parsed);
+      validatePlanData(parsed);
+      const normalized = normalizePlanData(parsed);
 
       await saveVersion(file.name, normalized);
 
@@ -215,7 +235,7 @@ function App() {
     if (!data) return;
 
     try {
-      const normalized = normalizeNpkData(data);
+      const normalized = normalizePlanData(data);
       await saveVersion(fileName || 'Daten.json', normalized);
       setData(normalized);
       updateJsonText(normalized);
@@ -229,8 +249,8 @@ function App() {
   function handleJsonSave() {
     try {
       const parsed = JSON.parse(editorText);
-      validateNpkData(parsed);
-      const normalized = normalizeNpkData(parsed);
+      validatePlanData(parsed);
+      const normalized = normalizePlanData(parsed);
 
       setData(normalized);
       updateJsonText(normalized);
@@ -246,7 +266,7 @@ function App() {
     if (!data) return;
 
     try {
-      const normalized = normalizeNpkData(data);
+      const normalized = normalizePlanData(data);
       const blob = new Blob(
         [JSON.stringify(normalized, null, 2)],
         { type: 'application/json;charset=utf-8' }
@@ -276,11 +296,11 @@ function App() {
         <div>
           <p className="eyebrow">BALMISTAN</p>
           <h1>App Editor</h1>
-          <p className="subtitle">Wochen- und Schichtplanung bearbeiten</p>
+          <p className="subtitle">JSON-Daten lokal verwalten und bearbeiten</p>
         </div>
         <div className="header-actions">
           <label className="button button-primary upload-button">
-            Daten.json laden
+            Eigene JSON-Datei öffnen
             <input
               type="file"
               accept=".json,application/json"
@@ -292,6 +312,17 @@ function App() {
       </header>
 
       <div className="status-bar" role="status">{status}</div>
+
+      <section className="privacy-panel" aria-labelledby="privacy-title">
+        <div>
+          <p className="eyebrow">DATENSCHUTZ</p>
+          <h2 id="privacy-title">Deine Daten bleiben lokal</h2>
+          <p>Deine JSON-Dateien werden direkt in deinem Browser verarbeitet. Die Anwendung überträgt die ausgewählten JSON-Dateien nicht an einen App-Server. Gespeicherte Versionen liegen im lokalen Browserspeicher (IndexedDB).</p>
+          <p><strong>Wichtiger Hinweis:</strong> Wenn du Browserdaten bzw. Website-Daten löschst, können gespeicherte Daten und Versionen verloren gehen. Bei einem Browser- oder Gerätewechsel werden sie nicht automatisch übertragen.</p>
+          <p>Bitte lade wichtige Änderungen regelmäßig über <strong>„JSON herunterladen“</strong> herunter und bewahre eine Sicherungskopie auf.</p>
+        </div>
+      </section>
+
 
       {data && (
         <>
@@ -442,7 +473,7 @@ function App() {
         <section className="welcome-panel panel">
           <div className="welcome-icon">NPK</div>
           <h2>Planungsdaten laden</h2>
-          <p>Lade deine lokale <strong>Daten.json</strong>-Datei, um die Wochen- und Schichtplanung zu bearbeiten.</p>
+          <p>Lade eine eigene JSON-Datei oder öffne die Beispieldaten, um den Editor auszuprobieren.</p>
           <label className="button button-primary upload-button">
             JSON-Datei auswählen
             <input
@@ -452,6 +483,9 @@ function App() {
               hidden
             />
           </label>
+          <button className="button button-secondary" onClick={handleExampleLoad}>
+            Beispieldaten laden – Logistikzentrum Dresden
+          </button>
         </section>
       )}
     </main>
