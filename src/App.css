@@ -508,3 +508,49 @@ textarea {
 @media (max-width: 460px) {
   .privacy-panel { padding: 15px; }
 }
+
+
+.versions-panel {
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.versions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.version-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid #e5eaf0;
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+
+.version-details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.version-details strong {
+  overflow-wrap: anywhere;
+  color: #334155;
+  font-size: 13px;
+}
+
+.version-details span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+@media (max-width: 460px) {
+  .versions-panel { padding: 15px; }
+  .version-item { align-items: flex-start; }
+}
