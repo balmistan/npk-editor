@@ -681,7 +681,8 @@ textarea {
 
 
 /* Selettore tabelle: la scelta viene applicata subito, senza pulsante "Fertig". */
-.table-picker {
+.table-picker,
+.day-picker {
   position: relative;
 }
 
