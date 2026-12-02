@@ -22,6 +22,13 @@ function npkSinglePagePlugin() {
   return {
     name: 'npk-single-page',
     enforce: 'pre',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sw.js',
+        source: readFileSync(resolve(process.cwd(), 'sw.js'), 'utf8'),
+      })
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
