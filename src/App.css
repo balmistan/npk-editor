@@ -680,7 +680,7 @@ textarea {
 }
 
 
-/* Selettore tabelle: la scelta viene applicata subito, senza pulsante "Fertig". */
+/* Table and day selectors apply each choice immediately without a confirmation button. */
 .table-picker,
 .day-picker {
   position: relative;
