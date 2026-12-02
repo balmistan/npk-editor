@@ -632,9 +632,9 @@ function validateData(data) {
     }
 
     for (const [code, info] of Object.entries(data.zielbild ?? {})) {
-        if (!isPlainObject(info)) {
+        if (typeof info !== "string" && !isPlainObject(info)) {
             throw new Error(
-                `Der Zielbild-Eintrag "${code}" muss ein Objekt sein.`
+                `Der Zielbild-Eintrag "${code}" muss eine Zeichenkette oder ein Objekt sein.`
             );
         }
     }
@@ -940,25 +940,29 @@ function showTargetInfo(code) {
     const modalText = document.getElementById("modalText");
     modalText.replaceChildren();
 
-    addModalParagraph(
-        modalText,
-        `(${code}) ${info.be1}`,
-        "code-title"
-    );
+    if (typeof info === "string") {
+        addModalParagraph(modalText, `(${code}) ${info}`, "code-title");
+    } else {
+        addModalParagraph(
+            modalText,
+            `(${code}) ${info.be1 ?? ""}`,
+            "code-title"
+        );
 
-    addModalParagraph(
-        modalText,
-        info.be2,
-        "beschreibung-title"
-    );
+        addModalParagraph(
+            modalText,
+            info.be2 ?? "",
+            "beschreibung-title"
+        );
 
-    addModalParagraph(modalText, info.be3, "");
+        addModalParagraph(modalText, info.be3 ?? "", "");
 
-    addModalParagraph(
-        modalText,
-        info.be4,
-        "beschreibung-title"
-    );
+        addModalParagraph(
+            modalText,
+            info.be4 ?? "",
+            "beschreibung-title"
+        );
+    }
 
     document.getElementById("codeModal").style.display = "block";
 }
