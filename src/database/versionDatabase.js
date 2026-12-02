@@ -92,6 +92,31 @@ export async function loadVersions() {
   });
 }
 
+
+export async function deleteVersion(id) {
+  const db = await openDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE_NAME, 'readwrite');
+    transaction.objectStore(STORE_NAME).delete(Number(id));
+
+    transaction.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+
+    transaction.onerror = () => {
+      db.close();
+      reject(transaction.error);
+    };
+
+    transaction.onabort = () => {
+      db.close();
+      reject(transaction.error || new Error('Die Löschung wurde abgebrochen.'));
+    };
+  });
+}
+
 export async function loadVersion(id) {
   const db = await openDatabase();
 
