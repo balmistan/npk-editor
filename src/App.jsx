@@ -343,17 +343,21 @@ function App() {
       );
       const url = URL.createObjectURL(blob);
       const originalName = (fileName || 'daten.json').replace(/\.json$/i, '');
+      const versionSuffix = currentVersionId
+        ? `_v${currentVersionId}${hasUnsavedChanges ? '_ungespeichert' : ''}`
+        : '_ungespeichert';
+      const downloadName = `${originalName}${versionSuffix}.json`;
       const link = document.createElement('a');
 
       link.href = url;
-      link.download = `${originalName}_bearbeitet.json`;
+      link.download = downloadName;
       document.body.appendChild(link);
       link.click();
       link.remove();
 
       // Ritarda la revoca per consentire al browser di avviare il download.
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setStatus('JSON-Datei wurde zum Download vorbereitet.');
+      setStatus(`Download vorbereitet: ${downloadName}${hasUnsavedChanges ? ' (enthält nicht gespeicherte Änderungen)' : ''}.`);
     } catch (error) {
       console.error(error);
       setStatus('Fehler beim Erstellen des JSON-Downloads.');
