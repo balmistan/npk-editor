@@ -8,7 +8,7 @@ export default function DaySelector({ availableDays, selectedDay, onChange }) {
         type="button"
         className="table-picker-trigger"
         aria-labelledby="day-select-label"
-        aria-expanded={undefined}
+        aria-expanded={onChange.isOpen}
         onClick={onChange.toggle}
       >
         <span>{selectedLabel}</span>
