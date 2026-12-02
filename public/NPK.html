@@ -495,6 +495,7 @@ td[data-code] {
 
         <div id="optionsDropdown" hidden>
             <button type="button" id="openJsonButton">Datei öffnen</button>
+            <button type="button" id="editJsonButton">Datei bearbeiten</button>
         </div>
 
         <input
@@ -1021,6 +1022,18 @@ document
             .setAttribute("aria-expanded", "false");
 
         document.getElementById("dateiAuswahl").click();
+    });
+
+document
+    .getElementById("editJsonButton")
+    .addEventListener("click", () => {
+        document.getElementById("optionsDropdown").hidden = true;
+
+        document
+            .getElementById("optionsMenuButton")
+            .setAttribute("aria-expanded", "false");
+
+        window.location.href = "./?from=npk";
     });
 
 document
