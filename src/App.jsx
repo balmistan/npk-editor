@@ -531,7 +531,7 @@ function App() {
             <div className="section-heading">
               <div>
                 <p className="eyebrow">{availableDays.find(day => day.key === selectedDay)?.label}</p>
-                <h2>Aktivitäten – Tabelle {selectedTable + 1}</h2>
+                <h2>Tabelle {selectedTable + 1}{infoRow ? `: ${getInfoText(infoRow)}` : ''}</h2>
               </div>
               <span className="count-badge">{activities.length} Aktivitäten</span>
             </div>
