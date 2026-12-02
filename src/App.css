@@ -571,6 +571,26 @@ textarea {
   font-size: 11px;
 }
 
+/* Keep version actions aligned regardless of filename length. */
+.version-item {
+  align-items: flex-start;
+}
+
+.version-details {
+  flex: 1;
+}
+
+.version-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.version-actions .button {
+  white-space: nowrap;
+}
+
 @media (max-width: 760px) {
   .app {
     padding: 20px 13px 40px;
