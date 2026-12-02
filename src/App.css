@@ -775,43 +775,22 @@ body {
   box-shadow: 0 1px 3px rgba(30, 20, 45, .08);
 }
 
-.main-navigation {
+.editor-page-actions {
   display: flex;
-  gap: 8px;
-  padding: 5px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
   margin: 0 0 18px;
   border-radius: 18px;
   background: #eee7f4;
 }
 
-.navigation-tab {
-  min-height: 44px;
-  flex: 1;
-  padding: 10px 18px;
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
-  color: #49454f;
-  cursor: pointer;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.navigation-tab.active {
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
-  box-shadow: 0 1px 2px rgba(30, 20, 45, .10);
-}
-
-.navigation-tab:disabled {
-  cursor: not-allowed;
-  opacity: .45;
-}
-
-.navigation-tab:focus-visible {
-  outline: 3px solid rgba(103, 80, 164, .3);
-  outline-offset: 2px;
+.page-label {
+  color: #494052;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
 }
 
 .button-primary {
@@ -842,21 +821,6 @@ body {
 
 .button-example:hover {
   background: #cce6d6;
-}
-
-.viewer-panel {
-  overflow: hidden;
-  padding: 0;
-  margin-bottom: 20px;
-}
-
-.npk-viewer-frame {
-  display: block;
-  width: 100%;
-  height: min(78vh, 900px);
-  min-height: 620px;
-  border: 0;
-  background: #ffffff;
 }
 
 @media (max-width: 600px) {
