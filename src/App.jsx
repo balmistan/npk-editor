@@ -19,6 +19,18 @@ const DAYS = [
 
 const COLORS = ['blue', 'green', 'orange', 'violet', 'black'];
 
+const COLOR_LABELS = {
+  blue: 'Blau',
+  green: 'Grün',
+  orange: 'Orange',
+  violet: 'Violett',
+  black: 'Schwarz',
+};
+
+function getColorLabel(color) {
+  return COLOR_LABELS[String(color ?? '').toLowerCase()] ?? color ?? '–';
+}
+
 function cloneData(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -562,7 +574,7 @@ function App() {
                       <td className="nowrap">{Array.isArray(row[2]) ? row[2][0] : '–'}</td>
                       <td>
                         <span className={`color-dot color-${String(row[2]?.[1] || '').toLowerCase()}`} />
-                        {row[2]?.[1] || '–'}
+                        {getColorLabel(row[2]?.[1])}
                       </td>
                       <td>{String(row[3] ?? '')}</td>
                       <td>{String(row[4] ?? '')}</td>
@@ -709,7 +721,7 @@ function ActivityEditor({ row, onChange }) {
           onChange={event => onChange(2, { time, color: event.target.value })}
         >
           {!COLORS.includes(color) && color && <option value={color}>{color}</option>}
-          {COLORS.map(option => <option key={option} value={option}>{option}</option>)}
+          {COLORS.map(option => <option key={option} value={option}>{getColorLabel(option)}</option>)}
         </select>
       </div>
 
