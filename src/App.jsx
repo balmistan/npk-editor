@@ -42,7 +42,7 @@ function cloneData(value) {
 function isInfoRow(row) {
   if (!Array.isArray(row)) return false;
 
-  // Attualmente le righe INFO sono strutturate come:
+  // INFO rows currently use the following structure:
   // [["INFO FREITAG TABELLA 1 : F2"]]
   if (
     row.length === 1 &&
@@ -54,7 +54,7 @@ function isInfoRow(row) {
     return true;
   }
 
-  // Compatibilità anche con una possibile variante non annidata.
+  // Also support a possible non-nested variant.
   return row.length === 1 &&
     typeof row[0] === 'string' &&
     row[0].startsWith('INFO ');
@@ -87,7 +87,7 @@ function normalizePlanData(source) {
       table.forEach((row) => {
         if (!Array.isArray(row) || isInfoRow(row) || row.length < 5) return;
 
-        // Indice 3: identificativo turno. Indice 4: codice attività.
+        // Index 3 stores the shift identifier. Index 4 stores the activity code.
         row[3] = String(row[3] ?? '');
         row[4] = String(row[4] ?? '');
       });
@@ -122,6 +122,8 @@ function App() {
   const [savedVersions, setSavedVersions] = useState([]);
   const [currentVersionId, setCurrentVersionId] = useState(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [activeView, setActiveView] = useState('editor');
+  const [viewerKey, setViewerKey] = useState(0);
 
   useEffect(() => {
     Promise.all([loadLatestVersion(), loadVersions()])
@@ -389,6 +391,24 @@ function App() {
     }
   }
 
+  function handleShowViewer() {
+    if (!data) return;
+
+    try {
+      window.localStorage.setItem('npkDatenV1', JSON.stringify(data));
+      setViewerKey(value => value + 1);
+      setActiveView('viewer');
+      setStatus('Die aktuellen Daten wurden an den NPK-Viewer übergeben.');
+    } catch (error) {
+      console.error(error);
+      setStatus('Die Daten konnten nicht an den NPK-Viewer übergeben werden.');
+    }
+  }
+
+  function handleShowEditor() {
+    setActiveView('editor');
+  }
+
   function handleDownload() {
     if (!data) return;
 
@@ -412,7 +432,7 @@ function App() {
       link.click();
       link.remove();
 
-      // Ritarda la revoca per consentire al browser di avviare il download.
+      // Delay revocation so the browser can start the download.
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setStatus(`Download vorbereitet: ${downloadName}${hasUnsavedChanges ? ' (enthält nicht gespeicherte Änderungen)' : ''}.`);
     } catch (error) {
@@ -430,6 +450,26 @@ function App() {
           <p className="subtitle">JSON-Daten lokal verwalten und bearbeiten</p>
         </div>
       </header>
+
+      <nav className="main-navigation" aria-label="Hauptnavigation">
+        <button
+          className={`navigation-tab ${activeView === 'editor' ? 'active' : ''}`}
+          type="button"
+          onClick={handleShowEditor}
+          aria-current={activeView === 'editor' ? 'page' : undefined}
+        >
+          Bearbeiten
+        </button>
+        <button
+          className={`navigation-tab ${activeView === 'viewer' ? 'active' : ''}`}
+          type="button"
+          onClick={handleShowViewer}
+          disabled={!data}
+          aria-current={activeView === 'viewer' ? 'page' : undefined}
+        >
+          Visualisieren
+        </button>
+      </nav>
 
       <div className="status-bar" role="status">{status}</div>
 
@@ -509,7 +549,18 @@ function App() {
       </section>
 
 
-      {data && (
+      {data && activeView === 'viewer' && (
+        <section className="panel viewer-panel">
+          <iframe
+            key={viewerKey}
+            className="npk-viewer-frame"
+            src="/NPK.html"
+            title="NPK-Wochenplan"
+          />
+        </section>
+      )}
+
+      {data && activeView === 'editor' && (
         <>
           <section className="toolbar panel">
             <DaySelector
