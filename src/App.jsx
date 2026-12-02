@@ -122,16 +122,41 @@ function App() {
   const [savedVersions, setSavedVersions] = useState([]);
   const [currentVersionId, setCurrentVersionId] = useState(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-  const [activeView, setActiveView] = useState('editor');
-  const [viewerKey, setViewerKey] = useState(0);
 
   useEffect(() => {
+    let openedFromViewer = false;
+
+    if (new URLSearchParams(window.location.search).get('from') === 'npk') {
+      try {
+        const savedData = window.localStorage.getItem('npkDatenV1');
+
+        if (savedData) {
+          const parsed = JSON.parse(savedData);
+          validatePlanData(parsed);
+
+          const normalized = normalizePlanData(parsed);
+          setData(normalized);
+          setFileName('npk-daten.json');
+          setCurrentVersionId(null);
+          setHasUnsavedChanges(false);
+          setEditorText(JSON.stringify(normalized, null, 2));
+          setStatus('Die Daten aus dem NPK-Viewer wurden geöffnet.');
+          openedFromViewer = true;
+        }
+      } catch (error) {
+        console.error(error);
+        setStatus('Die Daten aus dem NPK-Viewer konnten nicht gelesen werden.');
+      }
+    }
+
     Promise.all([loadLatestVersion(), loadVersions()])
       .then(([version, versions]) => {
         setSavedVersions(versions);
 
-        if (!version) {
-          setStatus('Keine lokal gespeicherten Daten vorhanden.');
+        if (openedFromViewer || !version) {
+          if (!openedFromViewer) {
+            setStatus('Keine lokal gespeicherten Daten vorhanden.');
+          }
           return;
         }
 
@@ -145,7 +170,9 @@ function App() {
       })
       .catch(error => {
         console.error(error);
-        setStatus('Lokaler Speicher konnte nicht geöffnet werden.');
+        if (!openedFromViewer) {
+          setStatus('Lokaler Speicher konnte nicht geöffnet werden.');
+        }
       });
   }, []);
 
@@ -391,22 +418,16 @@ function App() {
     }
   }
 
-  function handleShowViewer() {
+  function handleOpenViewer() {
     if (!data) return;
 
     try {
       window.localStorage.setItem('npkDatenV1', JSON.stringify(data));
-      setViewerKey(value => value + 1);
-      setActiveView('viewer');
-      setStatus('Die aktuellen Daten wurden an den NPK-Viewer übergeben.');
+      window.location.href = './NPK.html';
     } catch (error) {
       console.error(error);
       setStatus('Die Daten konnten nicht an den NPK-Viewer übergeben werden.');
     }
-  }
-
-  function handleShowEditor() {
-    setActiveView('editor');
   }
 
   function handleDownload() {
@@ -451,25 +472,17 @@ function App() {
         </div>
       </header>
 
-      <nav className="main-navigation" aria-label="Hauptnavigation">
+      <div className="editor-page-actions">
+        <span className="page-label">BEARBEITEN</span>
         <button
-          className={`navigation-tab ${activeView === 'editor' ? 'active' : ''}`}
+          className="button button-secondary"
           type="button"
-          onClick={handleShowEditor}
-          aria-current={activeView === 'editor' ? 'page' : undefined}
-        >
-          Bearbeiten
-        </button>
-        <button
-          className={`navigation-tab ${activeView === 'viewer' ? 'active' : ''}`}
-          type="button"
-          onClick={handleShowViewer}
+          onClick={handleOpenViewer}
           disabled={!data}
-          aria-current={activeView === 'viewer' ? 'page' : undefined}
         >
           Visualisieren
         </button>
-      </nav>
+      </div>
 
       <div className="status-bar" role="status">{status}</div>
 
@@ -549,18 +562,7 @@ function App() {
       </section>
 
 
-      {data && activeView === 'viewer' && (
-        <section className="panel viewer-panel">
-          <iframe
-            key={viewerKey}
-            className="npk-viewer-frame"
-            src="/NPK.html"
-            title="NPK-Wochenplan"
-          />
-        </section>
-      )}
-
-      {data && activeView === 'editor' && (
+      {data && (
         <>
           <section className="toolbar panel">
             <DaySelector
