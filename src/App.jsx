@@ -60,7 +60,8 @@ function getInfoText(row) {
   if (!Array.isArray(row)) return '';
   const value = Array.isArray(row[0]) ? row[0][0] : row[0];
   if (typeof value !== 'string') return '';
-  return value.includes(':') ? value.split(':').pop().trim() : value;
+  const colonIndex = value.indexOf(':');
+  return colonIndex >= 0 ? value.slice(colonIndex + 1).trim() : value;
 }
 
 function normalizePlanData(source) {
@@ -511,9 +512,15 @@ function App() {
             <div className="field">
               <label htmlFor="table-select">Tabelle</label>
               <select id="table-select" value={selectedTable} onChange={handleTableChange}>
-                {tables.map((_, index) => (
-                  <option key={index} value={index}>Tabelle {index + 1}</option>
-                ))}
+                {tables.map((table, index) => {
+                  const descriptionRow = Array.isArray(table) ? table.find(isInfoRow) : null;
+                  const description = getInfoText(descriptionRow);
+                  return (
+                    <option key={index} value={index}>
+                      Tabelle {index + 1}{description ? `: ${description}` : ''}
+                    </option>
+                  );
+                })}
               </select>
             </div>
 
