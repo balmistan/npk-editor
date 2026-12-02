@@ -95,6 +95,8 @@ function App() {
   const [editorText, setEditorText] = useState('');
   const [showJsonEditor, setShowJsonEditor] = useState(false);
   const [savedVersions, setSavedVersions] = useState([]);
+  const [currentVersionId, setCurrentVersionId] = useState(null);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   useEffect(() => {
     Promise.all([loadLatestVersion(), loadVersions()])
@@ -109,8 +111,10 @@ function App() {
         const normalized = normalizePlanData(version.data);
         setData(normalized);
         setFileName(version.fileName || 'daten.json');
+        setCurrentVersionId(version.id);
+        setHasUnsavedChanges(false);
         setEditorText(JSON.stringify(normalized, null, 2));
-        setStatus('Letzter lokaler Datenstand wurde geladen.');
+        setStatus(`Letzte lokale Version #${version.id} wurde geladen.`);
       })
       .catch(error => {
         console.error(error);
@@ -174,12 +178,14 @@ function App() {
       const normalized = normalizePlanData(version.data);
       setData(normalized);
       setFileName(version.fileName || 'daten.json');
+      setCurrentVersionId(version.id);
+      setHasUnsavedChanges(false);
       setSelectedDay(DAYS.find(day => Array.isArray(normalized[day.key]))?.key ?? 'montagtabelle');
       setSelectedTable(0);
       setSelectedRow(null);
       updateJsonText(normalized);
       setShowJsonEditor(false);
-      setStatus(`Lokale Version „${version.fileName}“ wurde geöffnet.`);
+      setStatus(`Version #${version.id} – „${version.fileName || 'daten.json'}“ wurde geöffnet.`);
     } catch (error) {
       console.error(error);
       setStatus('Die lokale Version konnte nicht geöffnet werden.');
@@ -206,15 +212,17 @@ function App() {
     try {
       const normalized = normalizePlanData(lagerData);
       validatePlanData(normalized);
-      await saveVersion('lager-beispiel.json', normalized);
+      const versionId = await saveVersion('lager-beispiel.json', normalized);
       await refreshSavedVersions();
       setData(normalized);
       setFileName('lager-beispiel.json');
+      setCurrentVersionId(versionId);
+      setHasUnsavedChanges(false);
       setSelectedDay('montagtabelle');
       setSelectedTable(0);
       setSelectedRow(null);
       updateJsonText(normalized);
-      setStatus('Beispieldaten geladen und lokal gespeichert.');
+      setStatus(`Beispieldaten wurden als Version #${versionId} erfolgreich gespeichert.`);
     } catch (error) {
       console.error(error);
       setStatus('Beispieldaten konnten nicht geladen werden.');
@@ -230,16 +238,18 @@ function App() {
       validatePlanData(parsed);
       const normalized = normalizePlanData(parsed);
 
-      await saveVersion(file.name, normalized);
+      const versionId = await saveVersion(file.name, normalized);
       await refreshSavedVersions();
 
       setData(normalized);
       setFileName(file.name);
+      setCurrentVersionId(versionId);
+      setHasUnsavedChanges(false);
       setSelectedDay(DAYS.find(day => Array.isArray(normalized[day.key]))?.key ?? 'montagtabelle');
       setSelectedTable(0);
       setSelectedRow(null);
       updateJsonText(normalized);
-      setStatus('JSON-Datei geladen und lokal gespeichert.');
+      setStatus(`„${file.name}“ wurde als Version #${versionId} erfolgreich gespeichert.`);
     } catch (error) {
       console.error(error);
       setStatus(`Fehler beim Laden: ${error.message || 'Ungültige JSON-Datei.'}`);
@@ -277,7 +287,8 @@ function App() {
 
     setData(nextData);
     updateJsonText(nextData);
-    setStatus('Änderung übernommen. Bitte lokal speichern.');
+    setHasUnsavedChanges(true);
+    setStatus('Änderung übernommen. Noch nicht gespeichert.');
   }
 
   async function handleSave() {
@@ -285,11 +296,13 @@ function App() {
 
     try {
       const normalized = normalizePlanData(data);
-      await saveVersion(fileName || 'daten.json', normalized);
+      const versionId = await saveVersion(fileName || 'daten.json', normalized);
       await refreshSavedVersions();
       setData(normalized);
+      setCurrentVersionId(versionId);
+      setHasUnsavedChanges(false);
       updateJsonText(normalized);
-      setStatus('Änderungen wurden als neue lokale Version gespeichert.');
+      setStatus(`✓ Erfolgreich gespeichert: ${fileName || 'daten.json'} – Version #${versionId}.`);
     } catch (error) {
       console.error(error);
       setStatus('Fehler beim Speichern im lokalen Speicher.');
@@ -306,7 +319,8 @@ function App() {
       updateJsonText(normalized);
       setSelectedRow(null);
       setSelectedTable(0);
-      setStatus('JSON geprüft und in den Editor übernommen. Bitte lokal speichern.');
+      setHasUnsavedChanges(true);
+      setStatus('JSON geprüft und übernommen. Noch nicht lokal gespeichert.');
     } catch (error) {
       setStatus(`JSON-Fehler: ${error.message || 'Bitte Inhalt überprüfen.'}`);
     }
@@ -389,8 +403,13 @@ function App() {
             {savedVersions.map(version => (
               <div className="version-item" key={version.id}>
                 <div className="version-details">
-                  <strong>{version.fileName || 'daten.json'}</strong>
+                  <strong>{version.fileName || 'daten.json'} – Version #{version.id}</strong>
                   <span>{version.updatedAt ? new Date(version.updatedAt).toLocaleString('de-DE') : 'Datum unbekannt'}</span>
+                  {currentVersionId === version.id && (
+                    <span className="current-version-label">
+                      {hasUnsavedChanges ? 'Geöffnet – Änderungen noch nicht gespeichert' : 'Aktuell geöffnet'}
+                    </span>
+                  )}
                 </div>
                 <div className="version-actions">
                   <button
@@ -447,6 +466,10 @@ function App() {
             <div className="file-indicator">
               <span className="muted-label">Datei</span>
               <strong>{fileName}</strong>
+              <span className="version-state">
+                {currentVersionId ? `Version #${currentVersionId}` : 'Noch nicht gespeichert'}
+                {hasUnsavedChanges ? ' · Änderungen nicht gespeichert' : ''}
+              </span>
             </div>
           </section>
 
