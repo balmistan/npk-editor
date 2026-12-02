@@ -200,7 +200,13 @@ function App() {
     try {
       await deleteVersion(id);
       await refreshSavedVersions();
-      setStatus(`Die gespeicherte Version „${fileName || 'daten.json'}“ wurde gelöscht. Die aktuell geöffneten Daten bleiben unverändert.`);
+
+      if (Number(id) === Number(currentVersionId)) {
+        setCurrentVersionId(null);
+        setHasUnsavedChanges(true);
+      }
+
+      setStatus(`Die gespeicherte Version „${fileName || 'daten.json'}“ wurde gelöscht. Die aktuell geöffneten Daten bleiben unverändert und sind jetzt nicht gespeichert.`);
     } catch (error) {
       console.error(error);
       setStatus('Die gespeicherte Version konnte nicht gelöscht werden.');
