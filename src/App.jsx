@@ -1,3 +1,7 @@
+import DaySelector from './components/DaySelector';
+import TableSelector from './components/TableSelector';
+import ActivityTable from './components/ActivityTable';
+import ActivityEditor from './components/ActivityEditor';
 import { useEffect, useMemo, useState } from 'react';
 import CodeMirror from '@uiw/react-codemirror';
 import { json } from '@codemirror/lang-json';
@@ -508,74 +512,35 @@ function App() {
       {data && (
         <>
           <section className="toolbar panel">
-            <div className="field day-picker">
-              <label id="day-select-label">Wochentag</label>
-              <button
-                type="button"
-                className="table-picker-trigger"
-                aria-labelledby="day-select-label"
-                aria-expanded={showDayMenu}
-                onClick={() => setShowDayMenu(value => !value)}
-              >
-                <span>{availableDays.find(day => day.key === selectedDay)?.label ?? 'Wochentag wählen'}</span>
-                <span className="table-picker-arrow" aria-hidden="true">▾</span>
-              </button>
-              {showDayMenu && (
-                <div className="table-picker-menu" role="listbox" aria-label="Wochentag auswählen">
-                  {availableDays.map(day => (
-                    <button
-                      type="button"
-                      key={day.key}
-                      className={`table-picker-option ${selectedDay === day.key ? 'active' : ''}`}
-                      role="option"
-                      aria-selected={selectedDay === day.key}
-                      onClick={() => {
-                        setSelectedDay(day.key);
-                        setSelectedTable(0);
-                        setSelectedRow(null);
-                        setShowDayMenu(false);
-                      }}
-                    >
-                      {day.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <DaySelector
+              availableDays={availableDays}
+              selectedDay={selectedDay}
+              onChange={{
+                isOpen: showDayMenu,
+                toggle: () => setShowDayMenu(value => !value),
+                select: dayKey => {
+                  setSelectedDay(dayKey);
+                  setSelectedTable(0);
+                  setSelectedRow(null);
+                  setShowDayMenu(false);
+                },
+              }}
+            />
 
-            <div className="field table-picker">
-              <label id="table-select-label">Tabelle</label>
-              <button
-                type="button"
-                className="table-picker-trigger"
-                aria-labelledby="table-select-label"
-                aria-expanded={showTableMenu}
-                onClick={() => setShowTableMenu(value => !value)}
-              >
-                <span>{getTableLabel(tables[selectedTable], selectedTable)}</span>
-                <span className="table-picker-arrow" aria-hidden="true">▾</span>
-              </button>
-              {showTableMenu && (
-                <div className="table-picker-menu" role="listbox" aria-label="Tabelle auswählen">
-                  {tables.map((table, index) => (
-                    <button
-                      type="button"
-                      key={index}
-                      className={`table-picker-option ${selectedTable === index ? 'active' : ''}`}
-                      role="option"
-                      aria-selected={selectedTable === index}
-                      onClick={() => {
-                        setSelectedTable(index);
-                        setSelectedRow(null);
-                        setShowTableMenu(false);
-                      }}
-                    >
-                      {getTableLabel(table, index)}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <TableSelector
+              tables={tables}
+              selectedTable={selectedTable}
+              getTableLabel={getTableLabel}
+              onChange={{
+                isOpen: showTableMenu,
+                toggle: () => setShowTableMenu(value => !value),
+                select: index => {
+                  setSelectedTable(index);
+                  setSelectedRow(null);
+                  setShowTableMenu(false);
+                },
+              }}
+            />
 
             <div className="file-indicator">
               <span className="muted-label">Datei</span>
@@ -587,66 +552,17 @@ function App() {
             </div>
           </section>
 
-          <section className="panel activity-panel">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">{availableDays.find(day => day.key === selectedDay)?.label}</p>
-                <h2>Tabelle {selectedTable + 1}{infoRow ? `: ${getInfoText(infoRow)}` : ''}</h2>
-              </div>
-              <span className="count-badge">{activities.length} Aktivitäten</span>
-            </div>
-
-            {infoRow && (
-              <div className="info-row">
-                <span className="info-label">Schichtinformation</span>
-                <strong>{getInfoText(infoRow)}</strong>
-              </div>
-            )}
-
-            <div className="table-scroll">
-              <table className="activity-table">
-                <thead>
-                  <tr>
-                    <th>Ort</th>
-                    <th>Aktivität</th>
-                    <th>Uhrzeit</th>
-                    <th>Farbe</th>
-                    <th>Schicht</th>
-                    <th>Code</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {activities.map(({ row, index }) => (
-                    <tr
-                      key={index}
-                      className={selectedRow === index ? 'selected' : ''}
-                      onClick={() => setSelectedRow(index)}
-                      tabIndex={0}
-                      onKeyDown={event => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault();
-                          setSelectedRow(index);
-                        }
-                      }}
-                    >
-                      <td>{row[0] || '–'}</td>
-                      <td className="activity-name">{row[1]}</td>
-                      <td className="nowrap">{Array.isArray(row[2]) ? row[2][0] : '–'}</td>
-                      <td>
-                        <span className={`color-dot color-${String(row[2]?.[1] || '').toLowerCase()}`} />
-                        {getColorLabel(row[2]?.[1])}
-                      </td>
-                      <td>{String(row[3] ?? '')}</td>
-                      <td>{String(row[4] ?? '')}</td>
-                    </tr>
-                  ))}
-                  {activities.length === 0 && (
-                    <tr><td colSpan="6" className="empty-state">Keine Aktivitäten in dieser Tabelle.</td></tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </section>
+          <ActivityTable
+            availableDays={availableDays}
+            selectedDay={selectedDay}
+            selectedTable={selectedTable}
+            infoRow={infoRow}
+            activities={activities}
+            selectedRow={selectedRow}
+            onSelectRow={setSelectedRow}
+            getInfoText={getInfoText}
+            getColorLabel={getColorLabel}
+          />
 
           <section className="panel edit-panel">
             <div className="section-heading">
@@ -736,73 +652,6 @@ function App() {
         </section>
       )}
     </main>
-  );
-}
-
-function ActivityEditor({ row, onChange }) {
-  const time = Array.isArray(row[2]) ? row[2][0] ?? '' : '';
-  const color = Array.isArray(row[2]) ? row[2][1] ?? '' : '';
-
-  return (
-    <div className="edit-grid">
-      <div className="field">
-        <label htmlFor="edit-location">Ort / Bereich</label>
-        <input
-          id="edit-location"
-          value={row[0] ?? ''}
-          onChange={event => onChange(0, event.target.value)}
-        />
-      </div>
-
-      <div className="field field-wide">
-        <label htmlFor="edit-description">Aktivität / Beschreibung</label>
-        <input
-          id="edit-description"
-          value={row[1] ?? ''}
-          onChange={event => onChange(1, event.target.value)}
-        />
-      </div>
-
-      <div className="field">
-        <label htmlFor="edit-time">Uhrzeit</label>
-        <input
-          id="edit-time"
-          value={time}
-          placeholder="06:00-07:00"
-          onChange={event => onChange(2, { time: event.target.value, color })}
-        />
-      </div>
-
-      <div className="field">
-        <label htmlFor="edit-color">Farbe</label>
-        <select
-          id="edit-color"
-          value={color}
-          onChange={event => onChange(2, { time, color: event.target.value })}
-        >
-          {!COLORS.includes(color) && color && <option value={color}>{color}</option>}
-          {COLORS.map(option => <option key={option} value={option}>{getColorLabel(option)}</option>)}
-        </select>
-      </div>
-
-      <div className="field">
-        <label htmlFor="edit-shift">Schicht (immer Text)</label>
-        <input
-          id="edit-shift"
-          value={String(row[3] ?? '')}
-          onChange={event => onChange(3, event.target.value)}
-        />
-      </div>
-
-      <div className="field">
-        <label htmlFor="edit-code">Tätigkeitscode (immer Text)</label>
-        <input
-          id="edit-code"
-          value={String(row[4] ?? '')}
-          onChange={event => onChange(4, event.target.value)}
-        />
-      </div>
-    </div>
   );
 }
 
