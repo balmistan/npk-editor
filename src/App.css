@@ -392,6 +392,17 @@ textarea {
   background: #f3f6fa;
 }
 
+.button-delete {
+  border-color: #e2bcbc;
+  background: #fff;
+  color: #a12c2c;
+}
+
+.button-delete:hover {
+  border-color: #c98282;
+  background: #fff4f4;
+}
+
 .button-example {
   background: #d9f2e7;
   color: #075d43;
