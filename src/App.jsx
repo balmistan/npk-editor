@@ -56,6 +56,12 @@ function isInfoRow(row) {
     row[0].startsWith('INFO ');
 }
 
+function getTableLabel(table, index) {
+  const descriptionRow = Array.isArray(table) ? table.find(isInfoRow) : null;
+  const description = getInfoText(descriptionRow);
+  return `Tabelle ${index + 1}${description ? `: ${description}` : ''}`;
+}
+
 function getInfoText(row) {
   if (!Array.isArray(row)) return '';
   const value = Array.isArray(row[0]) ? row[0][0] : row[0];
@@ -104,6 +110,7 @@ function App() {
   const [status, setStatus] = useState('Bitte eine JSON-Datei laden oder die Beispieldaten öffnen.');
   const [selectedDay, setSelectedDay] = useState('montagtabelle');
   const [selectedTable, setSelectedTable] = useState(0);
+  const [showTableMenu, setShowTableMenu] = useState(false);
   const [selectedRow, setSelectedRow] = useState(null);
   const [editorText, setEditorText] = useState('');
   const [showJsonEditor, setShowJsonEditor] = useState(false);
@@ -509,19 +516,38 @@ function App() {
               </select>
             </div>
 
-            <div className="field">
-              <label htmlFor="table-select">Tabelle</label>
-              <select id="table-select" value={selectedTable} onChange={handleTableChange}>
-                {tables.map((table, index) => {
-                  const descriptionRow = Array.isArray(table) ? table.find(isInfoRow) : null;
-                  const description = getInfoText(descriptionRow);
-                  return (
-                    <option key={index} value={index}>
-                      Tabelle {index + 1}{description ? `: ${description}` : ''}
-                    </option>
-                  );
-                })}
-              </select>
+            <div className="field table-picker">
+              <label id="table-select-label">Tabelle</label>
+              <button
+                type="button"
+                className="table-picker-trigger"
+                aria-labelledby="table-select-label"
+                aria-expanded={showTableMenu}
+                onClick={() => setShowTableMenu(value => !value)}
+              >
+                <span>{getTableLabel(tables[selectedTable], selectedTable)}</span>
+                <span className="table-picker-arrow" aria-hidden="true">▾</span>
+              </button>
+              {showTableMenu && (
+                <div className="table-picker-menu" role="listbox" aria-label="Tabelle auswählen">
+                  {tables.map((table, index) => (
+                    <button
+                      type="button"
+                      key={index}
+                      className={`table-picker-option ${selectedTable === index ? 'active' : ''}`}
+                      role="option"
+                      aria-selected={selectedTable === index}
+                      onClick={() => {
+                        setSelectedTable(index);
+                        setSelectedRow(null);
+                        setShowTableMenu(false);
+                      }}
+                    >
+                      {getTableLabel(table, index)}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="file-indicator">
