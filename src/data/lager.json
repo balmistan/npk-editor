@@ -1,426 +1,104 @@
 {
-  "bahnhof_ort": "Logistikzentrum Dresden",
+  "bahnhof_ort": "Reinigungsplan – Gebäude und Außenbereiche",
   "version": "2027",
   "montagtabelle": [
     [
-      [
-        "",
-        "Wareneingang kontrollieren",
-        [
-          "04:00-06:00",
-          "violet"
-        ],
-        "Frühschicht",
-        "101"
-      ],
-      [
-        "",
-        "Waren scannen und erfassen",
-        [
-          "06:00-08:30",
-          "blue"
-        ],
-        "Frühschicht",
-        "102"
-      ],
-      [
-        "",
-        "Lagerplätze auffüllen",
-        [
-          "08:30-12:00",
-          "green"
-        ],
-        "Frühschicht",
-        "103"
-      ]
+      ["", "Büros und Arbeitsplätze reinigen", ["05:30-07:00", "violet"], "Frühdienst", "101"],
+      ["", "Mülleimer leeren und Abfälle trennen", ["07:00-08:00", "blue"], "Frühdienst", "102"],
+      ["", "Sanitärbereiche reinigen und auffüllen", ["08:00-10:00", "green"], "Frühdienst", "103"],
+      ["", "Eingangsbereich und Fußmatten reinigen", ["10:00-11:00", "orange"], "Frühdienst", "104"]
     ],
     [
-      [
-        "",
-        "Kommissionierung",
-        [
-          "12:00-15:00",
-          "orange"
-        ],
-        "Spätschicht",
-        "104"
-      ],
-      [
-        "",
-        "Bestellungen verpacken",
-        [
-          "15:00-17:30",
-          "blue"
-        ],
-        "Spätschicht",
-        "105"
-      ],
-      [
-        "",
-        "Versand vorbereiten",
-        [
-          "17:30-20:00",
-          "green"
-        ],
-        "Spätschicht",
-        "106"
-      ]
+      ["", "Böden in Fluren und Gemeinschaftsräumen wischen", ["13:00-15:00", "orange"], "Spätdienst", "105"],
+      ["", "Kontaktflächen desinfizieren", ["15:00-16:00", "blue"], "Spätdienst", "106"],
+      ["", "Reinigungswagen auffüllen und Material prüfen", ["16:00-16:30", "green"], "Spätdienst", "107"]
     ]
   ],
   "dienstagtabelle": [
     [
-      [
-        "",
-        "Wareneingang kontrollieren",
-        [
-          "04:00-06:00",
-          "violet"
-        ],
-        "Frühschicht",
-        "101"
-      ],
-      [
-        "",
-        "Waren scannen und erfassen",
-        [
-          "06:00-08:30",
-          "blue"
-        ],
-        "Frühschicht",
-        "102"
-      ],
-      [
-        "",
-        "Lagerplätze auffüllen",
-        [
-          "08:30-12:00",
-          "green"
-        ],
-        "Frühschicht",
-        "103"
-      ]
+      ["", "Büros und Besprechungsräume reinigen", ["05:30-07:00", "violet"], "Frühdienst", "101"],
+      ["", "Mülleimer leeren und Abfälle trennen", ["07:00-08:00", "blue"], "Frühdienst", "102"],
+      ["", "Sanitärbereiche reinigen und auffüllen", ["08:00-10:00", "green"], "Frühdienst", "103"],
+      ["", "Treppenhäuser und Handläufe reinigen", ["10:00-11:30", "orange"], "Frühdienst", "108"]
     ],
     [
-      [
-        "",
-        "Kommissionierung",
-        [
-          "12:00-15:00",
-          "orange"
-        ],
-        "Spätschicht",
-        "104"
-      ],
-      [
-        "",
-        "Bestellungen verpacken",
-        [
-          "15:00-17:30",
-          "blue"
-        ],
-        "Spätschicht",
-        "105"
-      ],
-      [
-        "",
-        "Versand vorbereiten",
-        [
-          "17:30-20:00",
-          "green"
-        ],
-        "Spätschicht",
-        "106"
-      ]
+      ["", "Böden in Fluren und Gemeinschaftsräumen wischen", ["13:00-15:00", "orange"], "Spätdienst", "105"],
+      ["", "Türgriffe und häufig berührte Flächen reinigen", ["15:00-16:00", "blue"], "Spätdienst", "106"],
+      ["", "Reinigungsmaterial kontrollieren", ["16:00-16:30", "green"], "Spätdienst", "107"]
     ]
   ],
   "mittwochtabelle": [
     [
-      [
-        "",
-        "Wareneingang kontrollieren",
-        [
-          "04:00-06:00",
-          "violet"
-        ],
-        "Frühschicht",
-        "101"
-      ],
-      [
-        "",
-        "Inventur prüfen",
-        [
-          "06:00-08:30",
-          "blue"
-        ],
-        "Frühschicht",
-        "107"
-      ],
-      [
-        "",
-        "Lagerplätze auffüllen",
-        [
-          "08:30-12:00",
-          "green"
-        ],
-        "Frühschicht",
-        "103"
-      ]
+      ["", "Büros und Arbeitsplätze reinigen", ["05:30-07:00", "violet"], "Frühdienst", "101"],
+      ["", "Mülleimer leeren und Abfälle trennen", ["07:00-08:00", "blue"], "Frühdienst", "102"],
+      ["", "Sanitärbereiche gründlich reinigen", ["08:00-10:00", "green"], "Frühdienst", "103"],
+      ["", "Küchen und Pausenräume reinigen", ["10:00-11:30", "orange"], "Frühdienst", "109"]
     ],
     [
-      [
-        "",
-        "Kommissionierung",
-        [
-          "12:00-15:00",
-          "orange"
-        ],
-        "Spätschicht",
-        "104"
-      ],
-      [
-        "",
-        "Bestellungen verpacken",
-        [
-          "15:00-17:30",
-          "blue"
-        ],
-        "Spätschicht",
-        "105"
-      ],
-      [
-        "",
-        "Versand vorbereiten",
-        [
-          "17:30-20:00",
-          "green"
-        ],
-        "Spätschicht",
-        "106"
-      ]
+      ["", "Böden in Fluren und Gemeinschaftsräumen wischen", ["13:00-15:00", "orange"], "Spätdienst", "105"],
+      ["", "Kontaktflächen desinfizieren", ["15:00-16:00", "blue"], "Spätdienst", "106"],
+      ["", "Reinigungswagen und Geräte säubern", ["16:00-16:30", "green"], "Spätdienst", "107"]
     ]
   ],
   "donnerstagtabelle": [
     [
-      [
-        "",
-        "Wareneingang kontrollieren",
-        [
-          "04:00-06:00",
-          "violet"
-        ],
-        "Frühschicht",
-        "101"
-      ],
-      [
-        "",
-        "Waren scannen und erfassen",
-        [
-          "06:00-08:30",
-          "blue"
-        ],
-        "Frühschicht",
-        "102"
-      ],
-      [
-        "",
-        "Lagerplätze auffüllen",
-        [
-          "08:30-12:00",
-          "green"
-        ],
-        "Frühschicht",
-        "103"
-      ]
+      ["", "Büros und Besprechungsräume reinigen", ["05:30-07:00", "violet"], "Frühdienst", "101"],
+      ["", "Mülleimer leeren und Abfälle trennen", ["07:00-08:00", "blue"], "Frühdienst", "102"],
+      ["", "Sanitärbereiche reinigen und auffüllen", ["08:00-10:00", "green"], "Frühdienst", "103"],
+      ["", "Treppenhäuser und Aufzüge reinigen", ["10:00-11:30", "orange"], "Frühdienst", "108"]
     ],
     [
-      [
-        "",
-        "Kommissionierung",
-        [
-          "12:00-15:00",
-          "orange"
-        ],
-        "Spätschicht",
-        "104"
-      ],
-      [
-        "",
-        "Bestellungen verpacken",
-        [
-          "15:00-17:30",
-          "blue"
-        ],
-        "Spätschicht",
-        "105"
-      ],
-      [
-        "",
-        "Versand vorbereiten",
-        [
-          "17:30-20:00",
-          "green"
-        ],
-        "Spätschicht",
-        "106"
-      ]
+      ["", "Böden in Fluren und Gemeinschaftsräumen wischen", ["13:00-15:00", "orange"], "Spätdienst", "105"],
+      ["", "Türgriffe und Kontaktflächen reinigen", ["15:00-16:00", "blue"], "Spätdienst", "106"],
+      ["", "Reinigungsmittelbestand prüfen", ["16:00-16:30", "green"], "Spätdienst", "107"]
     ]
   ],
   "freitagtabelle": [
     [
-      [
-        "",
-        "Wareneingang kontrollieren",
-        [
-          "04:00-06:00",
-          "violet"
-        ],
-        "Frühschicht",
-        "101"
-      ],
-      [
-        "",
-        "Inventur prüfen",
-        [
-          "06:00-08:30",
-          "blue"
-        ],
-        "Frühschicht",
-        "107"
-      ],
-      [
-        "",
-        "Lagerplätze auffüllen",
-        [
-          "08:30-12:00",
-          "green"
-        ],
-        "Frühschicht",
-        "103"
-      ]
+      ["", "Büros und Arbeitsplätze reinigen", ["05:30-07:00", "violet"], "Frühdienst", "101"],
+      ["", "Mülleimer leeren und Abfälle trennen", ["07:00-08:00", "blue"], "Frühdienst", "102"],
+      ["", "Sanitärbereiche gründlich reinigen", ["08:00-10:00", "green"], "Frühdienst", "103"],
+      ["", "Küchen und Pausenräume reinigen", ["10:00-11:30", "orange"], "Frühdienst", "109"]
     ],
     [
-      [
-        "",
-        "Kommissionierung",
-        [
-          "12:00-15:00",
-          "orange"
-        ],
-        "Spätschicht",
-        "104"
-      ],
-      [
-        "",
-        "Bestellungen verpacken",
-        [
-          "15:00-17:30",
-          "blue"
-        ],
-        "Spätschicht",
-        "105"
-      ],
-      [
-        "",
-        "Versand vorbereiten",
-        [
-          "17:30-20:00",
-          "green"
-        ],
-        "Spätschicht",
-        "106"
-      ]
+      ["", "Böden in Fluren und Gemeinschaftsräumen wischen", ["13:00-15:00", "orange"], "Spätdienst", "105"],
+      ["", "Abfallbehälter und Sammelstellen reinigen", ["15:00-16:00", "blue"], "Spätdienst", "102"],
+      ["", "Wochenkontrolle und Material auffüllen", ["16:00-17:00", "green"], "Spätdienst", "110"]
     ]
   ],
   "samstagtabelle": [
     [
-      [
-        "",
-        "Wareneingang annehmen",
-        [
-          "06:00-08:00",
-          "blue"
-        ],
-        "Frühschicht",
-        "101"
-      ],
-      [
-        "",
-        "Lager ordnen",
-        [
-          "08:00-12:00",
-          "green"
-        ],
-        "Frühschicht",
-        "108"
-      ]
+      ["", "Eingangsbereiche und Zugänge reinigen", ["06:00-08:00", "blue"], "Frühdienst", "104"],
+      ["", "Sanitärbereiche kontrollieren und reinigen", ["08:00-10:00", "green"], "Frühdienst", "103"],
+      ["", "Glasflächen im Eingangsbereich reinigen", ["10:00-11:00", "orange"], "Frühdienst", "111"]
     ],
     [
-      [
-        "",
-        "Aufträge bearbeiten",
-        [
-          "12:00-16:00",
-          "orange"
-        ],
-        "Spätschicht",
-        "104"
-      ],
-      [
-        "",
-        "Versandbereich sichern",
-        [
-          "16:00-18:00",
-          "blue"
-        ],
-        "Spätschicht",
-        "106"
-      ]
+      ["", "Flure und Gemeinschaftsräume nachreinigen", ["13:00-14:30", "orange"], "Spätdienst", "105"],
+      ["", "Abfallbehälter leeren", ["14:30-15:30", "blue"], "Spätdienst", "102"],
+      ["", "Material und Geräte für Montag vorbereiten", ["15:30-16:00", "green"], "Spätdienst", "107"]
     ]
   ],
   "sonntagtabelle": [
     [
-      [
-        "",
-        "Bestandskontrolle",
-        [
-          "07:00-09:00",
-          "blue"
-        ],
-        "Frühschicht",
-        "107"
-      ],
-      [
-        "",
-        "Notfallaufträge bearbeiten",
-        [
-          "09:00-12:00",
-          "green"
-        ],
-        "Frühschicht",
-        "104"
-      ]
+      ["", "Eingangsbereiche und Hauptwege kontrollieren", ["07:00-08:00", "blue"], "Frühdienst", "104"],
+      ["", "Sanitärbereiche kontrollieren und bei Bedarf reinigen", ["08:00-09:30", "green"], "Frühdienst", "103"]
     ],
     [
-      [
-        "",
-        "Lagerkontrolle",
-        [
-          "12:00-15:00",
-          "orange"
-        ],
-        "Spätschicht",
-        "108"
-      ]
+      ["", "Flure und stark genutzte Bereiche nachreinigen", ["13:00-14:30", "orange"], "Spätdienst", "105"],
+      ["", "Abfallbehälter leeren und Bereiche kontrollieren", ["14:30-15:30", "blue"], "Spätdienst", "102"]
     ]
   ],
   "zielbild": {
-    "101": "Wareneingang kontrollieren",
-    "102": "Waren scannen und erfassen",
-    "103": "Lagerplätze auffüllen",
-    "104": "Kommissionierung",
-    "105": "Bestellungen verpacken",
-    "106": "Versand vorbereiten",
-    "107": "Inventur prüfen",
-    "108": "Lager ordnen und kontrollieren"
+    "101": "Büros und Arbeitsplätze reinigen",
+    "102": "Mülleimer leeren und Abfälle trennen",
+    "103": "Sanitärbereiche reinigen und auffüllen",
+    "104": "Eingangsbereiche und Zugänge reinigen",
+    "105": "Böden und Gemeinschaftsflächen reinigen",
+    "106": "Kontaktflächen reinigen und desinfizieren",
+    "107": "Reinigungsmaterial und Geräte kontrollieren",
+    "108": "Treppenhäuser und Aufzüge reinigen",
+    "109": "Küchen und Pausenräume reinigen",
+    "110": "Wöchentliche Abschlusskontrolle durchführen",
+    "111": "Glasflächen reinigen"
   }
 }
