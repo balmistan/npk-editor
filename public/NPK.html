@@ -131,6 +131,16 @@ body {
     cursor: pointer;
 }
 
+#optionsDropdown .menu-divider {
+    height: 1px;
+    margin: 4px 0;
+    background: #e5e7eb;
+}
+
+#optionsDropdown button.danger-action {
+    color: #b42318;
+}
+
 .lock-btn {
     background: transparent;
     border: none;
@@ -496,6 +506,8 @@ td[data-code] {
         <div id="optionsDropdown" hidden>
             <button type="button" id="openJsonButton">Datei öffnen</button>
             <button type="button" id="editJsonButton">Datei bearbeiten</button>
+            <div class="menu-divider" role="separator"></div>
+            <button type="button" id="clearLocalDataButton" class="danger-action">Lokale Daten löschen…</button>
         </div>
 
         <input
@@ -1038,6 +1050,45 @@ document
             .setAttribute("aria-expanded", "false");
 
         window.location.href = "./?from=npk";
+    });
+
+document
+    .getElementById("clearLocalDataButton")
+    .addEventListener("click", async () => {
+        document.getElementById("optionsDropdown").hidden = true;
+
+        document
+            .getElementById("optionsMenuButton")
+            .setAttribute("aria-expanded", "false");
+
+        const confirmed = window.confirm(
+            "Möchtest du wirklich alle lokal gespeicherten NPK-Daten und Versionen löschen? Dieser Vorgang kann nicht rückgängig gemacht werden."
+        );
+
+        if (!confirmed) return;
+
+        try {
+            await new Promise((resolve, reject) => {
+                const request = indexedDB.deleteDatabase("AppEditorDB");
+
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+                request.onblocked = () => reject(
+                    new Error("Die lokale Datenbank wird noch verwendet. Bitte schließe andere App-Editor-Tabs und versuche es erneut.")
+                );
+            });
+
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(DAY_STORAGE_KEY);
+
+            window.location.href = "./";
+        } catch (error) {
+            console.error(error);
+            alert(
+                "Die lokalen Daten konnten nicht vollständig gelöscht werden. " +
+                String(error.message ?? "")
+            );
+        }
     });
 
 document
