@@ -315,6 +315,38 @@ function App() {
     }
   }
 
+  function handleDeleteSelectedActivity() {
+    if (!selectedActivity || !data) return;
+
+    const confirmed = window.confirm('Möchtest du die ausgewählte Aktivität wirklich löschen?');
+    if (!confirmed) return;
+
+    const nextData = cloneData(data);
+    nextData[selectedDay][selectedTable].splice(selectedActivity.index, 1);
+
+    setData(nextData);
+    updateJsonText(nextData);
+    setSelectedRow(null);
+    setHasUnsavedChanges(true);
+    setStatus('Aktivität gelöscht. Änderung noch nicht lokal gespeichert.');
+  }
+
+  function handleAddActivityAfterSelected() {
+    if (!selectedActivity || !data) return;
+
+    const nextData = cloneData(data);
+    const newRow = ['', '', ['', 'blue'], '', ''];
+    const newIndex = selectedActivity.index + 1;
+
+    nextData[selectedDay][selectedTable].splice(newIndex, 0, newRow);
+
+    setData(nextData);
+    updateJsonText(nextData);
+    setSelectedRow(newIndex);
+    setHasUnsavedChanges(true);
+    setStatus('Neue Aktivität wurde direkt unter der ausgewählten Zeile eingefügt. Bitte ausfüllen und lokal speichern.');
+  }
+
   function handleJsonSave() {
     try {
       const parsed = JSON.parse(editorText);
@@ -552,6 +584,17 @@ function App() {
               </div>
               {selectedActivity && <span className="selected-indicator">Zeile ausgewählt</span>}
             </div>
+
+            {selectedActivity && (
+              <div className="row-edit-actions">
+                <button className="button button-delete" onClick={handleDeleteSelectedActivity}>
+                  Zeile entfernen
+                </button>
+                <button className="button button-secondary" onClick={handleAddActivityAfterSelected}>
+                  Neue Zeile darunter einfügen
+                </button>
+              </div>
+            )}
 
             {!selectedActivity ? (
               <p className="empty-editor">Wähle oben eine Aktivität aus, um sie hier zu bearbeiten.</p>
