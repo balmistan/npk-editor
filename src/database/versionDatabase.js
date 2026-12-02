@@ -27,15 +27,16 @@ export async function saveVersion(fileName, data) {
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(STORE_NAME, 'readwrite');
 
-    transaction.objectStore(STORE_NAME).add({
+    const request = transaction.objectStore(STORE_NAME).add({
       fileName,
       data,
       updatedAt: new Date().toISOString()
     });
 
     transaction.oncomplete = () => {
+      const versionId = request.result;
       db.close();
-      resolve();
+      resolve(versionId);
     };
 
     transaction.onerror = () => {
