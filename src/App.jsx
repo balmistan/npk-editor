@@ -1,112 +1,28 @@
+import { useEffect, useMemo, useState } from 'react';
+import './App.css';
+
 import DaySelector from './components/DaySelector';
 import TableSelector from './components/TableSelector';
 import ActivityTable from './components/ActivityTable';
 import ActivityEditor from './components/ActivityEditor';
-import { useEffect, useMemo, useState } from 'react';
-import CodeMirror from '@uiw/react-codemirror';
-import { json } from '@codemirror/lang-json';
-import './App.css';
+import FileActions from './components/FileActions';
+import VersionList from './components/VersionList';
+import JsonEditorPanel from './components/JsonEditorPanel';
+import PrivacyNotice from './components/PrivacyNotice';
 
+import {
+  DAYS,
+  cloneData,
+  isInfoRow,
+  getTableLabel,
+  getInfoText,
+  getColorLabel,
+  normalizePlanData,
+  validatePlanData,
+} from './services/planService';
 import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 import lagerData from './data/lager.json';
-
-const DAYS = [
-  { label: 'Montag', key: 'montagtabelle' },
-  { label: 'Dienstag', key: 'dienstagtabelle' },
-  { label: 'Mittwoch', key: 'mittwochtabelle' },
-  { label: 'Donnerstag', key: 'donnerstagtabelle' },
-  { label: 'Freitag', key: 'freitagtabelle' },
-  { label: 'Samstag', key: 'samstagtabelle' },
-  { label: 'Sonntag', key: 'sonntagtabelle' },
-];
-
-const COLORS = ['blue', 'green', 'orange', 'violet', 'black'];
-
-const COLOR_LABELS = {
-  blue: 'Blau',
-  green: 'Grün',
-  orange: 'Orange',
-  violet: 'Violett',
-  black: 'Schwarz',
-};
-
-function getColorLabel(color) {
-  return COLOR_LABELS[String(color ?? '').toLowerCase()] ?? color ?? '–';
-}
-
-function cloneData(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
-function isInfoRow(row) {
-  if (!Array.isArray(row)) return false;
-
-  // INFO rows currently use the following structure:
-  // [["INFO FREITAG TABELLA 1 : F2"]]
-  if (
-    row.length === 1 &&
-    Array.isArray(row[0]) &&
-    row[0].length === 1 &&
-    typeof row[0][0] === 'string' &&
-    row[0][0].startsWith('INFO ')
-  ) {
-    return true;
-  }
-
-  // Also support a possible non-nested variant.
-  return row.length === 1 &&
-    typeof row[0] === 'string' &&
-    row[0].startsWith('INFO ');
-}
-
-function getTableLabel(table, index) {
-  const descriptionRow = Array.isArray(table) ? table.find(isInfoRow) : null;
-  const description = getInfoText(descriptionRow);
-  return `Tabelle ${index + 1}${description ? `: ${description}` : ''}`;
-}
-
-function getInfoText(row) {
-  if (!Array.isArray(row)) return '';
-  const value = Array.isArray(row[0]) ? row[0][0] : row[0];
-  if (typeof value !== 'string') return '';
-  const colonIndex = value.indexOf(':');
-  return colonIndex >= 0 ? value.slice(colonIndex + 1).trim() : value;
-}
-
-function normalizePlanData(source) {
-  const data = cloneData(source);
-
-  for (const day of DAYS) {
-    const tables = data?.[day.key];
-    if (!Array.isArray(tables)) continue;
-
-    tables.forEach((table) => {
-      if (!Array.isArray(table)) return;
-
-      table.forEach((row) => {
-        if (!Array.isArray(row) || isInfoRow(row) || row.length < 5) return;
-
-        // Index 3 stores the shift identifier. Index 4 stores the activity code.
-        row[3] = String(row[3] ?? '');
-        row[4] = String(row[4] ?? '');
-      });
-    });
-  }
-
-  return data;
-}
-
-function validatePlanData(data) {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    throw new Error('Die JSON-Wurzel muss ein Objekt sein.');
-  }
-
-  const hasDay = DAYS.some(day => Array.isArray(data[day.key]));
-  if (!hasDay) {
-    throw new Error('Keine gültigen Tages-Tabellen gefunden.');
-  }
-}
 
 function App() {
   const [data, setData] = useState(null);
@@ -486,80 +402,20 @@ function App() {
 
       <div className="status-bar" role="status">{status}</div>
 
-      <section className="panel file-actions-panel">
-        <div className="file-actions-heading">
-          <div>
-            <p className="eyebrow">DATEIVERWALTUNG</p>
-            <h2>Datei öffnen</h2>
-            <p>Wähle eine eigene JSON-Datei oder lade die Beispieldaten.</p>
-          </div>
-        </div>
-        <div className="file-actions">
-          <label className="button button-primary upload-button">
-            JSON-Datei auswählen
-            <input
-              type="file"
-              accept=".json,application/json"
-              onChange={handleFileChange}
-              hidden
-            />
-          </label>
-          <button className="button button-example" onClick={handleExampleLoad}>
-            Beispieldaten laden
-          </button>
-        </div>
-      </section>
+      <FileActions
+        onFileChange={handleFileChange}
+        onExampleLoad={handleExampleLoad}
+      />
 
-      {savedVersions.length > 0 && (
-        <section className="panel versions-panel">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">LOKALER SPEICHER</p>
-              <h2>Meine Dateien</h2>
-            </div>
-            <span className="count-badge">{savedVersions.length} Versionen</span>
-          </div>
-          <div className="versions-list">
-            {savedVersions.map(version => (
-              <div className="version-item" key={version.id}>
-                <div className="version-details">
-                  <strong>{version.fileName || 'daten.json'} – Version #{version.id}</strong>
-                  <span>{version.updatedAt ? new Date(version.updatedAt).toLocaleString('de-DE') : 'Datum unbekannt'}</span>
-                  {currentVersionId === version.id && (
-                    <span className="current-version-label">
-                      {hasUnsavedChanges ? 'Geöffnet – Änderungen noch nicht gespeichert' : 'Aktuell geöffnet'}
-                    </span>
-                  )}
-                </div>
-                <div className="version-actions">
-                  <button
-                    className="button button-secondary"
-                    onClick={() => handleOpenVersion(version.id)}
-                  >
-                    Öffnen
-                  </button>
-                  <button
-                    className="button button-delete"
-                    onClick={() => handleDeleteVersion(version.id, version.fileName)}
-                  >
-                    Löschen
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <VersionList
+        versions={savedVersions}
+        currentVersionId={currentVersionId}
+        hasUnsavedChanges={hasUnsavedChanges}
+        onOpen={handleOpenVersion}
+        onDelete={handleDeleteVersion}
+      />
 
-      <section className="privacy-panel" aria-labelledby="privacy-title">
-        <div>
-          <p className="eyebrow">DATENSCHUTZ</p>
-          <h2 id="privacy-title">Deine Daten bleiben lokal</h2>
-          <p>Deine JSON-Dateien werden direkt in deinem Browser verarbeitet. Die Anwendung überträgt die ausgewählten JSON-Dateien nicht an einen App-Server. Gespeicherte Versionen liegen im lokalen Browserspeicher (IndexedDB).</p>
-          <p><strong>Wichtiger Hinweis:</strong> Wenn du Browserdaten bzw. Website-Daten löschst, können gespeicherte Daten und Versionen verloren gehen. Bei einem Browser- oder Gerätewechsel werden sie nicht automatisch übertragen.</p>
-          <p>Bitte lade wichtige Änderungen regelmäßig über <strong>„JSON herunterladen“</strong> herunter und bewahre eine Sicherungskopie auf.</p>
-        </div>
-      </section>
+      <PrivacyNotice />
 
 
       {data && (
@@ -663,36 +519,11 @@ function App() {
           </section>
 
           {showJsonEditor && (
-            <section className="panel json-panel">
-              <div className="section-heading">
-                <div>
-                  <p className="eyebrow">ERWEITERT</p>
-                  <h2>JSON direkt bearbeiten</h2>
-                </div>
-              </div>
-              <div className="json-editor">
-                <CodeMirror
-                  value={editorText}
-                  height="420px"
-                  extensions={[json()]}
-                  onChange={value => setEditorText(value)}
-                  basicSetup={{
-                    lineNumbers: true,
-                    foldGutter: true,
-                    highlightActiveLine: true,
-                    bracketMatching: true,
-                    closeBrackets: true,
-                    autocompletion: true,
-                    indentOnInput: true,
-                    tabSize: 2,
-                  }}
-                  aria-label="JSON-Daten bearbeiten"
-                />
-              </div>
-              <button className="button button-secondary" onClick={handleJsonSave}>
-                JSON prüfen und übernehmen
-              </button>
-            </section>
+            <JsonEditorPanel
+              value={editorText}
+              onChange={setEditorText}
+              onSave={handleJsonSave}
+            />
           )}
         </>
       )}
