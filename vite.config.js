@@ -8,14 +8,14 @@ function npkSinglePagePlugin() {
   const npkHtml = readFileSync(resolve(process.cwd(), 'public/NPK.html'), 'utf8')
   const npkCss = readFileSync(resolve(process.cwd(), 'public/css/npk.css'), 'utf8')
   const npkJs = readFileSync(resolve(process.cwd(), 'public/js/npk.js'), 'utf8')
-  const bodyMatch = npkHtml.match(/<body[^>]*>([\\s\\S]*?)<\\/body>/i)
+  const bodyMatch = npkHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
 
   if (!bodyMatch) {
     throw new Error('The NPK viewer HTML does not contain a body element.')
   }
 
   const viewerMarkup = bodyMatch[1].replace(
-    /<script\\b[^>]*src=["'][^"']*npk\\.js["'][^>]*>\\s*<\\/script>/i,
+    /<script\b[^>]*src=["'][^"']*npk\.js["'][^>]*>\s*<\/script>/i,
     ''
   )
 
@@ -25,7 +25,7 @@ function npkSinglePagePlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const styles = `<style id="npk-viewer-styles" media="not all">\\n${npkCss}\\n</style>`
+        const styles = `<style id="npk-viewer-styles" media="not all">\n${npkCss}\n</style>`
         const viewer = `<div id="npk-viewer" hidden>${viewerMarkup}</div>
 <script>
 (() => {
@@ -47,7 +47,7 @@ function npkSinglePagePlugin() {
 </script>`
 
         return html
-          .replace('</head>', `${styles}\\n</head>`)
+          .replace('</head>', `${styles}\n</head>`)
           .replace('<!-- NPK_VIEWER -->', viewer)
       },
     },
