@@ -751,3 +751,123 @@ textarea {
 .table-picker-option.active {
   font-weight: 700;
 }
+
+
+/* Material Design 3-inspired application shell and navigation. */
+:root {
+  --md-primary: #6750a4;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #eaddff;
+  --md-on-primary-container: #21005d;
+  --md-surface: #fffbfe;
+  --md-surface-container: #f3edf7;
+  --md-outline: #79747e;
+}
+
+body {
+  background: #f7f2fa;
+}
+
+.panel,
+.status-bar {
+  border-color: #e7e0eb;
+  border-radius: 24px;
+  box-shadow: 0 1px 3px rgba(30, 20, 45, .08);
+}
+
+.main-navigation {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  margin: 0 0 18px;
+  border-radius: 18px;
+  background: #eee7f4;
+}
+
+.navigation-tab {
+  min-height: 44px;
+  flex: 1;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #49454f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.navigation-tab.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  box-shadow: 0 1px 2px rgba(30, 20, 45, .10);
+}
+
+.navigation-tab:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.navigation-tab:focus-visible {
+  outline: 3px solid rgba(103, 80, 164, .3);
+  outline-offset: 2px;
+}
+
+.button-primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.button-primary:hover {
+  background: #57418f;
+}
+
+.button-secondary {
+  border-color: #d0c8d6;
+  background: #f3edf7;
+  color: #494052;
+}
+
+.button-secondary:hover {
+  border-color: #b8acc5;
+  background: #e9e0ef;
+}
+
+.button-example {
+  border-color: #c3dfcf;
+  background: #dcefe3;
+  color: #174d35;
+}
+
+.button-example:hover {
+  background: #cce6d6;
+}
+
+.viewer-panel {
+  overflow: hidden;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.npk-viewer-frame {
+  display: block;
+  width: 100%;
+  height: min(78vh, 900px);
+  min-height: 620px;
+  border: 0;
+  background: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .main-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .npk-viewer-frame {
+    height: 78vh;
+    min-height: 560px;
+  }
+}
