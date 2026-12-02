@@ -109,6 +109,7 @@ function App() {
   const [fileName, setFileName] = useState('');
   const [status, setStatus] = useState('Bitte eine JSON-Datei laden oder die Beispieldaten öffnen.');
   const [selectedDay, setSelectedDay] = useState('montagtabelle');
+  const [showDayMenu, setShowDayMenu] = useState(false);
   const [selectedTable, setSelectedTable] = useState(0);
   const [showTableMenu, setShowTableMenu] = useState(false);
   const [selectedRow, setSelectedRow] = useState(null);
@@ -507,13 +508,39 @@ function App() {
       {data && (
         <>
           <section className="toolbar panel">
-            <div className="field">
-              <label htmlFor="day-select">Wochentag</label>
-              <select id="day-select" value={selectedDay} onChange={handleDayChange}>
-                {availableDays.map(day => (
-                  <option key={day.key} value={day.key}>{day.label}</option>
-                ))}
-              </select>
+            <div className="field day-picker">
+              <label id="day-select-label">Wochentag</label>
+              <button
+                type="button"
+                className="table-picker-trigger"
+                aria-labelledby="day-select-label"
+                aria-expanded={showDayMenu}
+                onClick={() => setShowDayMenu(value => !value)}
+              >
+                <span>{availableDays.find(day => day.key === selectedDay)?.label ?? 'Wochentag wählen'}</span>
+                <span className="table-picker-arrow" aria-hidden="true">▾</span>
+              </button>
+              {showDayMenu && (
+                <div className="table-picker-menu" role="listbox" aria-label="Wochentag auswählen">
+                  {availableDays.map(day => (
+                    <button
+                      type="button"
+                      key={day.key}
+                      className={`table-picker-option ${selectedDay === day.key ? 'active' : ''}`}
+                      role="option"
+                      aria-selected={selectedDay === day.key}
+                      onClick={() => {
+                        setSelectedDay(day.key);
+                        setSelectedTable(0);
+                        setSelectedRow(null);
+                        setShowDayMenu(false);
+                      }}
+                    >
+                      {day.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="field table-picker">
