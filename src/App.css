@@ -554,6 +554,16 @@ textarea {
   font-size: 11px;
 }
 
+.version-details .current-version-label {
+  color: #176b4b;
+  font-weight: 800;
+}
+
+.version-state {
+  color: #748094;
+  font-size: 11px;
+}
+
 @media (max-width: 760px) {
   .app {
     padding: 20px 13px 40px;
