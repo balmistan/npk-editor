@@ -414,9 +414,13 @@
     ]
   ],
   "zielbild": {
-    "be1": "Wareneingang",
-    "be2": "Lagerverwaltung",
-    "be3": "Kommissionierung",
-    "be4": "Versand"
+    "101": "Wareneingang kontrollieren",
+    "102": "Waren scannen und erfassen",
+    "103": "Lagerplätze auffüllen",
+    "104": "Kommissionierung",
+    "105": "Bestellungen verpacken",
+    "106": "Versand vorbereiten",
+    "107": "Inventur prüfen",
+    "108": "Lager ordnen und kontrollieren"
   }
 }
