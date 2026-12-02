@@ -22,7 +22,7 @@ import {
 } from './services/planService';
 import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
-import lagerData from './data/lager.json';
+import cleaningPlanData from './data/lager.json';
 
 function App() {
   const [data, setData] = useState(null);
@@ -186,9 +186,9 @@ function App() {
 
   async function handleExampleLoad() {
     try {
-      const normalized = normalizePlanData(lagerData);
+      const normalized = normalizePlanData(cleaningPlanData);
       validatePlanData(normalized);
-      const versionId = await saveVersion('lager-beispiel.json', normalized);
+      const versionId = await saveVersion('reinigungsplan.json', normalized);
       await refreshSavedVersions();
       setData(normalized);
       setFileName('lager-beispiel.json');
@@ -383,8 +383,8 @@ function App() {
       <header className="app-header">
         <div>
           <p className="eyebrow">BALMISTAN</p>
-          <h1>App Editor</h1>
-          <p className="subtitle">JSON-Daten lokal verwalten und bearbeiten</p>
+          <h1>Wochenplan</h1>
+          <p className="subtitle">Wochenpläne erstellen, verwalten und bearbeiten</p>
         </div>
       </header>
 
