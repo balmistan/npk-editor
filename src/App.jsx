@@ -3,7 +3,7 @@ import CodeMirror from '@uiw/react-codemirror';
 import { json } from '@codemirror/lang-json';
 import './App.css';
 
-import { saveVersion, loadLatestVersion, loadVersions, loadVersion } from './database/versionDatabase';
+import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 import lagerData from './data/lager.json';
 
@@ -183,6 +183,21 @@ function App() {
     } catch (error) {
       console.error(error);
       setStatus('Die lokale Version konnte nicht geöffnet werden.');
+    }
+  }
+
+
+  async function handleDeleteVersion(id, fileName) {
+    const confirmed = window.confirm(`Möchtest du die gespeicherte Version „${fileName || 'daten.json'}“ wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.`);
+    if (!confirmed) return;
+
+    try {
+      await deleteVersion(id);
+      await refreshSavedVersions();
+      setStatus(`Die gespeicherte Version „${fileName || 'daten.json'}“ wurde gelöscht. Die aktuell geöffneten Daten bleiben unverändert.`);
+    } catch (error) {
+      console.error(error);
+      setStatus('Die gespeicherte Version konnte nicht gelöscht werden.');
     }
   }
 
@@ -377,12 +392,20 @@ function App() {
                   <strong>{version.fileName || 'daten.json'}</strong>
                   <span>{version.updatedAt ? new Date(version.updatedAt).toLocaleString('de-DE') : 'Datum unbekannt'}</span>
                 </div>
-                <button
-                  className="button button-secondary"
-                  onClick={() => handleOpenVersion(version.id)}
-                >
-                  Öffnen
-                </button>
+                <div className="version-actions">
+                  <button
+                    className="button button-secondary"
+                    onClick={() => handleOpenVersion(version.id)}
+                  >
+                    Öffnen
+                  </button>
+                  <button
+                    className="button button-delete"
+                    onClick={() => handleDeleteVersion(version.id, version.fileName)}
+                  >
+                    Löschen
+                  </button>
+                </div>
               </div>
             ))}
           </div>
