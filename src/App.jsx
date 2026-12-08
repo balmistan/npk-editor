@@ -317,6 +317,46 @@ function App() {
     setStatus('Neue Aktivität wurde direkt unter der ausgewählten Zeile eingefügt. Bitte ausfüllen und lokal speichern.');
   }
 
+  function handleAddTable() {
+    if (!data) return;
+
+    const nextData = cloneData(data);
+    const newTable = [['', '', ['', 'blue'], '', '']];
+    const insertIndex = selectedTable + 1;
+
+    nextData[selectedDay].splice(insertIndex, 0, newTable);
+    setData(nextData);
+    updateJsonText(nextData);
+    setSelectedTable(insertIndex);
+    setSelectedRow(0);
+    setHasUnsavedChanges(true);
+    setStatus('Neue Tabelle wurde erstellt. Bitte Aktivitäten ergänzen und lokal speichern.');
+  }
+
+  function handleDeleteTable() {
+    if (!data) return;
+
+    const currentTables = data[selectedDay];
+    if (currentTables.length <= 1) {
+      setStatus('Die letzte Tabelle eines Tages kann nicht gelöscht werden.');
+      return;
+    }
+
+    const confirmed = window.confirm('Möchtest du die ausgewählte Tabelle wirklich löschen? Alle enthaltenen Aktivitäten gehen dabei verloren.');
+    if (!confirmed) return;
+
+    const nextData = cloneData(data);
+    nextData[selectedDay].splice(selectedTable, 1);
+    const nextIndex = Math.min(selectedTable, nextData[selectedDay].length - 1);
+
+    setData(nextData);
+    updateJsonText(nextData);
+    setSelectedTable(nextIndex);
+    setSelectedRow(null);
+    setHasUnsavedChanges(true);
+    setStatus('Tabelle wurde gelöscht. Änderung noch nicht lokal gespeichert.');
+  }
+
   function handleJsonSave() {
     try {
       const parsed = JSON.parse(editorText);
@@ -450,6 +490,15 @@ function App() {
                 },
               }}
             />
+
+            <div className="table-actions">
+              <button className="button button-secondary" type="button" onClick={handleAddTable}>
+                + Tabelle hinzufügen
+              </button>
+              <button className="button button-delete" type="button" onClick={handleDeleteTable} disabled={tables.length <= 1}>
+                Tabelle löschen
+              </button>
+            </div>
 
             <div className="file-indicator">
               <span className="muted-label">Datei</span>
