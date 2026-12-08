@@ -623,7 +623,7 @@ function App() {
 
           <section className="bottom-actions" aria-label="Dateiaktionen">
             <button className="button button-primary" onClick={handleSave}>
-              Local speichern
+              Lokal speichern
             </button>
             <button className="button button-secondary" onClick={handleOpenViewer}>
               In App visualisieren
