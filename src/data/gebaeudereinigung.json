@@ -1,0 +1,442 @@
+{
+  "bahnhof_ort": "Büro- und Verwaltungsgebäude Dresden",
+  "version": "2027",
+  "zielbild": {
+    "be1": "Büro- und Arbeitsbereiche",
+    "be2": "Sanitär- und Sozialbereiche",
+    "be3": "Verkehrsflächen und Eingänge",
+    "be4": "Glasflächen und Sonderreinigung"
+  },
+  "montagtabelle": [
+    [
+      [
+        "Bürotrakt A",
+        "Arbeitsplätze und Schreibtische reinigen",
+        [
+          "06:00-08:00",
+          "blue"
+        ],
+        "Frühdienst",
+        "201"
+      ],
+      [
+        "Bürotrakt A",
+        "Papierkörbe leeren und Abfälle trennen",
+        [
+          "08:00-08:30",
+          "green"
+        ],
+        "Frühdienst",
+        "202"
+      ],
+      [
+        "Sanitärbereich EG",
+        "Sanitäranlagen reinigen und desinfizieren",
+        [
+          "08:30-10:00",
+          "violet"
+        ],
+        "Frühdienst",
+        "203"
+      ],
+      [
+        "Eingangsbereich",
+        "Boden saugen und wischen",
+        [
+          "10:00-11:00",
+          "orange"
+        ],
+        "Frühdienst",
+        "204"
+      ]
+    ],
+    [
+      [
+        "Bürotrakt B",
+        "Arbeitsplätze und Besprechungsräume reinigen",
+        [
+          "14:00-16:00",
+          "blue"
+        ],
+        "Spätdienst",
+        "211"
+      ],
+      [
+        "Sanitärbereich OG",
+        "Sanitäranlagen reinigen und Verbrauchsmaterial auffüllen",
+        [
+          "16:00-17:30",
+          "violet"
+        ],
+        "Spätdienst",
+        "212"
+      ],
+      [
+        "Treppenhaus",
+        "Handläufe und Kontaktflächen reinigen",
+        [
+          "17:30-18:30",
+          "green"
+        ],
+        "Spätdienst",
+        "213"
+      ]
+    ]
+  ],
+  "dienstagtabelle": [
+    [
+      [
+        "Bürotrakt A",
+        "Böden saugen und Hartböden feucht wischen",
+        [
+          "06:00-08:00",
+          "orange"
+        ],
+        "Frühdienst",
+        "205"
+      ],
+      [
+        "Sanitärbereich EG",
+        "Waschbecken, Armaturen und Spiegel reinigen",
+        [
+          "08:00-09:00",
+          "violet"
+        ],
+        "Frühdienst",
+        "206"
+      ],
+      [
+        "Teeküche",
+        "Arbeitsflächen und Spülbecken reinigen",
+        [
+          "09:00-10:00",
+          "green"
+        ],
+        "Frühdienst",
+        "207"
+      ]
+    ],
+    [
+      [
+        "Bürotrakt B",
+        "Tische und freie Oberflächen reinigen",
+        [
+          "14:00-15:30",
+          "blue"
+        ],
+        "Spätdienst",
+        "214"
+      ],
+      [
+        "Sanitärbereich OG",
+        "Toiletten reinigen und desinfizieren",
+        [
+          "15:30-17:00",
+          "violet"
+        ],
+        "Spätdienst",
+        "215"
+      ],
+      [
+        "Aufzug",
+        "Kabine, Tasten und Türen reinigen",
+        [
+          "17:00-18:00",
+          "green"
+        ],
+        "Spätdienst",
+        "216"
+      ]
+    ]
+  ],
+  "mittwochtabelle": [
+    [
+      [
+        "Eingangsbereich",
+        "Glasflächen und Eingangstüren reinigen",
+        [
+          "06:00-07:30",
+          "blue"
+        ],
+        "Frühdienst",
+        "208"
+      ],
+      [
+        "Treppenhaus",
+        "Stufen und Podeste feucht wischen",
+        [
+          "07:30-09:30",
+          "orange"
+        ],
+        "Frühdienst",
+        "209"
+      ],
+      [
+        "Sanitärbereich EG",
+        "Verbrauchsmaterial kontrollieren und auffüllen",
+        [
+          "09:30-10:00",
+          "violet"
+        ],
+        "Frühdienst",
+        "210"
+      ]
+    ],
+    [
+      [
+        "Bürotrakt A",
+        "Gründliche Reinigung der Besprechungsräume",
+        [
+          "14:00-15:30",
+          "blue"
+        ],
+        "Spätdienst",
+        "217"
+      ],
+      [
+        "Teeküche",
+        "Kühlschrank außen und Gerätefronten reinigen",
+        [
+          "15:30-16:30",
+          "green"
+        ],
+        "Spätdienst",
+        "218"
+      ],
+      [
+        "Flure",
+        "Bodenflächen und Sockelleisten reinigen",
+        [
+          "16:30-18:00",
+          "orange"
+        ],
+        "Spätdienst",
+        "219"
+      ]
+    ]
+  ],
+  "donnerstagtabelle": [
+    [
+      [
+        "Bürotrakt B",
+        "Arbeitsplätze und Schränke außen reinigen",
+        [
+          "06:00-08:00",
+          "blue"
+        ],
+        "Frühdienst",
+        "220"
+      ],
+      [
+        "Sanitärbereich OG",
+        "Sanitäranlagen gründlich reinigen",
+        [
+          "08:00-09:30",
+          "violet"
+        ],
+        "Frühdienst",
+        "221"
+      ],
+      [
+        "Flure",
+        "Boden saugen und wischen",
+        [
+          "09:30-11:00",
+          "orange"
+        ],
+        "Frühdienst",
+        "222"
+      ]
+    ],
+    [
+      [
+        "Treppenhaus",
+        "Geländer und Handläufe reinigen",
+        [
+          "14:00-15:00",
+          "green"
+        ],
+        "Spätdienst",
+        "223"
+      ],
+      [
+        "Eingangsbereich",
+        "Fußmatten reinigen und Boden wischen",
+        [
+          "15:00-16:30",
+          "orange"
+        ],
+        "Spätdienst",
+        "224"
+      ],
+      [
+        "Sanitärbereich EG",
+        "Spiegel und Armaturen nachreinigen",
+        [
+          "16:30-17:30",
+          "violet"
+        ],
+        "Spätdienst",
+        "225"
+      ]
+    ]
+  ],
+  "freitagtabelle": [
+    [
+      [
+        "Bürotrakt A",
+        "Wöchentliche Detailreinigung der Arbeitsplätze",
+        [
+          "06:00-08:00",
+          "blue"
+        ],
+        "Frühdienst",
+        "226"
+      ],
+      [
+        "Teeküche",
+        "Schränke außen und Geräte reinigen",
+        [
+          "08:00-09:00",
+          "green"
+        ],
+        "Frühdienst",
+        "227"
+      ],
+      [
+        "Sanitärbereich EG",
+        "Grundreinigung der Sanitärflächen",
+        [
+          "09:00-11:00",
+          "violet"
+        ],
+        "Frühdienst",
+        "228"
+      ]
+    ],
+    [
+      [
+        "Bürotrakt B",
+        "Papierkörbe leeren und Böden reinigen",
+        [
+          "14:00-15:30",
+          "orange"
+        ],
+        "Spätdienst",
+        "229"
+      ],
+      [
+        "Flure und Eingänge",
+        "Glas- und Kontaktflächen reinigen",
+        [
+          "15:30-17:00",
+          "blue"
+        ],
+        "Spätdienst",
+        "230"
+      ],
+      [
+        "Materialraum",
+        "Reinigungsmittel und Materialbestand prüfen",
+        [
+          "17:00-17:30",
+          "green"
+        ],
+        "Spätdienst",
+        "231"
+      ]
+    ]
+  ],
+  "samstagtabelle": [
+    [
+      [
+        "Gesamtes Gebäude",
+        "Sanitärbereiche kontrollieren und nachreinigen",
+        [
+          "07:00-09:00",
+          "violet"
+        ],
+        "Wochenenddienst",
+        "232"
+      ],
+      [
+        "Eingangsbereich",
+        "Böden und Glasflächen reinigen",
+        [
+          "09:00-11:00",
+          "orange"
+        ],
+        "Wochenenddienst",
+        "233"
+      ],
+      [
+        "Treppenhaus",
+        "Treppen und Handläufe reinigen",
+        [
+          "11:00-12:00",
+          "green"
+        ],
+        "Wochenenddienst",
+        "234"
+      ]
+    ],
+    [
+      [
+        "Bürotrakt A und B",
+        "Sichtkontrolle und punktuelle Nachreinigung",
+        [
+          "13:00-15:00",
+          "blue"
+        ],
+        "Wochenenddienst",
+        "235"
+      ],
+      [
+        "Materialraum",
+        "Reinigungswagen auffüllen und Geräte prüfen",
+        [
+          "15:00-16:00",
+          "green"
+        ],
+        "Wochenenddienst",
+        "236"
+      ]
+    ]
+  ],
+  "sonntagtabelle": [
+    [
+      [
+        "Gesamtes Gebäude",
+        "Kontrollgang durch Eingangs- und Sanitärbereiche",
+        [
+          "08:00-09:00",
+          "violet"
+        ],
+        "Bereitschaftsdienst",
+        "237"
+      ],
+      [
+        "Eingangsbereich",
+        "Bei Bedarf Bodenflächen nachreinigen",
+        [
+          "09:00-10:00",
+          "orange"
+        ],
+        "Bereitschaftsdienst",
+        "238"
+      ]
+    ],
+    [
+      [
+        "Gesamtes Gebäude",
+        "Abschlusskontrolle und Meldung besonderer Vorkommnisse",
+        [
+          "16:00-17:00",
+          "blue"
+        ],
+        "Bereitschaftsdienst",
+        "239"
+      ]
+    ]
+  ]
+}
