@@ -9,7 +9,7 @@ import './App.css';
 
 import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
-import lagerData from './data/lager.json';
+import gebaeudereinigungData from './data/gebaeudereinigung.json';
 
 const DAYS = [
   { label: 'Montag', key: 'montagtabelle' },
@@ -241,12 +241,12 @@ function App() {
 
   async function handleExampleLoad() {
     try {
-      const normalized = normalizePlanData(lagerData);
+      const normalized = normalizePlanData(gebaeudereinigungData);
       validatePlanData(normalized);
-      const versionId = await saveVersion('lager-beispiel.json', normalized);
+      const versionId = await saveVersion('gebaeudereinigung-beispiel.json', normalized);
       await refreshSavedVersions();
       setData(normalized);
-      setFileName('lager-beispiel.json');
+      setFileName('gebaeudereinigung-beispiel.json');
       setCurrentVersionId(versionId);
       setHasUnsavedChanges(false);
       setSelectedDay('montagtabelle');
