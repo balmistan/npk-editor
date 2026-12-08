@@ -6,7 +6,18 @@ export default function ActivityTable({ availableDays, selectedDay, selectedTabl
           <p className="eyebrow">{availableDays.find(day => day.key === selectedDay)?.label}</p>
           <h2>Tabelle {selectedTable + 1}{infoRow ? `: ${getInfoText(infoRow)}` : ''}</h2>
         </div>
-        <span className="count-badge">{activities.length} Aktivitäten</span>
+        <div className="activity-heading-actions">
+          <span className="count-badge">{activities.length} Aktivitäten</span>
+          <div className="row-move-actions" aria-label="Zeilen verschieben">
+            <span className="action-group-label">Zeile verschieben</span>
+            <button type="button" className="button button-secondary button-icon" disabled title="Funktion in Vorbereitung" aria-label="Zeile nach oben verschieben">
+              <span aria-hidden="true">↑</span>
+            </button>
+            <button type="button" className="button button-secondary button-icon" disabled title="Funktion in Vorbereitung" aria-label="Zeile nach unten verschieben">
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {infoRow && (
