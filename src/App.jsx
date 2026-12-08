@@ -527,20 +527,32 @@ function App() {
               }}
             />
 
-            <TableSelector
-              tables={tables}
-              selectedTable={selectedTable}
-              getTableLabel={getTableLabel}
-              onChange={{
-                isOpen: showTableMenu,
-                toggle: () => setShowTableMenu(value => !value),
-                select: index => {
-                  setSelectedTable(index);
-                  setSelectedRow(null);
-                  setShowTableMenu(false);
-                },
-              }}
-            />
+            <div className="table-management">
+              <TableSelector
+                tables={tables}
+                selectedTable={selectedTable}
+                getTableLabel={getTableLabel}
+                onChange={{
+                  isOpen: showTableMenu,
+                  toggle: () => setShowTableMenu(value => !value),
+                  select: index => {
+                    setSelectedTable(index);
+                    setSelectedRow(null);
+                    setShowTableMenu(false);
+                  },
+                }}
+              />
+              <div className="table-management-actions" aria-label="Tabellenverwaltung">
+                <button type="button" className="button button-secondary button-compact" disabled title="Funktion in Vorbereitung">
+                  <span aria-hidden="true">＋</span>
+                  Tabelle hinzufügen
+                </button>
+                <button type="button" className="button button-delete button-compact" disabled title="Funktion in Vorbereitung">
+                  <span aria-hidden="true">−</span>
+                  Tabelle entfernen
+                </button>
+              </div>
+            </div>
 
             <div className="file-indicator">
               <span className="muted-label">Datei</span>
