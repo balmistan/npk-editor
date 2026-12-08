@@ -855,3 +855,25 @@ body {
     min-height: 560px;
   }
 }
+
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+@media (max-width: 760px) {
+  .table-actions {
+    width: 100%;
+  }
+
+  .table-actions .button {
+    flex: 1;
+  }
+}
