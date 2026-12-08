@@ -107,6 +107,14 @@ function App() {
   }, [currentTable]);
 
   const infoRow = currentTable.find(isInfoRow);
+  const infoRowValue = infoRow
+    ? (Array.isArray(infoRow[0]) ? infoRow[0][0] : infoRow[0])
+    : `INFO ${selectedDay.replace('tabelle', '').toUpperCase()} TABELLE ${selectedTable + 1} : `;
+  const infoSeparator = infoRowValue.indexOf(':');
+  const infoParts = {
+    comment: infoSeparator >= 0 ? infoRowValue.slice(0, infoSeparator).trim() : infoRowValue.trim(),
+    description: infoSeparator >= 0 ? infoRowValue.slice(infoSeparator + 1).trim() : '',
+  };
 
   const selectedActivity = selectedRow === null
     ? null
@@ -243,6 +251,41 @@ function App() {
   function handleTableChange(event) {
     setSelectedTable(Number(event.target.value));
     setSelectedRow(null);
+  }
+
+  function updateInfoPart(part, value) {
+    if (!data) return;
+
+    const nextData = cloneData(data);
+    const table = nextData[selectedDay][selectedTable];
+    const currentInfoIndex = table.findIndex(isInfoRow);
+    const currentInfoRow = currentInfoIndex >= 0 ? table[currentInfoIndex] : null;
+    const currentValue = currentInfoRow
+      ? (Array.isArray(currentInfoRow[0]) ? currentInfoRow[0][0] : currentInfoRow[0])
+      : infoRowValue;
+    const separator = currentValue.indexOf(':');
+    const parts = {
+      comment: separator >= 0 ? currentValue.slice(0, separator).trim() : currentValue.trim(),
+      description: separator >= 0 ? currentValue.slice(separator + 1).trim() : '',
+    };
+
+    parts[part] = value;
+    const updatedValue = `${parts.comment} : ${parts.description}`;
+
+    if (currentInfoRow) {
+      if (Array.isArray(currentInfoRow[0])) {
+        currentInfoRow[0][0] = updatedValue;
+      } else {
+        currentInfoRow[0] = updatedValue;
+      }
+    } else {
+      table.unshift([updatedValue]);
+    }
+
+    setData(nextData);
+    updateJsonText(nextData);
+    setHasUnsavedChanges(true);
+    setStatus('Tabelleninformationen geändert. Noch nicht gespeichert.');
   }
 
   function updateSelectedActivity(fieldIndex, value) {
@@ -507,6 +550,35 @@ function App() {
                 {currentVersionId ? `Version #${currentVersionId}` : 'Noch nicht gespeichert'}
                 {hasUnsavedChanges ? ' · Änderungen nicht gespeichert' : ''}
               </span>
+            </div>
+          </section>
+
+          <section className="panel info-editor-panel">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">TABELLENINFORMATIONEN</p>
+                <h2>Kommentar und Beschreibung</h2>
+              </div>
+            </div>
+            <div className="edit-grid">
+              <div className="field">
+                <label htmlFor="table-info-comment">Kommentar (nicht angezeigt)</label>
+                <input
+                  id="table-info-comment"
+                  type="text"
+                  value={infoParts.comment}
+                  onChange={event => updateInfoPart('comment', event.target.value)}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="table-info-description">Beschreibung (Anzeige und Auswahl)</label>
+                <input
+                  id="table-info-description"
+                  type="text"
+                  value={infoParts.description}
+                  onChange={event => updateInfoPart('description', event.target.value)}
+                />
+              </div>
             </div>
           </section>
 
