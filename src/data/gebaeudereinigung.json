@@ -2,13 +2,36 @@
   "bahnhof_ort": "Büro- und Verwaltungsgebäude Dresden",
   "version": "2027",
   "zielbild": {
-    "be1": "Büro- und Arbeitsbereiche",
-    "be2": "Sanitär- und Sozialbereiche",
-    "be3": "Verkehrsflächen und Eingänge",
-    "be4": "Glasflächen und Sonderreinigung"
+    "201": {
+      "be1": "Büro- und Arbeitsbereiche",
+      "be2": "Unterhaltsreinigung",
+      "be3": "Arbeitsplätze, Schreibtische und freie Oberflächen reinigen",
+      "be4": "Oberflächen sind frei von losem Schmutz und Staub."
+    },
+    "203": {
+      "be1": "Sanitär- und Sozialbereiche",
+      "be2": "Sanitärreinigung",
+      "be3": "Sanitäranlagen reinigen und desinfizieren",
+      "be4": "Sanitärflächen sind hygienisch sauber; Verbrauchsmaterial ist aufgefüllt."
+    },
+    "204": {
+      "be1": "Verkehrsflächen und Eingänge",
+      "be2": "Bodenreinigung",
+      "be3": "Bodenflächen saugen und feucht wischen",
+      "be4": "Bodenflächen sind frei von losem Schmutz und sichtbaren Rückständen."
+    },
+    "208": {
+      "be1": "Glasflächen",
+      "be2": "Glasreinigung",
+      "be3": "Glasflächen und Eingangstüren reinigen",
+      "be4": "Glasflächen sind frei von sichtbaren Fingerabdrücken und Verschmutzungen."
+    }
   },
   "montagtabelle": [
     [
+      [
+        "INFO MONTAG TABELLA 1 : Frühdienst"
+      ],
       [
         "Bürotrakt A",
         "Arbeitsplätze und Schreibtische reinigen",
@@ -52,6 +75,9 @@
     ],
     [
       [
+        "INFO MONTAG TABELLA 2 : Spätdienst"
+      ],
+      [
         "Bürotrakt B",
         "Arbeitsplätze und Besprechungsräume reinigen",
         [
@@ -86,6 +112,9 @@
   "dienstagtabelle": [
     [
       [
+        "INFO DIENSTAG TABELLA 1 : Frühdienst"
+      ],
+      [
         "Bürotrakt A",
         "Böden saugen und Hartböden feucht wischen",
         [
@@ -117,6 +146,9 @@
       ]
     ],
     [
+      [
+        "INFO DIENSTAG TABELLA 2 : Spätdienst"
+      ],
       [
         "Bürotrakt B",
         "Tische und freie Oberflächen reinigen",
@@ -152,6 +184,9 @@
   "mittwochtabelle": [
     [
       [
+        "INFO MITTWOCH TABELLA 1 : Frühdienst"
+      ],
+      [
         "Eingangsbereich",
         "Glasflächen und Eingangstüren reinigen",
         [
@@ -183,6 +218,9 @@
       ]
     ],
     [
+      [
+        "INFO MITTWOCH TABELLA 2 : Spätdienst"
+      ],
       [
         "Bürotrakt A",
         "Gründliche Reinigung der Besprechungsräume",
@@ -218,6 +256,9 @@
   "donnerstagtabelle": [
     [
       [
+        "INFO DONNERSTAG TABELLA 1 : Frühdienst"
+      ],
+      [
         "Bürotrakt B",
         "Arbeitsplätze und Schränke außen reinigen",
         [
@@ -249,6 +290,9 @@
       ]
     ],
     [
+      [
+        "INFO DONNERSTAG TABELLA 2 : Spätdienst"
+      ],
       [
         "Treppenhaus",
         "Geländer und Handläufe reinigen",
@@ -284,6 +328,9 @@
   "freitagtabelle": [
     [
       [
+        "INFO FREITAG TABELLA 1 : Frühdienst"
+      ],
+      [
         "Bürotrakt A",
         "Wöchentliche Detailreinigung der Arbeitsplätze",
         [
@@ -315,6 +362,9 @@
       ]
     ],
     [
+      [
+        "INFO FREITAG TABELLA 2 : Spätdienst"
+      ],
       [
         "Bürotrakt B",
         "Papierkörbe leeren und Böden reinigen",
@@ -350,6 +400,9 @@
   "samstagtabelle": [
     [
       [
+        "INFO SAMSTAG TABELLA 1 : Frühdienst"
+      ],
+      [
         "Gesamtes Gebäude",
         "Sanitärbereiche kontrollieren und nachreinigen",
         [
@@ -382,6 +435,9 @@
     ],
     [
       [
+        "INFO SAMSTAG TABELLA 2 : Wochenend-/Bereitschaftsdienst"
+      ],
+      [
         "Bürotrakt A und B",
         "Sichtkontrolle und punktuelle Nachreinigung",
         [
@@ -406,6 +462,9 @@
   "sonntagtabelle": [
     [
       [
+        "INFO SONNTAG TABELLA 1 : Frühdienst"
+      ],
+      [
         "Gesamtes Gebäude",
         "Kontrollgang durch Eingangs- und Sanitärbereiche",
         [
@@ -427,6 +486,9 @@
       ]
     ],
     [
+      [
+        "INFO SONNTAG TABELLA 2 : Wochenend-/Bereitschaftsdienst"
+      ],
       [
         "Gesamtes Gebäude",
         "Abschlusskontrolle und Meldung besonderer Vorkommnisse",
