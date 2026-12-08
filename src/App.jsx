@@ -28,6 +28,7 @@ function App() {
   const [data, setData] = useState(null);
   const [fileName, setFileName] = useState('');
   const [status, setStatus] = useState('Bitte eine JSON-Datei laden oder die Beispieldaten öffnen.');
+  const [saveNotice, setSaveNotice] = useState('');
   const [selectedDay, setSelectedDay] = useState('montagtabelle');
   const [showDayMenu, setShowDayMenu] = useState(false);
   const [selectedTable, setSelectedTable] = useState(0);
@@ -91,6 +92,12 @@ function App() {
         }
       });
   }, []);
+
+  useEffect(() => {
+    if (!saveNotice) return;
+    const timeoutId = window.setTimeout(() => setSaveNotice(''), 3000);
+    return () => window.clearTimeout(timeoutId);
+  }, [saveNotice]);
 
   const availableDays = useMemo(
     () => DAYS.filter(day => Array.isArray(data?.[day.key])),
@@ -322,6 +329,7 @@ function App() {
       setHasUnsavedChanges(false);
       updateJsonText(normalized);
       setStatus(`✓ Erfolgreich gespeichert: ${fileName || 'daten.json'} – Version #${versionId}.`);
+      setSaveNotice(`Erfolgreich lokal gespeichert – Version #${versionId}`);
     } catch (error) {
       console.error(error);
       setStatus('Fehler beim Speichern im lokalen Speicher.');
@@ -471,18 +479,6 @@ function App() {
         </div>
       </header>
 
-      <div className="editor-page-actions">
-        <span className="page-label">BEARBEITEN</span>
-        <button
-          className="button button-secondary"
-          type="button"
-          onClick={handleOpenViewer}
-          disabled={!data}
-        >
-          Visualisieren
-        </button>
-      </div>
-
       <div className="status-bar" role="status">{status}</div>
 
       <FileActions
@@ -625,19 +621,21 @@ function App() {
             )}
           </section>
 
-          <section className="bottom-actions">
-            <button className="button button-secondary" onClick={() => setShowJsonEditor(value => !value)}>
-              {showJsonEditor ? 'JSON-Editor schließen' : 'JSON-Editor anzeigen'}
+          <section className="bottom-actions" aria-label="Dateiaktionen">
+            <button className="button button-primary" onClick={handleSave}>
+              Local speichern
             </button>
-            <div className="primary-actions">
-              <button className="button button-secondary" onClick={handleDownload}>
-                JSON herunterladen
-              </button>
-              <button className="button button-primary" onClick={handleSave}>
-                Lokal speichern
-              </button>
-            </div>
+            <button className="button button-secondary" onClick={handleOpenViewer}>
+              In App visualisieren
+            </button>
+            <button className="button button-secondary" onClick={handleDownload}>
+              JSON Datei herunterladen
+            </button>
+            <button className="button button-secondary" onClick={() => setShowJsonEditor(value => !value)}>
+              {showJsonEditor ? 'JSON Editor schließen' : 'In JSON Editor anzeigen'}
+            </button>
           </section>
+          {saveNotice && <p className="save-confirmation" role="status">{saveNotice}</p>}
 
           {showJsonEditor && (
             <JsonEditorPanel
