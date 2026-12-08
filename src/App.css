@@ -175,7 +175,8 @@ textarea {
 
 .activity-panel,
 .edit-panel,
-.json-panel {
+.json-panel,
+.info-editor-panel {
   padding: 22px;
   margin-bottom: 20px;
 }
