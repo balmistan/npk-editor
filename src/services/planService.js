@@ -24,30 +24,21 @@ export function cloneData(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
+function getInfoRowValue(row) {
+  if (!Array.isArray(row)) return '';
+  const firstCell = row[0];
+  const value = Array.isArray(firstCell) ? firstCell[0] : firstCell;
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 export function isInfoRow(row) {
-  if (!Array.isArray(row)) return false;
-
-  if (
-    row.length === 1 &&
-    Array.isArray(row[0]) &&
-    row[0].length === 1 &&
-    typeof row[0][0] === 'string' &&
-    row[0][0].startsWith('INFO ')
-  ) {
-    return true;
-  }
-
-  return row.length === 1 &&
-    typeof row[0] === 'string' &&
-    row[0].startsWith('INFO ');
+  return getInfoRowValue(row).toUpperCase().startsWith('INFO ');
 }
 
 export function getInfoText(row) {
-  if (!Array.isArray(row)) return '';
-  const value = Array.isArray(row[0]) ? row[0][0] : row[0];
-  if (typeof value !== 'string') return '';
+  const value = getInfoRowValue(row);
   const colonIndex = value.indexOf(':');
-  return colonIndex >= 0 ? value.slice(colonIndex + 1).trim() : value;
+  return colonIndex >= 0 ? value.slice(colonIndex + 1).trim() : '';
 }
 
 export function getTableLabel(table, index) {
