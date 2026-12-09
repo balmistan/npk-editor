@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Wochenplan",
+  "short_name": "Wochenplan",
+  "description": "Wochenpläne anzeigen und bearbeiten.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f8fc",
+  "theme_color": "#aa3bff",
+  "icons": [
+    {
+      "src": "./pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
