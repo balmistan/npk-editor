@@ -422,7 +422,7 @@ function App() {
 
     try {
       window.localStorage.setItem('npkDatenV1', JSON.stringify(data));
-      window.location.href = './?view=npk';
+      window.location.href = './';
     } catch (error) {
       console.error(error);
       setStatus('Die Daten konnten nicht an den NPK-Viewer übergeben werden.');
@@ -479,7 +479,7 @@ function App() {
           onClick={handleOpenViewer}
           disabled={!data}
         >
-          Visualisieren
+          Zurück zu Visualisierung
         </button>
       </div>
 
