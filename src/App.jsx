@@ -364,16 +364,18 @@ function App() {
     if (!data) return;
 
     const nextData = cloneData(data);
-    const newTable = [['', '', ['', 'blue'], '', '']];
     const insertIndex = selectedTable + 1;
+    const dayLabel = DAYS.find(day => day.key === selectedDay)?.label ?? selectedDay;
+    const infoRow = ['INFO ' + dayLabel.toUpperCase() + ' TABELLE ' + (insertIndex + 1) + ' : '];
+    const newTable = [infoRow, ['', '', ['', 'blue'], '', '']];
 
     nextData[selectedDay].splice(insertIndex, 0, newTable);
     setData(nextData);
     updateJsonText(nextData);
     setSelectedTable(insertIndex);
-    setSelectedRow(0);
+    setSelectedRow(1);
     setHasUnsavedChanges(true);
-    setStatus('Neue Tabelle wurde erstellt. Bitte Aktivitäten ergänzen und lokal speichern.');
+    setStatus('Neue Tabelle wurde erstellt. Sie ist jetzt in der Tabellenauswahl verfügbar.');
   }
 
   function handleDeleteTable() {
