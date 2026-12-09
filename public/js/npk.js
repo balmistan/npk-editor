@@ -488,6 +488,14 @@ document
     });
 
 document
+    .getElementById("printButton")
+    .addEventListener("click", () => {
+        document.getElementById("optionsDropdown").hidden = true;
+        document.getElementById("optionsMenuButton").setAttribute("aria-expanded", "false");
+        window.print();
+    });
+
+document
     .getElementById("editJsonButton")
     .addEventListener("click", () => {
         document.getElementById("optionsDropdown").hidden = true;
@@ -496,7 +504,7 @@ document
             .getElementById("optionsMenuButton")
             .setAttribute("aria-expanded", "false");
 
-        window.location.href = "./?from=npk";
+        window.location.href = "./?edit=1&from=npk";
     });
 
 document
@@ -527,6 +535,15 @@ document
 
             localStorage.removeItem(STORAGE_KEY);
             localStorage.removeItem(DAY_STORAGE_KEY);
+
+            if ("caches" in window) {
+                const cacheNames = await caches.keys();
+                await Promise.all(
+                    cacheNames
+                        .filter(name => name.startsWith("wochenplan-shell-"))
+                        .map(name => caches.delete(name))
+                );
+            }
 
             window.location.href = "./";
         } catch (error) {
