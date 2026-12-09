@@ -45,7 +45,7 @@ function npkSinglePagePlugin() {
         const viewer = `<div id="npk-viewer" hidden>${viewerMarkup}</div>
 <script>
 (() => {
-  if (new URLSearchParams(window.location.search).get('view') !== 'npk') return;
+  if (new URLSearchParams(window.location.search).get('edit') === '1') return;
 
   const viewer = document.getElementById('npk-viewer');
   if (!viewer) return;
