@@ -23,11 +23,20 @@ function npkSinglePagePlugin() {
     name: 'npk-single-page',
     enforce: 'pre',
     generateBundle() {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sw.js',
-        source: readFileSync(resolve(process.cwd(), 'sw.js'), 'utf8'),
-      })
+      const assets = [
+        ['sw.js', resolve(process.cwd(), 'sw.js')],
+        ['manifest.webmanifest', resolve(process.cwd(), 'public/manifest.webmanifest')],
+        ['pwa-icon.svg', resolve(process.cwd(), 'public/pwa-icon.svg')],
+        ['favicon.svg', resolve(process.cwd(), 'public/favicon.svg')],
+      ]
+
+      for (const [fileName, filePath] of assets) {
+        this.emitFile({
+          type: 'asset',
+          fileName,
+          source: readFileSync(filePath, 'utf8'),
+        })
+      }
     },
     transformIndexHtml: {
       order: 'pre',
