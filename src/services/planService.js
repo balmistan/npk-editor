@@ -44,7 +44,7 @@ export function getInfoText(row) {
 export function getTableLabel(table, index) {
   const descriptionRow = Array.isArray(table) ? table.find(isInfoRow) : null;
   const description = getInfoText(descriptionRow);
-  return `Tabelle ${index + 1}${description ? `: ${description}` : ''}`;
+  return description;
 }
 
 export function normalizePlanData(source) {
