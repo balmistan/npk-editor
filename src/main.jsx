@@ -3,17 +3,17 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-const isNpkViewer = new URLSearchParams(window.location.search).get('view') === 'npk'
+const isEditor = new URLSearchParams(window.location.search).get('edit') === '1'
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(error => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(error => {
       console.error('Service worker registration failed:', error)
     })
   })
 }
 
-if (!isNpkViewer) {
+if (isEditor) {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <App />
