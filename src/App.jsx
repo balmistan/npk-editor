@@ -203,17 +203,16 @@ function App() {
     try {
       const normalized = normalizePlanData(cleaningPlanData);
       validatePlanData(normalized);
-      const versionId = await saveVersion('reinigungsplan.json', normalized);
-      await refreshSavedVersions();
       setData(normalized);
       setFileName('lager-beispiel.json');
-      setCurrentVersionId(versionId);
+      setCurrentVersionId(null);
       setHasUnsavedChanges(false);
       setSelectedDay('montagtabelle');
       setSelectedTable(0);
       setSelectedRow(null);
       updateJsonText(normalized);
-      setStatus(`Beispieldaten wurden als Version #${versionId} erfolgreich gespeichert.`);
+      setStatus('Beispieldaten erfolgreich geladen!');
+      setSaveNotice('Beispieldaten erfolgreich geladen!');
     } catch (error) {
       console.error(error);
       setStatus('Beispieldaten konnten nicht geladen werden.');
@@ -320,6 +319,12 @@ function App() {
   async function handleSave() {
     if (!data) return;
 
+    if (!hasUnsavedChanges) {
+      setStatus('Keine Änderungen zu speichern!');
+      setSaveNotice('Keine Änderungen zu speichern!');
+      return;
+    }
+
     try {
       const normalized = normalizePlanData(data);
       const versionId = await saveVersion(fileName || 'daten.json', normalized);
@@ -328,8 +333,8 @@ function App() {
       setCurrentVersionId(versionId);
       setHasUnsavedChanges(false);
       updateJsonText(normalized);
-      setStatus(`✓ Erfolgreich gespeichert: ${fileName || 'daten.json'} – Version #${versionId}.`);
-      setSaveNotice(`Erfolgreich lokal gespeichert – Version #${versionId}`);
+      setStatus('Daten gespeichert!');
+      setSaveNotice('Daten gespeichert!');
     } catch (error) {
       console.error(error);
       setStatus('Fehler beim Speichern im lokalen Speicher.');
