@@ -10,6 +10,7 @@ import './App.css';
 import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 import gebaeudereinigungData from './data/gebaeudereinigung.json';
+import logistikzentrumData from './data/logistikzentrum.json';
 
 const DAYS = [
   { label: 'Montag', key: 'montagtabelle' },
@@ -239,14 +240,14 @@ function App() {
   }
 
 
-  async function handleExampleLoad() {
+  async function handleExampleLoad(exampleData, exampleFileName) {
     try {
-      const normalized = normalizePlanData(gebaeudereinigungData);
+      const normalized = normalizePlanData(exampleData);
       validatePlanData(normalized);
-      const versionId = await saveVersion('gebaeudereinigung-beispiel.json', normalized);
+      const versionId = await saveVersion(exampleFileName, normalized);
       await refreshSavedVersions();
       setData(normalized);
-      setFileName('gebaeudereinigung-beispiel.json');
+      setFileName(exampleFileName);
       setCurrentVersionId(versionId);
       setHasUnsavedChanges(false);
       setSelectedDay('montagtabelle');
@@ -451,8 +452,11 @@ function App() {
               hidden
             />
           </label>
-          <button className="button button-example" onClick={handleExampleLoad}>
-            Beispieldaten laden
+          <button className="button button-example" onClick={() => handleExampleLoad(gebaeudereinigungData, 'gebaeudereinigung-beispiel.json')}>
+            Reinigungsplan laden
+          </button>
+          <button className="button button-example" onClick={() => handleExampleLoad(logistikzentrumData, 'logistikzentrum-beispiel.json')}>
+            Lagerplan laden
           </button>
         </div>
       </section>
