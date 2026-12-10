@@ -1,0 +1,556 @@
+{
+  "bahnhof_ort": "Logistikzentrum Dresden",
+  "version": "2027",
+  "zielbild": {
+    "101": {
+      "be1": "Wareneingang",
+      "be2": "Annahme",
+      "be3": "Wareneingang kontrollieren",
+      "be4": "Lieferungen sind vollständig und unbeschädigt geprüft."
+    },
+    "102": {
+      "be1": "Wareneingang",
+      "be2": "Erfassung",
+      "be3": "Waren scannen und erfassen",
+      "be4": "Alle Waren sind korrekt im Warenwirtschaftssystem erfasst."
+    },
+    "103": {
+      "be1": "Lager",
+      "be2": "Nachschub",
+      "be3": "Lagerplätze auffüllen",
+      "be4": "Lagerplätze sind vollständig und übersichtlich bestückt."
+    },
+    "104": {
+      "be1": "Kommissionierung",
+      "be2": "Auftragsbearbeitung",
+      "be3": "Aufträge kommissionieren",
+      "be4": "Alle bestellten Artikel sind vollständig zusammengestellt."
+    },
+    "105": {
+      "be1": "Verpackung",
+      "be2": "Versandvorbereitung",
+      "be3": "Bestellungen verpacken",
+      "be4": "Sendungen sind sicher und transportsicher verpackt."
+    },
+    "106": {
+      "be1": "Versand",
+      "be2": "Ausgang",
+      "be3": "Versand vorbereiten",
+      "be4": "Sendungen sind vollständig vorbereitet und versandbereit."
+    },
+    "107": {
+      "be1": "Lager",
+      "be2": "Bestandskontrolle",
+      "be3": "Inventur prüfen",
+      "be4": "Bestände sind kontrolliert und Abweichungen dokumentiert."
+    },
+    "108": {
+      "be1": "Lager",
+      "be2": "Ordnung und Sicherheit",
+      "be3": "Lager ordnen und kontrollieren",
+      "be4": "Lagerflächen sind ordentlich, sauber und sicher."
+    }
+  },
+  "montagtabelle": [
+    [
+      [
+        [
+          "INFO MONTAG TABELLE 1 : Frühschicht"
+        ]
+      ],
+      [
+        "Wareneingang",
+        "Wareneingang kontrollieren",
+        [
+          "04:00-06:00",
+          "violet"
+        ],
+        "Frühschicht",
+        "101"
+      ],
+      [
+        "Wareneingang",
+        "Waren scannen und erfassen",
+        [
+          "06:00-08:30",
+          "blue"
+        ],
+        "Frühschicht",
+        "102"
+      ],
+      [
+        "Lager",
+        "Lagerplätze auffüllen",
+        [
+          "08:30-12:00",
+          "green"
+        ],
+        "Frühschicht",
+        "103"
+      ]
+    ],
+    [
+      [
+        [
+          "INFO MONTAG TABELLE 2 : Spätschicht"
+        ]
+      ],
+      [
+        "Kommissionierung",
+        "Aufträge kommissionieren",
+        [
+          "12:00-15:00",
+          "orange"
+        ],
+        "Spätschicht",
+        "104"
+      ],
+      [
+        "Verpackung",
+        "Bestellungen verpacken",
+        [
+          "15:00-17:30",
+          "blue"
+        ],
+        "Spätschicht",
+        "105"
+      ],
+      [
+        "Versand",
+        "Versand vorbereiten",
+        [
+          "17:30-20:00",
+          "green"
+        ],
+        "Spätschicht",
+        "106"
+      ]
+    ]
+  ],
+  "dienstagtabelle": [
+    [
+      [
+        [
+          "INFO DIENSTAG TABELLE 1 : Frühschicht"
+        ]
+      ],
+      [
+        "Wareneingang",
+        "Lieferungen annehmen und prüfen",
+        [
+          "04:00-06:00",
+          "violet"
+        ],
+        "Frühschicht",
+        "101"
+      ],
+      [
+        "Wareneingang",
+        "Waren scannen und erfassen",
+        [
+          "06:00-08:30",
+          "blue"
+        ],
+        "Frühschicht",
+        "102"
+      ],
+      [
+        "Lager",
+        "Lagerplätze auffüllen",
+        [
+          "08:30-12:00",
+          "green"
+        ],
+        "Frühschicht",
+        "103"
+      ]
+    ],
+    [
+      [
+        [
+          "INFO DIENSTAG TABELLE 2 : Spätschicht"
+        ]
+      ],
+      [
+        "Kommissionierung",
+        "Aufträge kommissionieren",
+        [
+          "12:00-15:00",
+          "orange"
+        ],
+        "Spätschicht",
+        "104"
+      ],
+      [
+        "Verpackung",
+        "Bestellungen verpacken",
+        [
+          "15:00-17:30",
+          "blue"
+        ],
+        "Spätschicht",
+        "105"
+      ],
+      [
+        "Versand",
+        "Versanddokumente erstellen",
+        [
+          "17:30-20:00",
+          "green"
+        ],
+        "Spätschicht",
+        "106"
+      ]
+    ]
+  ],
+  "mittwochtabelle": [
+    [
+      [
+        [
+          "INFO MITTWOCH TABELLE 1 : Frühschicht"
+        ]
+      ],
+      [
+        "Wareneingang",
+        "Wareneingänge kontrollieren",
+        [
+          "04:00-06:00",
+          "violet"
+        ],
+        "Frühschicht",
+        "101"
+      ],
+      [
+        "Lager",
+        "Inventurbestände erfassen",
+        [
+          "06:00-08:30",
+          "blue"
+        ],
+        "Frühschicht",
+        "107"
+      ],
+      [
+        "Lager",
+        "Lagerplätze auffüllen",
+        [
+          "08:30-12:00",
+          "green"
+        ],
+        "Frühschicht",
+        "103"
+      ]
+    ],
+    [
+      [
+        [
+          "INFO MITTWOCH TABELLE 2 : Spätschicht"
+        ]
+      ],
+      [
+        "Kommissionierung",
+        "Aufträge kommissionieren",
+        [
+          "12:00-15:00",
+          "orange"
+        ],
+        "Spätschicht",
+        "104"
+      ],
+      [
+        "Verpackung",
+        "Sendungen verpacken",
+        [
+          "15:00-17:30",
+          "blue"
+        ],
+        "Spätschicht",
+        "105"
+      ],
+      [
+        "Versand",
+        "Versandbereich vorbereiten",
+        [
+          "17:30-20:00",
+          "green"
+        ],
+        "Spätschicht",
+        "106"
+      ]
+    ]
+  ],
+  "donnerstagtabelle": [
+    [
+      [
+        [
+          "INFO DONNERSTAG TABELLE 1 : Frühschicht"
+        ]
+      ],
+      [
+        "Wareneingang",
+        "Lieferungen annehmen und prüfen",
+        [
+          "04:00-06:00",
+          "violet"
+        ],
+        "Frühschicht",
+        "101"
+      ],
+      [
+        "Wareneingang",
+        "Waren scannen und erfassen",
+        [
+          "06:00-08:30",
+          "blue"
+        ],
+        "Frühschicht",
+        "102"
+      ],
+      [
+        "Lager",
+        "Lagerplätze auffüllen",
+        [
+          "08:30-12:00",
+          "green"
+        ],
+        "Frühschicht",
+        "103"
+      ]
+    ],
+    [
+      [
+        [
+          "INFO DONNERSTAG TABELLE 2 : Spätschicht"
+        ]
+      ],
+      [
+        "Lager",
+        "Lagerbestände kontrollieren",
+        [
+          "12:00-14:00",
+          "orange"
+        ],
+        "Spätschicht",
+        "107"
+      ],
+      [
+        "Kommissionierung",
+        "Aufträge kommissionieren",
+        [
+          "14:00-17:00",
+          "blue"
+        ],
+        "Spätschicht",
+        "104"
+      ],
+      [
+        "Versand",
+        "Versand vorbereiten",
+        [
+          "17:00-20:00",
+          "green"
+        ],
+        "Spätschicht",
+        "106"
+      ]
+    ]
+  ],
+  "freitagtabelle": [
+    [
+      [
+        [
+          "INFO FREITAG TABELLE 1 : Frühschicht"
+        ]
+      ],
+      [
+        "Wareneingang",
+        "Wareneingänge abschließen",
+        [
+          "04:00-06:00",
+          "violet"
+        ],
+        "Frühschicht",
+        "101"
+      ],
+      [
+        "Lager",
+        "Inventur prüfen",
+        [
+          "06:00-08:30",
+          "blue"
+        ],
+        "Frühschicht",
+        "107"
+      ],
+      [
+        "Lager",
+        "Lagerplätze auffüllen",
+        [
+          "08:30-12:00",
+          "green"
+        ],
+        "Frühschicht",
+        "103"
+      ]
+    ],
+    [
+      [
+        [
+          "INFO FREITAG TABELLE 2 : Spätschicht"
+        ]
+      ],
+      [
+        "Kommissionierung",
+        "Offene Aufträge kommissionieren",
+        [
+          "12:00-15:00",
+          "orange"
+        ],
+        "Spätschicht",
+        "104"
+      ],
+      [
+        "Verpackung",
+        "Bestellungen verpacken",
+        [
+          "15:00-17:30",
+          "blue"
+        ],
+        "Spätschicht",
+        "105"
+      ],
+      [
+        "Lager",
+        "Lager ordnen und kontrollieren",
+        [
+          "17:30-20:00",
+          "green"
+        ],
+        "Spätschicht",
+        "108"
+      ]
+    ]
+  ],
+  "samstagtabelle": [
+    [
+      [
+        [
+          "INFO SAMSTAG TABELLE 1 : Frühschicht"
+        ]
+      ],
+      [
+        "Wareneingang",
+        "Wareneingänge annehmen",
+        [
+          "06:00-08:00",
+          "blue"
+        ],
+        "Frühschicht",
+        "101"
+      ],
+      [
+        "Lager",
+        "Lagerplätze auffüllen",
+        [
+          "08:00-10:00",
+          "green"
+        ],
+        "Frühschicht",
+        "103"
+      ],
+      [
+        "Lager",
+        "Lager ordnen und kontrollieren",
+        [
+          "10:00-12:00",
+          "orange"
+        ],
+        "Frühschicht",
+        "108"
+      ]
+    ],
+    [
+      [
+        [
+          "INFO SAMSTAG TABELLE 2 : Spätschicht"
+        ]
+      ],
+      [
+        "Kommissionierung",
+        "Offene Aufträge bearbeiten",
+        [
+          "12:00-14:00",
+          "orange"
+        ],
+        "Spätschicht",
+        "104"
+      ],
+      [
+        "Versand",
+        "Versandbereich sichern",
+        [
+          "14:00-16:00",
+          "blue"
+        ],
+        "Spätschicht",
+        "106"
+      ]
+    ]
+  ],
+  "sonntagtabelle": [
+    [
+      [
+        [
+          "INFO SONNTAG TABELLE 1 : Frühschicht"
+        ]
+      ],
+      [
+        "Lager",
+        "Bestandskontrolle durchführen",
+        [
+          "07:00-09:00",
+          "blue"
+        ],
+        "Frühschicht",
+        "107"
+      ],
+      [
+        "Lager",
+        "Lagerbereiche kontrollieren",
+        [
+          "09:00-12:00",
+          "green"
+        ],
+        "Frühschicht",
+        "108"
+      ]
+    ],
+    [
+      [
+        [
+          "INFO SONNTAG TABELLE 2 : Spätschicht"
+        ]
+      ],
+      [
+        "Lager",
+        "Lagerkontrolle durchführen",
+        [
+          "12:00-15:00",
+          "orange"
+        ],
+        "Spätschicht",
+        "108"
+      ],
+      [
+        "Versand",
+        "Dringende Versandaufträge vorbereiten",
+        [
+          "15:00-17:00",
+          "blue"
+        ],
+        "Spätschicht",
+        "106"
+      ]
+    ]
+  ]
+}
