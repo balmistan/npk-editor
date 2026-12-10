@@ -6,13 +6,14 @@
   </defs>
   <rect width="64" height="64" rx="15" fill="url(#g)"/>
   <g fill="#fff">
-    <rect x="9" y="28" width="5" height="22" rx="2.5"/>
-    <rect x="16" y="21" width="5" height="29" rx="2.5" opacity=".96"/>
-    <rect x="23" y="24" width="5" height="26" rx="2.5" opacity=".94"/>
-    <rect x="30" y="15" width="5" height="35" rx="2.5"/>
-    <rect x="37" y="22" width="5" height="28" rx="2.5" opacity=".96"/>
-    <rect x="44" y="18" width="5" height="32" rx="2.5" opacity=".94"/>
+    <rect x="7" y="28" width="5" height="22" rx="2.5"/>
+    <rect x="14" y="21" width="5" height="29" rx="2.5" opacity=".96"/>
+    <rect x="21" y="24" width="5" height="26" rx="2.5" opacity=".94"/>
+    <rect x="28" y="15" width="5" height="35" rx="2.5"/>
+    <rect x="35" y="22" width="5" height="28" rx="2.5" opacity=".96"/>
+    <rect x="42" y="18" width="5" height="32" rx="2.5" opacity=".94"/>
+    <rect x="49" y="26" width="5" height="24" rx="2.5" opacity=".92"/>
   </g>
-  <rect x="39" y="39" width="17" height="17" rx="8.5" fill="#fff"/>
-  <path d="m43 47 3 3 6-7" fill="none" stroke="#7930db" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="39" y="39" width="19" height="19" rx="9.5" fill="#fff"/>
+  <path d="m43 48 3.5 3.5 7-8" fill="none" stroke="#7930db" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
