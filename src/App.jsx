@@ -23,6 +23,7 @@ import {
 import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 import cleaningPlanData from './data/lager.json';
+import warehousePlanData from './data/lagerverwaltung.json';
 
 function App() {
   const [data, setData] = useState(null);
@@ -199,12 +200,14 @@ function App() {
   }
 
 
-  async function handleExampleLoad() {
+  async function handleExampleLoad(example) {
     try {
-      const normalized = normalizePlanData(cleaningPlanData);
+      const exampleData = example === 'warehouse' ? warehousePlanData : cleaningPlanData;
+      const exampleFileName = example === 'warehouse' ? 'lagerverwaltung-beispiel.json' : 'reinigungsplan-beispiel.json';
+      const normalized = normalizePlanData(exampleData);
       validatePlanData(normalized);
       setData(normalized);
-      setFileName('lager-beispiel.json');
+      setFileName(exampleFileName);
       setCurrentVersionId(null);
       setHasUnsavedChanges(false);
       setSelectedDay('montagtabelle');
