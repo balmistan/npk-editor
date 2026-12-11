@@ -488,7 +488,7 @@ function App() {
           onClick={handleOpenViewer}
           disabled={!data}
         >
-          Zurück zu Visualisierung
+          Visualisieren
         </button>
       </div>
 
