@@ -21,13 +21,6 @@ export default function FileActions({ onFileChange, onExampleLoad }) {
         <button
           className="button button-example"
           type="button"
-          onClick={() => onExampleLoad('cleaning')}
-        >
-          Reinigungsplan laden
-        </button>
-        <button
-          className="button button-example"
-          type="button"
           onClick={() => onExampleLoad('warehouse')}
         >
           Lagerplan laden
