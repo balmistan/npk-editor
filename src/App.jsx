@@ -23,6 +23,7 @@ import {
 import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 import cleaningPlanData from './data/lager.json';
+import warehousePlanData from './data/lagerverwaltung.json';
 
 function App() {
   const [data, setData] = useState(null);
@@ -192,24 +193,23 @@ function App() {
   }
 
 
-  async function handleExampleLoad() {
+  async function handleExampleLoad(exampleData, exampleFileName, exampleLabel) {
     try {
-      const normalized = normalizePlanData(cleaningPlanData);
+      const normalized = normalizePlanData(exampleData);
       validatePlanData(normalized);
-      const versionId = await saveVersion('reinigungsplan.json', normalized);
-      await refreshSavedVersions();
       setData(normalized);
-      setFileName('lager-beispiel.json');
-      setCurrentVersionId(versionId);
+      setFileName(exampleFileName);
+      setCurrentVersionId(null);
       setHasUnsavedChanges(false);
       setSelectedDay('montagtabelle');
       setSelectedTable(0);
       setSelectedRow(null);
+      setShowJsonEditor(false);
       updateJsonText(normalized);
-      setStatus(`Beispieldaten wurden als Version #${versionId} erfolgreich gespeichert.`);
+      setStatus(`${exampleLabel} wurde geladen. Änderungen werden erst mit „Lokal speichern“ als neue Version gespeichert.`);
     } catch (error) {
       console.error(error);
-      setStatus('Beispieldaten konnten nicht geladen werden.');
+      setStatus(`${exampleLabel} konnte nicht geladen werden.`);
     }
   }
 
@@ -312,6 +312,10 @@ function App() {
 
   async function handleSave() {
     if (!data) return;
+    if (!hasUnsavedChanges) {
+      setStatus('Keine Änderung zu speichern!');
+      return;
+    }
 
     try {
       const normalized = normalizePlanData(data);
