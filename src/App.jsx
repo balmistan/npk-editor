@@ -193,7 +193,12 @@ function App() {
   }
 
 
-  async function handleExampleLoad(exampleData, exampleFileName, exampleLabel) {
+  async function handleExampleLoad(exampleType) {
+    const isWarehouse = exampleType === 'warehouse';
+    const exampleData = isWarehouse ? warehousePlanData : cleaningPlanData;
+    const exampleFileName = isWarehouse ? 'lagerverwaltung.json' : 'reinigungsplan.json';
+    const exampleLabel = isWarehouse ? 'Lagerplan' : 'Reinigungsplan';
+
     try {
       const normalized = normalizePlanData(exampleData);
       validatePlanData(normalized);
