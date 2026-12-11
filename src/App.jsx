@@ -23,7 +23,7 @@ import {
 import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
 import cleaningPlanData from './data/lager.json';
-import warehousePlanData from './data/lagerverwaltung.json';
+import warehousePlanData from './data/Beispiel.json';
 
 function App() {
   const [data, setData] = useState(null);
@@ -196,8 +196,8 @@ function App() {
   async function handleExampleLoad(exampleType) {
     const isWarehouse = exampleType === 'warehouse';
     const exampleData = isWarehouse ? warehousePlanData : cleaningPlanData;
-    const exampleFileName = isWarehouse ? 'lagerverwaltung.json' : 'reinigungsplan.json';
-    const exampleLabel = isWarehouse ? 'Lagerplan' : 'Reinigungsplan';
+    const exampleFileName = 'Beispiel.json';
+    const exampleLabel = 'Lagerplan';
 
     try {
       const normalized = normalizePlanData(exampleData);
