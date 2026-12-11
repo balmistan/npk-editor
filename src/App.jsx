@@ -22,7 +22,6 @@ import {
 } from './services/planService';
 import { saveVersion, loadLatestVersion, loadVersions, loadVersion, deleteVersion } from './database/versionDatabase';
 import { readJsonFile } from './services/jsonService';
-import cleaningPlanData from './data/lager.json';
 import warehousePlanData from './data/Beispiel.json';
 
 function App() {
@@ -193,9 +192,8 @@ function App() {
   }
 
 
-  async function handleExampleLoad(exampleType) {
-    const isWarehouse = exampleType === 'warehouse';
-    const exampleData = isWarehouse ? warehousePlanData : cleaningPlanData;
+  async function handleExampleLoad() {
+    const exampleData = warehousePlanData;
     const exampleFileName = 'Beispiel.json';
     const exampleLabel = 'Lagerplan';
 
