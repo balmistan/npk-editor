@@ -1,0 +1,401 @@
+{
+  "bahnhof_ort": "Warenlager – Wareneingang, Lagerung und Versand",
+  "version": "2026",
+  "montagtabelle": [
+    [
+      [
+        "INFO MONTAG TABELLE 1 : Wareneingang und Einlagerung"
+      ],
+      [
+        "1",
+        "Lieferungen annehmen und Lieferschein prüfen",
+        [
+          "07:00-08:00",
+          "blue"
+        ],
+        "Wareneingang",
+        "201"
+      ],
+      [
+        "2",
+        "Waren auf Menge und Beschädigungen kontrollieren",
+        [
+          "08:00-09:00",
+          "green"
+        ],
+        "Wareneingang",
+        "202"
+      ],
+      [
+        "3",
+        "Artikel etikettieren und im System erfassen",
+        [
+          "09:00-10:00",
+          "violet"
+        ],
+        "Wareneingang",
+        "203"
+      ],
+      [
+        "4",
+        "Waren den Lagerplätzen zuordnen und einlagern",
+        [
+          "10:00-12:00",
+          "orange"
+        ],
+        "Lagerteam",
+        "204"
+      ],
+      [
+        "5",
+        "Leergut und Verpackungsmaterial sortieren",
+        [
+          "13:00-14:00",
+          "blue"
+        ],
+        "Lagerteam",
+        "205"
+      ]
+    ]
+  ],
+  "dienstagtabelle": [
+    [
+      [
+        "INFO DIENSTAG TABELLE 1 : Kommissionierung und Bestandskontrolle"
+      ],
+      [
+        "1",
+        "Kommissionierlisten vorbereiten",
+        [
+          "07:00-08:00",
+          "blue"
+        ],
+        "Kommissionierung",
+        "206"
+      ],
+      [
+        "2",
+        "Artikel für Kundenaufträge entnehmen",
+        [
+          "08:00-10:00",
+          "green"
+        ],
+        "Kommissionierung",
+        "207"
+      ],
+      [
+        "3",
+        "Entnommene Mengen und Artikelnummern prüfen",
+        [
+          "10:00-11:00",
+          "violet"
+        ],
+        "Qualitätskontrolle",
+        "208"
+      ],
+      [
+        "4",
+        "Fehlbestände dokumentieren und melden",
+        [
+          "11:00-12:00",
+          "orange"
+        ],
+        "Lagerleitung",
+        "209"
+      ],
+      [
+        "5",
+        "Lagerplätze ordnen und freie Plätze kennzeichnen",
+        [
+          "13:00-14:30",
+          "blue"
+        ],
+        "Lagerteam",
+        "210"
+      ]
+    ]
+  ],
+  "mittwochtabelle": [
+    [
+      [
+        "INFO MITTWOCH TABELLE 1 : Verpackung und Versand"
+      ],
+      [
+        "1",
+        "Kommissionierte Aufträge bereitstellen",
+        [
+          "07:00-08:00",
+          "blue"
+        ],
+        "Versand",
+        "206"
+      ],
+      [
+        "2",
+        "Artikel transportsicher verpacken",
+        [
+          "08:00-10:00",
+          "green"
+        ],
+        "Versand",
+        "211"
+      ],
+      [
+        "3",
+        "Versandetiketten und Begleitpapiere erstellen",
+        [
+          "10:00-11:00",
+          "violet"
+        ],
+        "Versand",
+        "212"
+      ],
+      [
+        "4",
+        "Sendungen nach Versandart sortieren",
+        [
+          "11:00-12:00",
+          "orange"
+        ],
+        "Versand",
+        "213"
+      ],
+      [
+        "5",
+        "Abholungen übergeben und Versand erfassen",
+        [
+          "13:00-14:00",
+          "blue"
+        ],
+        "Versand",
+        "214"
+      ]
+    ]
+  ],
+  "donnerstagtabelle": [
+    [
+      [
+        "INFO DONNERSTAG TABELLE 1 : Nachschub und Lagerpflege"
+      ],
+      [
+        "1",
+        "Mindestbestände und Meldebestände prüfen",
+        [
+          "07:00-08:00",
+          "blue"
+        ],
+        "Lagerleitung",
+        "209"
+      ],
+      [
+        "2",
+        "Nachschub für Kommissionierbereiche bereitstellen",
+        [
+          "08:00-10:00",
+          "green"
+        ],
+        "Lagerteam",
+        "215"
+      ],
+      [
+        "3",
+        "Artikel und Lagerplätze auf Ordnung prüfen",
+        [
+          "10:00-11:00",
+          "violet"
+        ],
+        "Lagerteam",
+        "210"
+      ],
+      [
+        "4",
+        "Beschädigte Waren separieren und melden",
+        [
+          "11:00-12:00",
+          "orange"
+        ],
+        "Qualitätskontrolle",
+        "216"
+      ],
+      [
+        "5",
+        "Lagergeräte und Transporthilfen kontrollieren",
+        [
+          "13:00-14:00",
+          "blue"
+        ],
+        "Lagerteam",
+        "217"
+      ]
+    ]
+  ],
+  "freitagtabelle": [
+    [
+      [
+        "INFO FREITAG TABELLE 1 : Inventur und Wochenabschluss"
+      ],
+      [
+        "1",
+        "Stichprobeninventur durchführen",
+        [
+          "07:00-09:00",
+          "blue"
+        ],
+        "Inventurteam",
+        "218"
+      ],
+      [
+        "2",
+        "Ist-Bestände mit Systembeständen vergleichen",
+        [
+          "09:00-10:00",
+          "green"
+        ],
+        "Inventurteam",
+        "219"
+      ],
+      [
+        "3",
+        "Bestandsabweichungen dokumentieren",
+        [
+          "10:00-11:00",
+          "violet"
+        ],
+        "Lagerleitung",
+        "220"
+      ],
+      [
+        "4",
+        "Offene Wareneingänge und Aufträge prüfen",
+        [
+          "11:00-12:00",
+          "orange"
+        ],
+        "Lagerleitung",
+        "221"
+      ],
+      [
+        "5",
+        "Arbeitsbereiche aufräumen und Wochenbericht erstellen",
+        [
+          "13:00-14:30",
+          "blue"
+        ],
+        "Lagerteam",
+        "222"
+      ]
+    ]
+  ],
+  "samstagtabelle": [
+    [
+      [
+        "INFO SAMSTAG TABELLE 1 : Eingeschränkter Lagerbetrieb"
+      ],
+      [
+        "1",
+        "Dringende Lieferungen annehmen",
+        [
+          "07:00-08:00",
+          "blue"
+        ],
+        "Wareneingang",
+        "201"
+      ],
+      [
+        "2",
+        "Eilige Kundenaufträge kommissionieren",
+        [
+          "08:00-10:00",
+          "green"
+        ],
+        "Kommissionierung",
+        "207"
+      ],
+      [
+        "3",
+        "Versandbereitstellung kontrollieren",
+        [
+          "10:00-11:00",
+          "violet"
+        ],
+        "Versand",
+        "213"
+      ],
+      [
+        "4",
+        "Wareneingangs- und Versandbereiche reinigen",
+        [
+          "11:00-12:00",
+          "orange"
+        ],
+        "Lagerteam",
+        "223"
+      ]
+    ]
+  ],
+  "sonntagtabelle": [
+    [
+      [
+        "INFO SONNTAG TABELLE 1 : Bereitschaft und Sicherheitskontrolle"
+      ],
+      [
+        "1",
+        "Zugänge und Lagerbereiche kontrollieren",
+        [
+          "08:00-09:00",
+          "blue"
+        ],
+        "Bereitschaft",
+        "224"
+      ],
+      [
+        "2",
+        "Kühl- und Sicherheitsanzeigen prüfen",
+        [
+          "09:00-09:30",
+          "green"
+        ],
+        "Bereitschaft",
+        "225"
+      ],
+      [
+        "3",
+        "Auffälligkeiten dokumentieren und weiterleiten",
+        [
+          "09:30-10:00",
+          "orange"
+        ],
+        "Bereitschaft",
+        "226"
+      ]
+    ]
+  ],
+  "zielbild": {
+    "201": "Lieferungen annehmen",
+    "202": "Waren auf Menge und Zustand prüfen",
+    "203": "Artikel kennzeichnen und erfassen",
+    "204": "Waren einlagern",
+    "205": "Leergut und Verpackungsmaterial sortieren",
+    "206": "Kommissionierung vorbereiten",
+    "207": "Kundenaufträge kommissionieren",
+    "208": "Kommissionierung kontrollieren",
+    "209": "Bestände kontrollieren",
+    "210": "Lagerplätze ordnen",
+    "211": "Waren transportsicher verpacken",
+    "212": "Versandpapiere erstellen",
+    "213": "Sendungen sortieren",
+    "214": "Sendungen übergeben",
+    "215": "Lagerbereiche mit Nachschub versorgen",
+    "216": "Beschädigte Waren bearbeiten",
+    "217": "Lagergeräte kontrollieren",
+    "218": "Inventur durchführen",
+    "219": "Bestände vergleichen",
+    "220": "Bestandsabweichungen dokumentieren",
+    "221": "Offene Vorgänge prüfen",
+    "222": "Wochenabschluss durchführen",
+    "223": "Arbeitsbereiche reinigen",
+    "224": "Lagerbereiche kontrollieren",
+    "225": "Sicherheitsanzeigen prüfen",
+    "226": "Auffälligkeiten dokumentieren"
+  }
+}
