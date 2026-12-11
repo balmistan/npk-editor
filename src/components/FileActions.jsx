@@ -23,7 +23,7 @@ export default function FileActions({ onFileChange, onExampleLoad }) {
           type="button"
           onClick={() => onExampleLoad('warehouse')}
         >
-          Lagerplan laden
+          Beispiel laden
         </button>
       </div>
     </section>
