@@ -5,7 +5,7 @@ export default function FileActions({ onFileChange, onExampleLoad }) {
         <div>
           <p className="eyebrow">DATEIVERWALTUNG</p>
           <h2>Datei öffnen</h2>
-          <p>Wähle eine eigene JSON-Datei oder lade das Lagerverwaltungsbeispiel.</p>
+          <p>Wähle eine eigene JSON-Datei oder lade das Beispiel.</p>
         </div>
       </div>
       <div className="file-actions">
@@ -19,7 +19,7 @@ export default function FileActions({ onFileChange, onExampleLoad }) {
           />
         </label>
         <button className="button button-example" type="button" onClick={onExampleLoad}>
-          Lagerverwaltung laden
+          Beispiel laden
         </button>
       </div>
     </section>
