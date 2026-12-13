@@ -347,6 +347,10 @@ textarea {
   margin: 22px 0;
 }
 
+.top-actions {
+  justify-content: flex-end;
+}
+
 .primary-actions {
   display: flex;
   gap: 10px;
@@ -645,6 +649,10 @@ textarea {
   .bottom-actions {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .top-actions {
+    align-items: flex-end;
   }
 
   .primary-actions {
