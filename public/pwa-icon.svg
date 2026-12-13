@@ -1,34 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c05cff"/>
-      <stop offset="0.52" stop-color="#8b35ee"/>
-      <stop offset="1" stop-color="#5817c9"/>
-    </linearGradient>
-    <linearGradient id="bars" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#e9dcff"/>
-    </linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
-      <feOffset dy="9"/>
-      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="405" cy="112" r="94" fill="#ffffff" opacity=".07"/>
-  <circle cx="90" cy="420" r="120" fill="#2f087f" opacity=".12"/>
-  <g filter="url(#shadow)" fill="url(#bars)">
-    <rect x="78" y="214" width="38" height="126" rx="19"/>
-    <rect x="128" y="166" width="38" height="174" rx="19" opacity=".96"/>
-    <rect x="178" y="190" width="38" height="150" rx="19" opacity=".94"/>
-    <rect x="228" y="126" width="38" height="214" rx="19"/>
-    <rect x="278" y="174" width="38" height="166" rx="19" opacity=".96"/>
-    <rect x="328" y="148" width="38" height="192" rx="19" opacity=".94"/>
-    <rect x="378" y="204" width="38" height="136" rx="19" opacity=".92"/>
+  <rect width="512" height="512" rx="112" fill="#315d9b"/>
+  <rect x="76" y="91" width="360" height="342" rx="34" fill="#ffffff"/>
+  <path d="M76 125a34 34 0 0 1 34-34h292a34 34 0 0 1 34 34v54H76z" fill="#dce7f5"/>
+  <path d="M166 70v54M346 70v54" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  <g font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#315d9b" text-anchor="middle">
+    <text x="123" y="224">Mo</text><text x="123" y="268">Di</text>
+    <text x="123" y="312">Mi</text><text x="123" y="356">Do</text>
+    <text x="123" y="400">Fr</text>
   </g>
-  <path d="M92 382c70 52 159 72 249 54" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" opacity=".34"/>
-  <circle cx="390" cy="382" r="48" fill="#ffffff" opacity=".98" filter="url(#shadow)"/>
-  <path d="m368 382 15 15 31-34" fill="none" stroke="#7930db" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#315d9b">
+    <rect x="169" y="204" width="224" height="8" rx="4"/>
+    <rect x="169" y="248" width="194" height="8" rx="4"/>
+    <rect x="169" y="292" width="211" height="8" rx="4"/>
+    <rect x="169" y="336" width="174" height="8" rx="4"/>
+    <rect x="169" y="380" width="205" height="8" rx="4"/>
+  </g>
+  <g fill="#9bb5d7">
+    <circle cx="405" cy="208" r="7"/><circle cx="405" cy="252" r="7"/>
+    <circle cx="405" cy="296" r="7"/><circle cx="405" cy="340" r="7"/>
+    <circle cx="405" cy="384" r="7"/>
+  </g>
 </svg>
