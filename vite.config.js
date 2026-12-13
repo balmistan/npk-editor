@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { viteSingleFile } from 'vite-plugin-singlefile'
 
 function npkSinglePagePlugin() {
   const npkHtml = readFileSync(resolve(process.cwd(), 'public/NPK.html'), 'utf8')
@@ -75,5 +74,5 @@ export default defineConfig({
   devtools: {
     apply: 'serve',
   },
-  plugins: [npkSinglePagePlugin(), react(), viteSingleFile()],
+  plugins: [npkSinglePagePlugin(), react()],
 })
