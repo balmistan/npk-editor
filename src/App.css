@@ -890,3 +890,83 @@ body {
   font-size: 13px;
   font-weight: 700;
 }
+
+
+/* Match the original balmistan/pwa table layout and cell rendering. */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+.db-plan {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #d6d6d6;
+  table-layout: auto;
+  color: #1f2937;
+  font-family: system-ui, sans-serif;
+}
+
+.db-plan th {
+  background: #fff;
+  border: 3px solid #d6d6d6;
+  font-weight: 500;
+  white-space: normal;
+}
+
+.db-plan th span {
+  display: inline-block;
+  transform: rotate(180deg);
+  background-color: transparent;
+  text-align: left;
+  vertical-align: bottom;
+  writing-mode: vertical-rl;
+}
+
+.db-plan th:first-child span {
+  transform: rotate(-90deg);
+}
+
+.db-plan td {
+  padding: 5px 2px;
+  border: 1px solid #d6d6d6;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  max-width: 150px;
+}
+
+.db-plan td:nth-child(3),
+.db-plan td:nth-child(4),
+.db-plan td:nth-child(5),
+.db-plan td.db-plan-centered {
+  text-align: center;
+}
+
+.db-plan tr {
+  min-height: 2rem;
+}
+
+.db-plan td[data-code] {
+  color: #000;
+  font-weight: 700;
+}
+
+.db-plan tbody tr {
+  cursor: pointer;
+}
+
+.db-plan tbody tr.selected {
+  background: #e8eef8;
+  box-shadow: inset 3px 0 #315d9b;
+}
+
+@media (max-width: 768px) {
+  .db-plan th,
+  .db-plan td {
+    font-size: 13px;
+    padding: 0.1rem;
+  }
+}
