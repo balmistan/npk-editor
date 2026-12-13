@@ -498,8 +498,6 @@ function App() {
         onDelete={handleDeleteVersion}
       />
 
-      <PrivacyNotice />
-
       {data && (
         <section className="bottom-actions" aria-label="Visualizzazione app">
           <button className="button button-secondary" onClick={handleOpenViewer}>
@@ -507,6 +505,8 @@ function App() {
           </button>
         </section>
       )}
+
+      <PrivacyNotice />
 
       {data && (
         <>
