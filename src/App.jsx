@@ -499,7 +499,7 @@ function App() {
       />
 
       {data && (
-        <section className="bottom-actions" aria-label="Visualizzazione app">
+        <section className="bottom-actions top-actions" aria-label="Visualizzazione app">
           <button className="button button-secondary" onClick={handleOpenViewer}>
             In App visualisieren
           </button>
