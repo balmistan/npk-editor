@@ -202,7 +202,7 @@ function createTable(dataContent, weekday, weekdayId) {
 
         let rowCountDown = 0;
 
-        for (const row of tableData) {
+        for (const row of tableData.slice(1)) {
             if (rowCountDown > 0) {
                 rowCountDown--;
             }
