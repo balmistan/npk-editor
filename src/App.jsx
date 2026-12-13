@@ -500,6 +500,13 @@ function App() {
 
       <PrivacyNotice />
 
+      {data && (
+        <section className="bottom-actions" aria-label="Visualizzazione app">
+          <button className="button button-secondary" onClick={handleOpenViewer}>
+            In App visualisieren
+          </button>
+        </section>
+      )}
 
       {data && (
         <>
