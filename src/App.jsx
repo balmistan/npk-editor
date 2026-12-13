@@ -478,7 +478,6 @@ function App() {
     <main className="app">
       <header className="app-header">
         <div>
-          <p className="eyebrow">BALMISTAN</p>
           <h1>Wochenplan</h1>
           <p className="subtitle">Wochenpläne erstellen, verwalten und bearbeiten</p>
         </div>
