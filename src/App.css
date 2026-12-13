@@ -776,24 +776,24 @@ textarea {
 
 /* Material Design 3-inspired application shell and navigation. */
 :root {
-  --md-primary: #6750a4;
+  --md-primary: #315d9b;
   --md-on-primary: #ffffff;
-  --md-primary-container: #eaddff;
-  --md-on-primary-container: #21005d;
-  --md-surface: #fffbfe;
-  --md-surface-container: #f3edf7;
-  --md-outline: #79747e;
+  --md-primary-container: #e8eef8;
+  --md-on-primary-container: #172f50;
+  --md-surface: #ffffff;
+  --md-surface-container: #f0f4fa;
+  --md-outline: #747d8b;
 }
 
 body {
-  background: #f7f2fa;
+  background: #f7f8fc;
 }
 
 .panel,
 .status-bar {
-  border-color: #e7e0eb;
-  border-radius: 24px;
-  box-shadow: 0 1px 3px rgba(30, 20, 45, .08);
+  border-color: #e3e5eb;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(25, 28, 32, .045);
 }
 
 .editor-page-actions {
@@ -804,11 +804,11 @@ body {
   padding: 12px 16px;
   margin: 0 0 18px;
   border-radius: 18px;
-  background: #eee7f4;
+  background: #e8eef8;
 }
 
 .page-label {
-  color: #494052;
+  color: #294d7b;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .12em;
@@ -820,18 +820,18 @@ body {
 }
 
 .button-primary:hover {
-  background: #57418f;
+  background: #244b82;
 }
 
 .button-secondary {
-  border-color: #d0c8d6;
-  background: #f3edf7;
-  color: #494052;
+  border-color: #c5ccd7;
+  background: #f0f4fa;
+  color: #29415f;
 }
 
 .button-secondary:hover {
-  border-color: #b8acc5;
-  background: #e9e0ef;
+  border-color: #8d9bb0;
+  background: #e8eef8;
 }
 
 .button-example {
