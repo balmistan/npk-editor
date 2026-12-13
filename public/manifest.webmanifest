@@ -9,7 +9,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f7f8fc",
-  "theme_color": "#8b35ee",
+  "theme_color": "#315d9b",
   "icons": [
     {
       "src": "./pwa-icon.svg",
