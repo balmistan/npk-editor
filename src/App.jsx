@@ -664,6 +664,18 @@ function App() {
           <p>Nutze oben die Dateiverwaltung, um eine eigene JSON-Datei zu öffnen oder die Beispieldaten auszuprobieren.</p>
         </section>
       )}
+      <div className="editor-page-actions">
+        <span className="page-label">BEARBEITEN</span>
+        <button
+          className="button button-secondary"
+          type="button"
+          onClick={handleOpenViewer}
+          disabled={!data}
+        >
+          Visualisieren
+        </button>
+      </div>
+
     </main>
   );
 }
