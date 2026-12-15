@@ -47,12 +47,12 @@ export default function ActivityEditor({ row, onChange }) {
       </div>
 
       <div className="field">
-        <label htmlFor="edit-shift">Schicht (immer Text)</label>
+        <label htmlFor="edit-shift">Schicht</label>
         <input id="edit-shift" value={String(row[3] ?? '')} onChange={event => onChange(3, event.target.value)} />
       </div>
 
       <div className="field">
-        <label htmlFor="edit-code">Tätigkeitscode (immer Text)</label>
+        <label htmlFor="edit-code">Tätigkeitscode</label>
         <input id="edit-code" value={String(row[4] ?? '')} onChange={event => onChange(4, event.target.value)} />
       </div>
     </div>
