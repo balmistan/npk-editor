@@ -38,6 +38,8 @@ Die Daten werden als JSON-Objekt gespeichert. Die Wochentage verwenden diese Sch
 - `samstagtabelle`
 - `sonntagtabelle`
 
+Das optionale Feld `arbeit-ort` enthält die allgemeine Bezeichnung des Arbeitsortes oder Einsatzbereichs. Es ersetzt den früheren Schlüssel `bahnhof_ort`. Ältere JSON-Dateien mit `bahnhof_ort` werden weiterhin gelesen und beim Normalisieren auf `arbeit-ort` umgestellt.
+
 Jeder vorhandene Wochentag enthält eine Liste von Tabellen. Eine Tabelle enthält Zeilen. Aktivitätszeilen verwenden mindestens fünf Felder; das dritte Feld enthält ein Array mit Zeitangabe und Farbe. Informationszeilen können mit `INFO ` beginnen.
 
 ## Lokal entwickeln
