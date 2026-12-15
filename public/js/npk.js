@@ -56,7 +56,7 @@ function validateData(data) {
         throw new Error('"zielbild" muss ein JSON-Objekt sein.');
     }
 
-    for (const [dayName, , property] of dayTables) {
+    for (const [, , property] of dayTables) {
         const tables = data[property] ?? [];
 
         if (!Array.isArray(tables)) {
@@ -374,7 +374,8 @@ function showDay(id, name) {
                 name: validDay.name,
             })
         );
-    } catch (error) {
+    } catch {
+        // Local storage may be unavailable; the selected day still works for this session.
     }
 
     document.getElementById("dayMenu").classList.remove("show");
@@ -448,8 +449,8 @@ async function importJsonFile(file) {
                 STORAGE_KEY,
                 JSON.stringify(data)
             );
-        } catch (storageError) {
-            return;
+        } catch {
+            // Rendering succeeded; persistence is optional when storage is unavailable.
         }
 
     } catch (error) {
@@ -667,7 +668,7 @@ window.addEventListener("DOMContentLoaded", () => {
             selectedDay = JSON.parse(savedDay);
         }
 
-    } catch (error) {
+    } catch {
         selectedDay = null;
     }
 
