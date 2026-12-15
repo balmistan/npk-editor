@@ -339,6 +339,22 @@ function App() {
     setStatus('Aktivität gelöscht. Änderung noch nicht lokal gespeichert.');
   }
 
+  function handleAddActivityBeforeSelected() {
+    if (!selectedActivity || !data) return;
+
+    const nextData = cloneData(data);
+    const newRow = ['', '', ['', 'blue'], '', ''];
+    const newIndex = selectedActivity.index;
+
+    nextData[selectedDay][selectedTable].splice(newIndex, 0, newRow);
+
+    setData(nextData);
+    updateJsonText(nextData);
+    setSelectedRow(newIndex);
+    setHasUnsavedChanges(true);
+    setStatus('Neue Aktivität wurde direkt über der ausgewählten Zeile eingefügt. Bitte ausfüllen und lokal speichern.');
+  }
+
   function handleAddActivityAfterSelected() {
     if (!selectedActivity || !data) return;
 
@@ -601,11 +617,14 @@ function App() {
 
             {selectedActivity && (
               <div className="row-edit-actions">
-                <button className="button button-delete" onClick={handleDeleteSelectedActivity}>
-                  Zeile entfernen
+                <button className="button button-secondary" type="button" onClick={handleAddActivityBeforeSelected}>
+                  ↑ Neue Zeile darüber einfügen
                 </button>
-                <button className="button button-secondary" onClick={handleAddActivityAfterSelected}>
-                  Neue Zeile darunter einfügen
+                <button className="button button-secondary" type="button" onClick={handleAddActivityAfterSelected}>
+                  ↓ Neue Zeile darunter einfügen
+                </button>
+                <button className="button button-delete" type="button" onClick={handleDeleteSelectedActivity}>
+                  Zeile entfernen
                 </button>
               </div>
             )}
