@@ -14,7 +14,7 @@ Eine browserbasierte Anwendung zum Anzeigen und Bearbeiten von Wochen- und Einsa
 
 ## Anwendung verwenden
 
-Der Viewer befindet sich unter `/NPK.html`.
+Der Viewer wird direkt über die Startseite unter `/` geöffnet. Die Viewer-Oberfläche wird beim Build in die `index.html` integriert.
 
 Der Editor wird über den Anwendungsstart mit dem URL-Parameter `?edit=1` geöffnet, beispielsweise:
 
