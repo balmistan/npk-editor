@@ -4,7 +4,7 @@ Eine browserbasierte Anwendung zum Anzeigen und Bearbeiten von Wochen- und Einsa
 
 ## Funktionen
 
-- Wochenpläne im NPK-Viewer anzeigen.
+- Wochenpläne im Viewer anzeigen.
 - Eigene JSON-Dateien im Editor öffnen und bearbeiten.
 - Tage, Tabellen und Aktivitäten verwalten.
 - Tabelleninformationen und Aktivitäten direkt oder im JSON-Editor ändern.
