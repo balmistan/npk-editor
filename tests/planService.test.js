@@ -29,6 +29,28 @@ test('rejects a malformed activity row', () => {
   assert.throws(() => validatePlanData(malformed), /Ungültige Aktivität/);
 });
 
+test('renames the legacy bahnhof_ort key to arbeit-ort', () => {
+  const legacy = {
+    bahnhof_ort: 'Bahnhof Mitte',
+    montagtabelle: [[['1', 'Aktivität', ['07:00', 'blue'], 'Team', '101']]],
+  };
+  const normalized = normalizePlanData(legacy);
+  assert.equal(normalized['arbeit-ort'], 'Bahnhof Mitte');
+  assert.equal(Object.hasOwn(normalized, 'bahnhof_ort'), false);
+  assert.equal(Object.hasOwn(legacy, 'bahnhof_ort'), true);
+});
+
+test('keeps arbeit-ort when both the new and legacy keys are present', () => {
+  const source = {
+    'arbeit-ort': 'Lager',
+    bahnhof_ort: 'Bahnhof',
+    montagtabelle: [[['1', 'Aktivität', ['07:00', 'blue'], 'Team', '101']]],
+  };
+  const normalized = normalizePlanData(source);
+  assert.equal(normalized['arbeit-ort'], 'Lager');
+  assert.equal(Object.hasOwn(normalized, 'bahnhof_ort'), false);
+});
+
 test('normalizes activity fields without changing the source object', () => {
   const source = {
     montagtabelle: [[['1', 'Aktivität', ['07:00', 'blue'], 12, 34]]],
