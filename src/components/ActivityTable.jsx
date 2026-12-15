@@ -53,6 +53,8 @@ export default function ActivityTable({ availableDays, selectedDay, selectedTabl
                 cells.push(
                   <td key="place" rowSpan={rowSpan}>{firstText.trim()}</td>
                 );
+                // Tracks the remaining row span for the following table rows.
+                // eslint-disable-next-line react-hooks/immutability
                 rowCountDown = rowSpan;
               }
 
