@@ -3,23 +3,23 @@ import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-function npkSinglePagePlugin() {
-  const npkHtml = readFileSync(resolve(process.cwd(), 'public/NPK.html'), 'utf8')
-  const npkCss = readFileSync(resolve(process.cwd(), 'public/css/npk.css'), 'utf8')
-  const npkJs = readFileSync(resolve(process.cwd(), 'public/js/npk.js'), 'utf8')
-  const bodyMatch = npkHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
+function wochenplanSinglePagePlugin() {
+  const wochenplanHtml = readFileSync(resolve(process.cwd(), 'public/Wochenplan.html'), 'utf8')
+  const wochenplanCss = readFileSync(resolve(process.cwd(), 'public/css/wochenplan.css'), 'utf8')
+  const wochenplanJs = readFileSync(resolve(process.cwd(), 'public/js/wochenplan.js'), 'utf8')
+  const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
 
   if (!bodyMatch) {
-    throw new Error('The NPK viewer HTML does not contain a body element.')
+    throw new Error('The Wochenplan viewer HTML does not contain a body element.')
   }
 
   const viewerMarkup = bodyMatch[1].replace(
-    /<script\b[^>]*src=["'][^"']*npk\.js["'][^>]*>\s*<\/script>/i,
+    /<script\b[^>]*src=["'][^"']*wochenplan\.js["'][^>]*>\s*<\/script>/i,
     ''
   )
 
   return {
-    name: 'npk-single-page',
+    name: 'wochenplan-single-page',
     enforce: 'pre',
     generateBundle() {
       const assets = [
@@ -40,30 +40,30 @@ function npkSinglePagePlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const styles = `<style id="npk-viewer-styles" media="not all">\n${npkCss}\n</style>`
-        const viewer = `<div id="npk-viewer" hidden>${viewerMarkup}</div>
+        const styles = `<style id="wochenplan-viewer-styles" media="not all">\n${wochenplanCss}\n</style>`
+        const viewer = `<div id="wochenplan-viewer" hidden>${viewerMarkup}</div>
 <script>
 (() => {
   if (new URLSearchParams(window.location.search).get('edit') === '1') return;
 
-  const viewer = document.getElementById('npk-viewer');
+  const viewer = document.getElementById('wochenplan-viewer');
   if (!viewer) return;
 
   viewer.hidden = false;
 
-  const viewerStyles = document.getElementById('npk-viewer-styles');
+  const viewerStyles = document.getElementById('wochenplan-viewer-styles');
   if (viewerStyles) {
     document.head.appendChild(viewerStyles);
     viewerStyles.media = 'all';
   }
 
-  ${npkJs}
+  ${wochenplanJs}
 })();
 </script>`
 
         return html
           .replace('</head>', `${styles}\n</head>`)
-          .replace('<!-- NPK_VIEWER -->', viewer)
+          .replace('<!-- Wochenplan_VIEWER -->', viewer)
       },
     },
   }
@@ -74,5 +74,5 @@ export default defineConfig({
   devtools: {
     apply: 'serve',
   },
-  plugins: [npkSinglePagePlugin(), react()],
+  plugins: [wochenplanSinglePagePlugin(), react()],
 })
