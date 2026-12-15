@@ -65,6 +65,12 @@ export function normalizePlanData(source) {
 
       table.forEach(row => {
         if (!Array.isArray(row) || isInfoRow(row) || row.length < 5) return;
+        row[0] = String(row[0] ?? '');
+        row[1] = String(row[1] ?? '');
+        row[2] = [
+          String(row[2]?.[0] ?? ''),
+          String(row[2]?.[1] ?? ''),
+        ];
         row[3] = String(row[3] ?? '');
         row[4] = String(row[4] ?? '');
       });
