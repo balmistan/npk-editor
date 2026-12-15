@@ -669,8 +669,8 @@ function App() {
       </div>
 
       <footer className="github-footer">
-        <a href="https://github.com/balmistan/wochenplan-editor" target="_blank" rel="noopener noreferrer">
-          Quellcode auf GitHub ansehen · Fehler melden
+        <a href="https://github.com/balmistan/wochenplan-app/issues/new" target="_blank" rel="noopener noreferrer">
+          Verbesserung vorschlagen oder Fehler melden
         </a>
       </footer>
 
