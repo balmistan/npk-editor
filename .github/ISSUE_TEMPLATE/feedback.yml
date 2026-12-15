@@ -1,0 +1,42 @@
+name: Vorschlag oder Fehlerbericht
+description: Teile eine Idee zur Verbesserung oder melde einen Fehler.
+title: "[Feedback] "
+labels: []
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Worum geht es?
+      options:
+        - Verbesserungsvorschlag
+        - Neue Funktion
+        - Fehler
+        - Sonstiges
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Beschreibung
+      description: Was möchtest du vorschlagen oder was ist passiert?
+      placeholder: Beschreibe deine Idee oder den Fehler möglichst verständlich.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Schritte zum Nachvollziehen (bei Fehlern)
+      description: Welche Schritte führen zu dem Problem? Was hast du erwartet und was ist stattdessen passiert?
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Gerät und Browser (optional)
+      description: Zum Beispiel Android mit Chrome oder Windows mit Firefox.
+    validations:
+      required: false
