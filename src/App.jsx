@@ -668,6 +668,12 @@ function App() {
         </button>
       </div>
 
+      <footer className="github-footer">
+        <a href="https://github.com/balmistan/npk-editor" target="_blank" rel="noopener noreferrer">
+          Quellcode auf GitHub ansehen · Fehler melden
+        </a>
+      </footer>
+
     </main>
   );
 }
