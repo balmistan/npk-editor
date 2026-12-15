@@ -1,4 +1,4 @@
-# NPK Wochenplan – Viewer und Editor
+# Wochenplan – Viewer und Editor
 
 Eine browserbasierte Anwendung zum Anzeigen und Bearbeiten von Wochen- und Einsatzplänen im JSON-Format. Die Oberfläche und die Beispieldaten sind derzeit auf Deutsch ausgelegt.
 
