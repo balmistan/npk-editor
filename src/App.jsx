@@ -45,9 +45,9 @@ function App() {
   useEffect(() => {
     let openedFromViewer = false;
 
-    if (new URLSearchParams(window.location.search).get('from') === 'npk') {
+    if (new URLSearchParams(window.location.search).get('from') === 'wochenplan') {
       try {
-        const savedData = window.localStorage.getItem('npkDatenV1');
+        const savedData = window.localStorage.getItem('wochenplanDatenV1');
 
         if (savedData) {
           const parsed = JSON.parse(savedData);
@@ -55,16 +55,16 @@ function App() {
 
           const normalized = normalizePlanData(parsed);
           setData(normalized);
-          setFileName('npk-daten.json');
+          setFileName('wochenplan-daten.json');
           setCurrentVersionId(null);
           setHasUnsavedChanges(false);
           setEditorText(JSON.stringify(normalized, null, 2));
-          setStatus('Die Daten aus dem NPK-Viewer wurden geöffnet.');
+          setStatus('Die Daten aus dem Wochenplan-Viewer wurden geöffnet.');
           openedFromViewer = true;
         }
       } catch (error) {
         console.error(error);
-        setStatus('Die Daten aus dem NPK-Viewer konnten nicht gelesen werden.');
+        setStatus('Die Daten aus dem Wochenplan-Viewer konnten nicht gelesen werden.');
       }
     }
 
@@ -422,11 +422,11 @@ function App() {
     if (!data) return;
 
     try {
-      window.localStorage.setItem('npkDatenV1', JSON.stringify(data));
+      window.localStorage.setItem('wochenplanDatenV1', JSON.stringify(data));
       window.location.href = './';
     } catch (error) {
       console.error(error);
-      setStatus('Die Daten konnten nicht an den NPK-Viewer übergeben werden.');
+      setStatus('Die Daten konnten nicht an den Wochenplan-Viewer übergeben werden.');
     }
   }
 
@@ -669,7 +669,7 @@ function App() {
       </div>
 
       <footer className="github-footer">
-        <a href="https://github.com/balmistan/npk-editor" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/balmistan/wochenplan-editor" target="_blank" rel="noopener noreferrer">
           Quellcode auf GitHub ansehen · Fehler melden
         </a>
       </footer>
