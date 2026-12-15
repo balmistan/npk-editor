@@ -290,13 +290,9 @@ function App() {
     const row = nextData[selectedDay][selectedTable][selectedActivity.index];
 
     if (fieldIndex === 2) {
-      row[2] = [value.time, value.color];
+      row[2] = [String(value.time ?? ''), String(value.color ?? '')];
     } else {
-      row[fieldIndex] = value;
-    }
-
-    if (fieldIndex === 3 || fieldIndex === 4) {
-      row[fieldIndex] = String(value);
+      row[fieldIndex] = String(value ?? '');
     }
 
     setData(nextData);
