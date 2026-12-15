@@ -20,3 +20,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
+
+/* Prevent the browser's pull-to-refresh gesture in the installed PWA. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
