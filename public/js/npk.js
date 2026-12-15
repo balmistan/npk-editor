@@ -124,8 +124,8 @@ function renderData(rawData) {
     createTable(samstagtabelle, "Samstag", "samstag-id");
     createTable(sonntagtabelle, "Sonntag", "sonntag-id");
 
-    document.getElementById("bahnhof-ort").textContent = String(
-        data.bahnhof_ort ?? ""
+    document.getElementById("arbeit-ort").textContent = String(
+        data["arbeit-ort"] ?? data.bahnhof_ort ?? ""
     );
 
     document.getElementById("version").textContent = String(
