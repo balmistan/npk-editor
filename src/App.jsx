@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
+
+// These effects hydrate local data and reconcile selections after data changes.
+/* eslint-disable react-hooks/set-state-in-effect */
 import './App.css';
 
 import DaySelector from './components/DaySelector';
@@ -243,17 +246,6 @@ function App() {
     }
 
     event.target.value = '';
-  }
-
-  function handleDayChange(event) {
-    setSelectedDay(event.target.value);
-    setSelectedTable(0);
-    setSelectedRow(null);
-  }
-
-  function handleTableChange(event) {
-    setSelectedTable(Number(event.target.value));
-    setSelectedRow(null);
   }
 
   function updateInfoPart(part, value) {
@@ -675,6 +667,12 @@ function App() {
           Visualisieren
         </button>
       </div>
+
+      <footer className="github-footer">
+        <a href="https://github.com/balmistan/npk-editor" target="_blank" rel="noopener noreferrer">
+          Quellcode auf GitHub ansehen · Fehler melden
+        </a>
+      </footer>
 
     </main>
   );
