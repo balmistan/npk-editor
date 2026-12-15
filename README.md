@@ -86,7 +86,7 @@ GitHub Actions führt bei Pull Requests gegen `main` sowie bei Pushes auf `main`
 4. Code mit `npm run lint` prüfen.
 5. Die Produktionsversion mit `npm run build` erzeugen.
 
-Bei erfolgreichem Build wird der Inhalt von `dist/` als GitHub-Actions-Artefakt `npk-editor-dist` für 14 Tage gespeichert. Das Build-Verzeichnis wird nicht in das Git-Repository eingecheckt. Das Artefakt kann im jeweiligen Actions-Lauf heruntergeladen werden.
+Bei erfolgreichem Build wird der Inhalt von `dist/` als GitHub-Actions-Artefakt `wochenplan-editor-dist` für 14 Tage gespeichert. Das Build-Verzeichnis wird nicht in das Git-Repository eingecheckt. Das Artefakt kann im jeweiligen Actions-Lauf heruntergeladen werden.
 
 Dependabot prüft npm-Abhängigkeiten und GitHub-Actions-Versionen wöchentlich und kann Aktualisierungs-Pull-Requests erstellen. Sicherheitswarnungen und automatische Sicherheitsupdates müssen zusätzlich in den Repository-Einstellungen unter **Settings → Code security and analysis** aktiviert sein.
 
