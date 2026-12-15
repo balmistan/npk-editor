@@ -41,7 +41,7 @@ export function getInfoText(row) {
   return colonIndex >= 0 ? value.slice(colonIndex + 1).trim() : '';
 }
 
-export function getTableLabel(table, index) {
+export function getTableLabel(table) {
   const descriptionRow = Array.isArray(table) ? table.find(isInfoRow) : null;
   const description = getInfoText(descriptionRow);
   return description;
