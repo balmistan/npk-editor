@@ -958,3 +958,28 @@ body {
     padding: 0.1rem;
   }
 }
+
+
+/* Discreet link to the project's source code. */
+.github-footer {
+  padding: 8px 0;
+  margin-top: 28px;
+  text-align: center;
+}
+
+.github-footer a {
+  color: #64748b;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.github-footer a:hover {
+  color: #315d9b;
+  text-decoration: underline;
+}
+
+.github-footer a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid #315d9b;
+  outline-offset: 3px;
+}
