@@ -50,6 +50,12 @@ export function getTableLabel(table) {
 export function normalizePlanData(source) {
   const data = cloneData(source);
 
+  // Migrate the former station-specific key while keeping older JSON files compatible.
+  if (!Object.hasOwn(data, 'arbeit-ort') && Object.hasOwn(data, 'bahnhof_ort')) {
+    data['arbeit-ort'] = data.bahnhof_ort;
+  }
+  delete data.bahnhof_ort;
+
   for (const day of DAYS) {
     const tables = data?.[day.key];
     if (!Array.isArray(tables)) continue;
