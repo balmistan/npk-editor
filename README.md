@@ -86,6 +86,8 @@ Der Webserver, der die Anwendung bereitstellt, kann unabhängig davon übliche t
 
 Die Anwendung enthält ein Web-App-Manifest und einen Service Worker. Der Service Worker speichert App-Ressourcen für die Offline-Nutzung zwischen. Die Offline-Funktion sollte nach jeder Bereitstellung auf den tatsächlich verwendeten Geräten getestet werden; insbesondere können Browser- und Hosting-Konfigurationen das Verhalten beeinflussen.
 
-## Projektstatus und Lizenz
+## Lizenz
 
-Das Projekt befindet sich in Entwicklung. Für dieses Repository ist derzeit keine Open-Source-Lizenz festgelegt. Die öffentliche Sichtbarkeit des GitHub-Repositories bedeutet nicht automatisch, dass Dritte den Code frei weiterverwenden, verändern oder weiterveröffentlichen dürfen. Eine Lizenz kann später ausdrücklich ergänzt werden.
+Der Projektcode einschließlich der im Repository enthaltenen PWA- und Favicon-SVG-Icons wird unter der MIT-Lizenz veröffentlicht. Siehe [LICENSE](./LICENSE).
+
+Die MIT-Lizenz gilt für die eigenen Projektdateien. Externe Bibliotheken und Abhängigkeiten unterliegen weiterhin ihren jeweiligen Lizenzen.
