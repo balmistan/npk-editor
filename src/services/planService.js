@@ -73,8 +73,34 @@ export function validatePlanData(data) {
     throw new Error('Die JSON-Wurzel muss ein Objekt sein.');
   }
 
-  const hasDay = DAYS.some(day => Array.isArray(data[day.key]));
-  if (!hasDay) {
+  const presentDays = DAYS.filter(day => Object.hasOwn(data, day.key));
+  if (presentDays.length === 0) {
     throw new Error('Keine gültigen Tages-Tabellen gefunden.');
+  }
+
+  for (const day of presentDays) {
+    const tables = data[day.key];
+
+    if (!Array.isArray(tables) || tables.length === 0) {
+      throw new Error(`Die Daten für ${day.label} müssen eine nicht leere Tabellenliste sein.`);
+    }
+
+    tables.forEach((table, tableIndex) => {
+      if (!Array.isArray(table)) {
+        throw new Error(`Tabelle ${tableIndex + 1} am ${day.label} muss ein Array sein.`);
+      }
+
+      table.forEach((row, rowIndex) => {
+        if (!Array.isArray(row)) {
+          throw new Error(`Zeile ${rowIndex + 1} in Tabelle ${tableIndex + 1} am ${day.label} muss ein Array sein.`);
+        }
+
+        if (isInfoRow(row)) return;
+
+        if (row.length < 5 || !Array.isArray(row[2]) || row[2].length < 2) {
+          throw new Error(`Ungültige Aktivität in Zeile ${rowIndex + 1}, Tabelle ${tableIndex + 1} am ${day.label}. Erwartet werden mindestens fünf Felder und ein Zeit/Farb-Array.`);
+        }
+      });
+    });
   }
 }
