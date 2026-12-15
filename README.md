@@ -74,6 +74,20 @@ Tests ausführen:
 npm test
 ```
 
+## Automatische Prüfungen und Build
+
+GitHub Actions führt bei Pull Requests gegen `main` sowie bei Pushes auf `main` und `maintenance` folgende Schritte aus:
+
+1. Abhängigkeiten mit `npm ci` installieren.
+2. Abhängigkeiten mit `npm audit --audit-level=high` auf bekannte Sicherheitslücken prüfen.
+3. Tests mit `npm test` ausführen.
+4. Code mit `npm run lint` prüfen.
+5. Die Produktionsversion mit `npm run build` erzeugen.
+
+Bei erfolgreichem Build wird der Inhalt von `dist/` als GitHub-Actions-Artefakt `npk-editor-dist` für 14 Tage gespeichert. Das Build-Verzeichnis wird nicht in das Git-Repository eingecheckt. Das Artefakt kann im jeweiligen Actions-Lauf heruntergeladen werden.
+
+Dependabot prüft npm-Abhängigkeiten und GitHub-Actions-Versionen wöchentlich und kann Aktualisierungs-Pull-Requests erstellen. Sicherheitswarnungen und automatische Sicherheitsupdates müssen zusätzlich in den Repository-Einstellungen unter **Settings → Code security and analysis** aktiviert sein.
+
 ## Datenschutz und Datenspeicherung
 
 Die ausgewählten JSON-Dateien werden clientseitig im Browser verarbeitet. Die Anwendung enthält keine Funktion, die ausgewählte JSON-Dateien an einen App-Server hochlädt. Gespeicherte Versionen liegen lokal in IndexedDB; die Übergabe zwischen Viewer und Editor verwendet lokalen Web Storage.
