@@ -1,0 +1,143 @@
+
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Wochenplan Viewer</title>
+    <meta name="application-name" content="Wochenplan" />
+    <meta name="theme-color" content="#24496B" />
+
+<link rel="stylesheet" href="./css/wochenplan.css" />
+</head>
+
+<body>
+
+<noscript>
+    <div style="padding: 20px; font-family: system-ui, sans-serif">
+        Bitte JavaScript aktivieren, um den Wochenplan-Wochenplan zu verwenden.
+    </div>
+</noscript>
+
+<nav class="nav">
+
+    <span class="noprintable">
+        <button
+            id="lockBtn"
+            class="lock-btn notprintable"
+            aria-label="Scroll sperren oder freigeben"
+        >
+            <svg
+                class="icon-unlocked"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <rect x="5" y="11" width="14" height="9" rx="2" ry="2" />
+                <circle cx="12" cy="15.5" r="1.3" />
+                <path d="M19 7a4 4 0 0 0-4-4h-1" />
+                <path d="M19 11V7" />
+            </svg>
+
+            <svg
+                class="icon-locked"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                <rect x="5" y="11" width="14" height="9" rx="2" ry="2" />
+                <circle cx="12" cy="15.5" r="1.3" />
+            </svg>
+        </button>
+    </span>
+
+    <div id="info-header">
+        <span id="arbeit-ort" class="printable"></span>
+        <span id="version"></span>
+    </div>
+
+    <button id="menuBtn" class="printable" type="button">WT ▼</button>
+
+    <div id="dayMenu" class="dropdown notprintable">
+        <div class="day" data-day="Montag" data-id="montag-id">Montag</div>
+        <div class="day" data-day="Dienstag" data-id="dienstag-id">Dienstag</div>
+        <div class="day" data-day="Mittwoch" data-id="mittwoch-id">Mittwoch</div>
+        <div class="day" data-day="Donnerstag" data-id="donnerstag-id">Donnerstag</div>
+        <div class="day" data-day="Freitag" data-id="freitag-id">Freitag</div>
+        <div class="day" data-day="Samstag" data-id="samstag-id">Samstag</div>
+        <div class="day" data-day="Sonntag" data-id="sonntag-id">Sonntag</div>
+    </div>
+
+    <div class="options-menu-container">
+        <button
+            id="optionsMenuButton"
+            type="button"
+            aria-label="Weitere Optionen"
+            aria-expanded="false"
+        >
+            ⋮
+        </button>
+
+        <div id="optionsDropdown" hidden>
+            <button type="button" id="openJsonButton">Datei öffnen</button>
+            <button type="button" id="printButton">Drucken</button>
+            <button type="button" id="editJsonButton">Bearbeiten</button>
+            <div class="menu-divider" role="separator"></div>
+            <button type="button" id="clearLocalDataButton" class="danger-action">Browserdaten löschen</button>
+        </div>
+
+        <input
+            type="file"
+            id="dateiAuswahl"
+            accept=".json,application/json"
+            hidden
+        />
+    </div>
+
+</nav>
+
+<div id="scroll-area">
+    <div id="montag-id" class="wday"></div>
+    <div id="dienstag-id" class="wday"></div>
+    <div id="mittwoch-id" class="wday"></div>
+    <div id="donnerstag-id" class="wday"></div>
+    <div id="freitag-id" class="wday"></div>
+    <div id="samstag-id" class="wday"></div>
+    <div id="sonntag-id" class="wday"></div>
+</div>
+
+<div
+    id="codeModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Zielbild"
+>
+    <div class="modal-content">
+        <button
+            class="close-btn"
+            id="closeModal"
+            type="button"
+            aria-label="Schließen"
+        >
+            &times;
+        </button>
+        <div id="modalText"></div>
+    </div>
+</div>
+
+<script src="./js/wochenplan.js" defer></script>
+
+</body>
+</html>
