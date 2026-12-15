@@ -851,7 +851,7 @@ body {
     z-index: 30;
   }
 
-  .npk-viewer-frame {
+  .wochenplan-viewer-frame {
     height: 78vh;
     min-height: 560px;
   }
