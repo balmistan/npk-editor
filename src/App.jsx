@@ -41,6 +41,7 @@ function App() {
   const [savedVersions, setSavedVersions] = useState([]);
   const [currentVersionId, setCurrentVersionId] = useState(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [dialog, setDialog] = useState(null);
 
   useEffect(() => {
     let openedFromViewer = false;
@@ -175,8 +176,26 @@ function App() {
 
 
   async function handleDeleteVersion(id, fileName) {
-    const confirmed = window.confirm(`Möchtest du die gespeicherte Version „${fileName || 'daten.json'}“ wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.`);
-    if (!confirmed) return;
+    setDialog({
+      title: 'Version löschen?',
+      message: `Möchtest du die gespeicherte Version „${fileName || 'daten.json'}“ wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.`,
+      confirmLabel: 'Version löschen',
+      onConfirm: async () => {
+        try {
+          await deleteVersion(id);
+          await refreshSavedVersions();
+          if (Number(id) === Number(currentVersionId)) {
+            setCurrentVersionId(null);
+            setHasUnsavedChanges(true);
+          }
+          setStatus(`Die gespeicherte Version „${fileName || 'daten.json'}“ wurde gelöscht. Die aktuell geöffneten Daten bleiben unverändert und sind jetzt nicht gespeichert.`);
+        } catch (error) {
+          console.error(error);
+          setStatus('Die gespeicherte Version konnte nicht gelöscht werden.');
+        }
+      },
+    });
+    return;
 
     try {
       await deleteVersion(id);
@@ -326,8 +345,30 @@ function App() {
   function handleDeleteSelectedActivity() {
     if (!selectedActivity || !data) return;
 
-    const confirmed = window.confirm('Möchtest du die ausgewählte Aktivität wirklich löschen?');
-    if (!confirmed) return;
+    if (activities.length <= 1) {
+      setDialog({
+        title: 'Aktivität kann nicht entfernt werden',
+        message: 'Die letzte verbleibende Aktivität einer Tabelle kann nicht gelöscht werden. Füge zuerst eine weitere Aktivität hinzu.',
+        alertOnly: true,
+      });
+      return;
+    }
+
+    setDialog({
+      title: 'Aktivität entfernen?',
+      message: 'Möchtest du die ausgewählte Aktivität wirklich löschen?',
+      confirmLabel: 'Entfernen',
+      onConfirm: () => {
+        const nextData = cloneData(data);
+        nextData[selectedDay][selectedTable].splice(selectedActivity.index, 1);
+        setData(nextData);
+        updateJsonText(nextData);
+        setSelectedRow(null);
+        setHasUnsavedChanges(true);
+        setStatus('Aktivität gelöscht. Änderung noch nicht lokal gespeichert.');
+      },
+    });
+    return;
 
     const nextData = cloneData(data);
     nextData[selectedDay][selectedTable].splice(selectedActivity.index, 1);
@@ -398,8 +439,23 @@ function App() {
       return;
     }
 
-    const confirmed = window.confirm('Möchtest du die ausgewählte Tabelle wirklich löschen? Alle enthaltenen Aktivitäten gehen dabei verloren.');
-    if (!confirmed) return;
+    setDialog({
+      title: 'Tabelle löschen?',
+      message: 'Möchtest du die ausgewählte Tabelle wirklich löschen? Alle enthaltenen Aktivitäten gehen dabei verloren.',
+      confirmLabel: 'Tabelle löschen',
+      onConfirm: () => {
+        const nextData = cloneData(data);
+        nextData[selectedDay].splice(selectedTable, 1);
+        const nextIndex = Math.min(selectedTable, nextData[selectedDay].length - 1);
+        setData(nextData);
+        updateJsonText(nextData);
+        setSelectedTable(nextIndex);
+        setSelectedRow(null);
+        setHasUnsavedChanges(true);
+        setStatus('Tabelle wurde gelöscht. Änderung noch nicht lokal gespeichert.');
+      },
+    });
+    return;
 
     const nextData = cloneData(data);
     nextData[selectedDay].splice(selectedTable, 1);
@@ -682,6 +738,36 @@ function App() {
           Visualisieren
         </button>
       </div>
+
+      {dialog && (
+        <div className="dialog-backdrop" onMouseDown={event => {
+          if (event.target === event.currentTarget) setDialog(null);
+        }}>
+          <section className="app-dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+            <div className={`dialog-icon ${dialog.alertOnly ? 'dialog-icon-info' : 'dialog-icon-warning'}`} aria-hidden="true">
+              {dialog.alertOnly ? '!' : '?'}
+            </div>
+            <div className="dialog-content">
+              <h2 id="dialog-title">{dialog.title}</h2>
+              <p id="dialog-message">{dialog.message}</p>
+            </div>
+            <div className="dialog-actions">
+              {dialog.alertOnly ? (
+                <button className="button button-primary" type="button" onClick={() => setDialog(null)}>Verstanden</button>
+              ) : (
+                <>
+                  <button className="button button-secondary" type="button" onClick={() => setDialog(null)}>Abbrechen</button>
+                  <button className="button button-delete" type="button" onClick={() => {
+                    const action = dialog.onConfirm;
+                    setDialog(null);
+                    action?.();
+                  }}>{dialog.confirmLabel || 'Bestätigen'}</button>
+                </>
+              )}
+            </div>
+          </section>
+        </div>
+      )}
 
       <footer className="github-footer">
         <a href="https://github.com/balmistan/wochenplan-app/issues/new" target="_blank" rel="noopener noreferrer">
