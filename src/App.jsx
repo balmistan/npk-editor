@@ -196,21 +196,6 @@ function App() {
       },
     });
     return;
-
-    try {
-      await deleteVersion(id);
-      await refreshSavedVersions();
-
-      if (Number(id) === Number(currentVersionId)) {
-        setCurrentVersionId(null);
-        setHasUnsavedChanges(true);
-      }
-
-      setStatus(`Die gespeicherte Version „${fileName || 'daten.json'}“ wurde gelöscht. Die aktuell geöffneten Daten bleiben unverändert und sind jetzt nicht gespeichert.`);
-    } catch (error) {
-      console.error(error);
-      setStatus('Die gespeicherte Version konnte nicht gelöscht werden.');
-    }
   }
 
 
@@ -369,15 +354,6 @@ function App() {
       },
     });
     return;
-
-    const nextData = cloneData(data);
-    nextData[selectedDay][selectedTable].splice(selectedActivity.index, 1);
-
-    setData(nextData);
-    updateJsonText(nextData);
-    setSelectedRow(null);
-    setHasUnsavedChanges(true);
-    setStatus('Aktivität gelöscht. Änderung noch nicht lokal gespeichert.');
   }
 
   function handleAddActivityBeforeSelected() {
@@ -456,17 +432,6 @@ function App() {
       },
     });
     return;
-
-    const nextData = cloneData(data);
-    nextData[selectedDay].splice(selectedTable, 1);
-    const nextIndex = Math.min(selectedTable, nextData[selectedDay].length - 1);
-
-    setData(nextData);
-    updateJsonText(nextData);
-    setSelectedTable(nextIndex);
-    setSelectedRow(null);
-    setHasUnsavedChanges(true);
-    setStatus('Tabelle wurde gelöscht. Änderung noch nicht lokal gespeichert.');
   }
 
   function handleJsonSave() {
