@@ -983,3 +983,102 @@ body {
   outline: 2px solid #315d9b;
   outline-offset: 3px;
 }
+
+
+/* In-app confirmation and alert dialogs. */
+.dialog-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(17, 29, 46, .48);
+  backdrop-filter: blur(3px);
+  animation: dialog-fade-in .16s ease-out;
+}
+
+.app-dialog {
+  width: min(440px, 100%);
+  padding: 26px;
+  border: 1px solid #e0e6ef;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(17, 29, 46, .24);
+  animation: dialog-rise-in .18s ease-out;
+}
+
+.dialog-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 17px;
+  border-radius: 16px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.dialog-icon-warning {
+  background: #fff1e8;
+  color: #a64b18;
+}
+
+.dialog-icon-info {
+  background: #e8eef8;
+  color: #315d9b;
+}
+
+.dialog-content h2 {
+  margin: 0;
+  color: #172f50;
+  font-size: 21px;
+  letter-spacing: -.025em;
+}
+
+.dialog-content p {
+  margin: 10px 0 0;
+  color: #596779;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+@keyframes dialog-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-rise-in {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 460px) {
+  .app-dialog {
+    padding: 22px;
+    border-radius: 19px;
+  }
+
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-backdrop,
+  .app-dialog {
+    animation: none;
+  }
+}
