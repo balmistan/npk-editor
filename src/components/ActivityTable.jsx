@@ -24,7 +24,7 @@ export default function ActivityTable({ availableDays, selectedDay, selectedTabl
         <table className="db-plan">
           <thead>
             <tr>
-              <th colSpan={2}><span>Auftrag</span></th>
+              <th colSpan={2}><span>Aufgabe</span></th>
               <th><span>Zeitfenster</span></th>
               <th><span>{shortDay}</span></th>
               <th><span>Zielbild</span></th>
@@ -136,7 +136,7 @@ export default function ActivityTable({ availableDays, selectedDay, selectedTabl
               );
             })}
             {activities.length === 0 && (
-              <tr><td colSpan={5} className="empty-state">Keine Aktivitäten in dieser Tabelle.</td></tr>
+              <tr><td colSpan={5} className="empty-state">Keine Aufgaben in dieser Tabelle.</td></tr>
             )}
           </tbody>
         </table>
