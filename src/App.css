@@ -1141,3 +1141,182 @@ body {
   .zielbild-code-field { width: 100%; }
   .zielbild-delete { width: 100%; }
 }
+
+
+/* Keep each Zielbild code and its four description fields visually grouped. */
+.zielbild-panel {
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.zielbild-description {
+  margin: -4px 0 18px;
+  color: #647084;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.zielbild-search {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 14px;
+  background: #f5f7fb;
+}
+
+.zielbild-search > label {
+  color: #465365;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.zielbild-search-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.zielbild-search-control input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid #aeb9c9;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #191c20;
+}
+
+.zielbild-search-control input:focus {
+  border: 2px solid #315d9b;
+  padding: 9px 12px;
+  box-shadow: 0 0 0 3px rgba(49, 93, 155, .10);
+}
+
+.zielbild-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.zielbild-entry {
+  overflow: hidden;
+  border: 1px solid #cbd6e5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(25, 40, 60, .045);
+}
+
+.zielbild-entry-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 17px;
+  border-bottom: 1px solid #dce4f0;
+  background: #eaf0f8;
+}
+
+.zielbild-code-field {
+  width: min(230px, 65%);
+}
+
+.zielbild-code-field input {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #9aacc4;
+  border-radius: 9px;
+  background: #fff;
+  color: #172f50;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+
+.zielbild-delete {
+  flex-shrink: 0;
+}
+
+.zielbild-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+}
+
+.zielbild-description-field {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e1e6ee;
+  border-radius: 11px;
+  background: #fafbfd;
+}
+
+.zielbild-description-field label {
+  color: #294d7b;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.zielbild-description-field textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  padding: 10px 11px;
+  border: 1px solid #cbd2dc;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #26364a;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.zielbild-description-field textarea:focus {
+  border-color: #315d9b;
+  box-shadow: 0 0 0 3px rgba(49, 93, 155, .10);
+}
+
+.zielbild-error {
+  color: #a12c2c;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .zielbild-panel {
+    padding: 15px;
+  }
+
+  .zielbild-search-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .zielbild-search-control .button {
+    width: 100%;
+  }
+
+  .zielbild-entry-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .zielbild-code-field {
+    width: 100%;
+  }
+
+  .zielbild-delete {
+    width: 100%;
+  }
+
+  .zielbild-fields {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
