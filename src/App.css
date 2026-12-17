@@ -1082,3 +1082,65 @@ body {
     animation: none;
   }
 }
+
+
+/* Manual Zielbild code and description editor. */
+.zielbild-panel {
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.zielbild-description {
+  margin: -5px 0 17px;
+  color: #647084;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.zielbild-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.zielbild-entry {
+  display: grid;
+  grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #e4e8ef;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.zielbild-error {
+  margin: 0 0 12px;
+  color: #a12c2c;
+  font-size: 13px;
+}
+
+.zielbild-delete {
+  min-height: 42px;
+  padding: 9px 13px;
+}
+
+@media (max-width: 600px) {
+  .zielbild-panel {
+    padding: 16px;
+  }
+
+  .zielbild-entry {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .zielbild-text-field {
+    grid-column: span 2;
+  }
+
+  .zielbild-delete {
+    grid-column: span 2;
+    width: 100%;
+  }
+}
