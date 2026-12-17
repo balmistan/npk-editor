@@ -1084,63 +1084,520 @@ body {
 }
 
 
-/* Manual Zielbild code and description editor. */
+/* Official NPK Zielbild structure: one code with four independent description fields. */
+.zielbild-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #e4e8ef;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.zielbild-entry-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.zielbild-code-field {
+  width: min(100%, 220px);
+}
+
+.zielbild-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.zielbild-description-field textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 11px 12px;
+  border: 1px solid #d7dee8;
+  border-radius: 9px;
+  background: #fff;
+  color: #172f50;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.zielbild-description-field textarea:focus {
+  outline: 2px solid #8bb5e8;
+  outline-offset: 1px;
+}
+
+@media (max-width: 700px) {
+  .zielbild-fields { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 460px) {
+  .zielbild-entry-heading { align-items: stretch; flex-direction: column; }
+  .zielbild-code-field { width: 100%; }
+  .zielbild-delete { width: 100%; }
+}
+
+
+/* Keep each Zielbild code and its four description fields visually grouped. */
 .zielbild-panel {
   padding: 22px;
   margin-bottom: 20px;
 }
 
 .zielbild-description {
-  margin: -5px 0 17px;
+  margin: -4px 0 18px;
   color: #647084;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+.zielbild-search {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #dce4f0;
+  border-radius: 14px;
+  background: #f5f7fb;
+}
+
+.zielbild-search > label {
+  color: #465365;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.zielbild-search-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.zielbild-search-control input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid #aeb9c9;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #191c20;
+}
+
+.zielbild-search-control input:focus {
+  border: 2px solid #315d9b;
+  padding: 9px 12px;
+  box-shadow: 0 0 0 3px rgba(49, 93, 155, .10);
 }
 
 .zielbild-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 17px;
+  gap: 18px;
+  margin-bottom: 20px;
 }
 
 .zielbild-entry {
-  display: grid;
-  grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid #cbd6e5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(25, 40, 60, .045);
+}
+
+.zielbild-entry-heading {
+  display: flex;
   align-items: end;
-  gap: 12px;
-  padding: 13px;
-  border: 1px solid #e4e8ef;
-  border-radius: 12px;
-  background: #fafbfc;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 17px;
+  border-bottom: 1px solid #dce4f0;
+  background: #eaf0f8;
+}
+
+.zielbild-code-field {
+  width: min(230px, 65%);
+}
+
+.zielbild-code-field input {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #9aacc4;
+  border-radius: 9px;
+  background: #fff;
+  color: #172f50;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+
+.zielbild-delete {
+  flex-shrink: 0;
+}
+
+.zielbild-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+}
+
+.zielbild-description-field {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e1e6ee;
+  border-radius: 11px;
+  background: #fafbfd;
+}
+
+.zielbild-description-field label {
+  color: #294d7b;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.zielbild-description-field textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  padding: 10px 11px;
+  border: 1px solid #cbd2dc;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #26364a;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.zielbild-description-field textarea:focus {
+  border-color: #315d9b;
+  box-shadow: 0 0 0 3px rgba(49, 93, 155, .10);
 }
 
 .zielbild-error {
-  margin: 0 0 12px;
   color: #a12c2c;
   font-size: 13px;
 }
 
-.zielbild-delete {
-  min-height: 42px;
-  padding: 9px 13px;
-}
-
 @media (max-width: 600px) {
   .zielbild-panel {
-    padding: 16px;
+    padding: 15px;
   }
 
-  .zielbild-entry {
-    grid-template-columns: 1fr 1fr;
+  .zielbild-search-control {
+    align-items: stretch;
+    flex-direction: column;
   }
 
-  .zielbild-text-field {
-    grid-column: span 2;
+  .zielbild-search-control .button {
+    width: 100%;
+  }
+
+  .zielbild-entry-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .zielbild-code-field {
+    width: 100%;
   }
 
   .zielbild-delete {
-    grid-column: span 2;
     width: 100%;
   }
+
+  .zielbild-fields {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
+
+/* Zielbild fields follow the code vertically; remove the complete card at the bottom. */
+.zielbild-fields {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.zielbild-description-field textarea {
+  min-height: 82px;
+}
+
+.zielbild-entry-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 13px 16px;
+  border-top: 1px solid #e1e6ee;
+  background: #fafbfd;
+}
+
+@media (max-width: 600px) {
+  .zielbild-entry-footer {
+    padding: 12px;
+  }
+
+  .zielbild-entry-footer .button {
+    width: 100%;
+  }
+}
+
+
+/* Extend the light-blue Zielbild area across the code, descriptions, and remove action. */
+.zielbild-entry {
+  background: #eaf0f8;
+  border-color: #cbd6e5;
+}
+
+.zielbild-entry-heading {
+  background: #eaf0f8;
+  border-bottom-color: #d3deec;
+}
+
+.zielbild-fields {
+  background: #eaf0f8;
+}
+
+.zielbild-description-field {
+  background: #f4f7fc;
+}
+
+.zielbild-entry-footer {
+  background: #eaf0f8;
+  border-top-color: #d3deec;
+}
+
+
+/* Selectable Zielbild overview table and separate edit form. */
+.zielbild-preview-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0 0 14px;
+  border: 1px solid #d5deeb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.zielbild-preview-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.zielbild-preview-table th,
+.zielbild-preview-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #e6ebf2;
+  border-right: 1px solid #edf0f5;
+  vertical-align: top;
+}
+
+.zielbild-preview-table thead th {
+  background: #eaf0f8;
+  color: #294d7b;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.zielbild-preview-table th:first-child {
+  width: 90px;
+}
+
+.zielbild-preview-table tbody th {
+  color: #1d3557;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.zielbild-preview-table td {
+  max-width: 240px;
+  color: #465365;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.zielbild-preview-table tr:last-child th,
+.zielbild-preview-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.zielbild-preview-table th:last-child,
+.zielbild-preview-table td:last-child {
+  border-right: 0;
+}
+
+.zielbild-preview-table tbody tr {
+  cursor: pointer;
+  outline: none;
+  transition: background .12s ease;
+}
+
+.zielbild-preview-table tbody tr:hover {
+  background: #f3f6fb;
+}
+
+.zielbild-preview-table tbody tr.selected {
+  background: #dce8f8;
+  box-shadow: inset 3px 0 #315d9b;
+}
+
+.zielbild-preview-table tbody tr:focus-visible {
+  outline: 2px solid #315d9b;
+  outline-offset: -2px;
+}
+
+.zielbild-preview-empty {
+  color: #9aa4b2;
+}
+
+.zielbild-preview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+
+.zielbild-preview-hint {
+  color: #697586;
+  font-size: 12px;
+}
+
+.zielbild-no-selection {
+  margin: 12px 0 0;
+}
+
+.zielbild-form {
+  padding: 18px;
+  border: 1px solid #cbd6e5;
+  border-radius: 15px;
+  background: #eaf0f8;
+  box-shadow: 0 2px 7px rgba(25, 40, 60, .045);
+}
+
+.zielbild-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.zielbild-form-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.zielbild-form-heading h3 {
+  margin: 0;
+  color: #1d3557;
+  font-size: 18px;
+}
+
+.zielbild-form-code {
+  width: min(230px, 100%);
+  margin-bottom: 16px;
+}
+
+.zielbild-form-code input {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #9aacc4;
+  border-radius: 9px;
+  background: #fff;
+  color: #172f50;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.zielbild-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zielbild-form-field {
+  padding: 12px;
+  border: 1px solid #d5deeb;
+  border-radius: 11px;
+  background: #f4f7fc;
+}
+
+.zielbild-form-field textarea {
+  width: 100%;
+  min-height: 82px;
+  padding: 10px 11px;
+  border: 1px solid #cbd2dc;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #26364a;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.zielbild-form-field textarea:focus,
+.zielbild-form-code input:focus {
+  border-color: #315d9b;
+  box-shadow: 0 0 0 3px rgba(49, 93, 155, .10);
+}
+
+.zielbild-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 15px;
+  margin-top: 15px;
+  border-top: 1px solid #d3deec;
+}
+
+@media (max-width: 600px) {
+  .zielbild-preview-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .zielbild-preview-actions .button {
+    width: 100%;
+  }
+
+  .zielbild-form {
+    padding: 13px;
+  }
+
+  .zielbild-form-footer .button {
+    width: 100%;
+  }
+}
+
+/* Clamp preview text inside the cell without changing native table layout. */
+.zielbild-preview-table td {
+  display: table-cell;
+  overflow: hidden;
+}
+
+.zielbild-preview-cell {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }

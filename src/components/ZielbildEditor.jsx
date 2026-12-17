@@ -1,113 +1,120 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import ZielbildForm from './ZielbildForm';
+import ZielbildPreviewTable from './ZielbildPreviewTable';
+
+function normalizeDescription(value) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    return {
+      be1: String(value.be1 ?? ''),
+      be2: String(value.be2 ?? ''),
+      be3: String(value.be3 ?? ''),
+      be4: String(value.be4 ?? ''),
+    };
+  }
+  return { be1: '', be2: '', be3: String(value ?? ''), be4: '' };
+}
 
 export default function ZielbildEditor({ zielbild = {}, onChange }) {
-  const [pendingDelete, setPendingDelete] = useState(null);
+  const [selectedCode, setSelectedCode] = useState(null);
+  const [searchCode, setSearchCode] = useState('');
   const [error, setError] = useState('');
-
   const entries = Object.entries(zielbild);
 
-  function updateEntry(oldCode, field, value) {
-    const next = {};
-    for (const [code, description] of entries) {
-      const nextCode = field === 'code' && code === oldCode ? String(value) : code;
-      if (field === 'description' && code === oldCode) {
-        next[nextCode] = String(value);
-      } else {
-        next[nextCode] = description;
-      }
-    }
+  const filteredEntries = useMemo(() => {
+    const query = searchCode.trim().toLocaleLowerCase();
+    if (!query) return entries;
+    return entries.filter(([code]) => code.toLocaleLowerCase().includes(query));
+  }, [entries, searchCode]);
 
-    if (field === 'code' && value !== oldCode && Object.hasOwn(zielbild, String(value))) {
+  const selectedEntry = selectedCode !== null && Object.hasOwn(zielbild, selectedCode)
+    ? [selectedCode, zielbild[selectedCode]]
+    : null;
+
+  function updateEntry(oldCode, field, value) {
+    const nextCode = field === 'code' ? String(value) : oldCode;
+    if (field === 'code' && nextCode !== oldCode && Object.hasOwn(zielbild, nextCode)) {
       setError('Dieser Code ist bereits vorhanden.');
       return;
     }
 
+    const next = {};
+    for (const [code, description] of entries) {
+      const codeToSave = code === oldCode ? nextCode : code;
+      const normalized = normalizeDescription(description);
+      if (code === oldCode && field !== 'code') normalized[field] = String(value);
+      next[codeToSave] = normalized;
+    }
+
     setError('');
     onChange(next);
+    if (field === 'code') setSelectedCode(nextCode);
   }
 
   function addEntry() {
     const numericCodes = entries.map(([code]) => Number(code)).filter(Number.isFinite);
     let nextCode = String(Math.max(200, ...numericCodes) + 1);
-    while (Object.hasOwn(zielbild, nextCode)) {
-      nextCode = String(Number(nextCode) + 1);
-    }
-    onChange({ ...zielbild, [nextCode]: '' });
+    while (Object.hasOwn(zielbild, nextCode)) nextCode = String(Number(nextCode) + 1);
+
+    onChange({ ...zielbild, [nextCode]: { be1: '', be2: '', be3: '', be4: '' } });
+    setSearchCode('');
+    setSelectedCode(nextCode);
     setError('');
   }
 
-  function removeEntry(code) {
+  function removeEntry() {
+    if (selectedCode === null) return;
     const next = { ...zielbild };
-    delete next[code];
+    delete next[selectedCode];
     onChange(next);
-    setPendingDelete(null);
+    setSelectedCode(null);
+    setError('');
+  }
+
+  function updateSelectedDescription(field, value) {
+    if (selectedCode !== null) updateEntry(selectedCode, field, value);
   }
 
   return (
     <section className="panel zielbild-panel">
       <div className="section-heading">
-        <h2>Zielbild bearbeiten</h2>
-        <span className="count-badge">{entries.length} Einträge</span>
+        <div>
+          <p className="eyebrow">NPK-DATEN</p>
+          <h2>Zielbilder bearbeiten</h2>
+        </div>
+        <span className="count-badge">{filteredEntries.length} / {entries.length} Codes</span>
       </div>
 
       <p className="zielbild-description">
-        Codes und Beschreibungen manuell bearbeiten. Der Code wird in der jeweiligen Aufgabe eingetragen.
+        Die Tabelle zeigt eine Vorschau aller Zielbilder. Eine Zeile auswählen, um BE1 bis BE4 zu bearbeiten.
       </p>
 
-      <div className="zielbild-list">
-        {entries.map(([code, description], index) => (
-          <div className="zielbild-entry" key={index}>
-            <div className="field zielbild-code-field">
-              <label htmlFor={`zielbild-code-${index}`}>Code</label>
-              <input
-                id={`zielbild-code-${index}`}
-                value={code}
-                onChange={event => updateEntry(code, 'code', event.target.value)}
-              />
-            </div>
-            <div className="field zielbild-text-field">
-              <label htmlFor={`zielbild-text-${index}`}>Beschreibung</label>
-              <input
-                id={`zielbild-text-${index}`}
-                value={String(description ?? '')}
-                onChange={event => updateEntry(code, 'description', event.target.value)}
-              />
-            </div>
-            <button
-              className="button button-delete zielbild-delete"
-              type="button"
-              aria-label={`Zielbild ${code} entfernen`}
-              onClick={() => setPendingDelete(code)}
-            >
-              Entfernen
-            </button>
-          </div>
-        ))}
-      </div>
+      <ZielbildPreviewTable
+        entries={filteredEntries}
+        selectedCode={selectedCode}
+        onSelect={code => {
+          setSelectedCode(code);
+          setError('');
+        }}
+        searchCode={searchCode}
+        onSearchChange={value => setSearchCode(value)}
+        onResetSearch={() => setSearchCode('')}
+        onAdd={addEntry}
+      />
 
-      {entries.length === 0 && <p className="empty-editor">Noch keine Zielbilder vorhanden.</p>}
       {error && <p className="zielbild-error" role="alert">{error}</p>}
 
-      <button className="button button-secondary" type="button" onClick={addEntry}>
-        + Zielbild hinzufügen
-      </button>
-
-      {pendingDelete !== null && (
-        <div className="dialog-backdrop" onMouseDown={event => {
-          if (event.target === event.currentTarget) setPendingDelete(null);
-        }}>
-          <section className="app-dialog" role="alertdialog" aria-modal="true">
-            <div className="dialog-icon dialog-icon-warning" aria-hidden="true">?</div>
-            <div className="dialog-content">
-              <h2>Zielbild entfernen?</h2>
-              <p>Der Eintrag mit dem Code „{pendingDelete}“ wird aus dem JSON entfernt. Zugeordnete Aufgaben behalten ihren Code.</p>
-            </div>
-            <div className="dialog-actions">
-              <button className="button button-secondary" type="button" onClick={() => setPendingDelete(null)}>Abbrechen</button>
-              <button className="button button-delete" type="button" onClick={() => removeEntry(pendingDelete)}>Entfernen</button>
-            </div>
-          </section>
-        </div>
+      {selectedEntry ? (
+        <ZielbildForm
+          code={selectedEntry[0]}
+          description={normalizeDescription(selectedEntry[1])}
+          onChange={updateSelectedDescription}
+          onCodeChange={value => updateEntry(selectedEntry[0], 'code', value)}
+          onRemove={removeEntry}
+        />
+      ) : (
+        <p className="empty-editor zielbild-no-selection">
+          Ein Zielbild in der Tabelle auswählen, um das Bearbeitungsformular zu öffnen.
+        </p>
       )}
     </section>
   );
