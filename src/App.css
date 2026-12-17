@@ -1348,3 +1348,28 @@ body {
     width: 100%;
   }
 }
+
+
+/* Extend the light-blue Zielbild area across the code, descriptions, and remove action. */
+.zielbild-entry {
+  background: #eaf0f8;
+  border-color: #cbd6e5;
+}
+
+.zielbild-entry-heading {
+  background: #eaf0f8;
+  border-bottom-color: #d3deec;
+}
+
+.zielbild-fields {
+  background: #eaf0f8;
+}
+
+.zielbild-description-field {
+  background: #f4f7fc;
+}
+
+.zielbild-entry-footer {
+  background: #eaf0f8;
+  border-top-color: #d3deec;
+}
