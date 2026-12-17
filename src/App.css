@@ -1320,3 +1320,31 @@ body {
     padding: 12px;
   }
 }
+
+/* Zielbild fields follow the code vertically; remove the complete card at the bottom. */
+.zielbild-fields {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.zielbild-description-field textarea {
+  min-height: 82px;
+}
+
+.zielbild-entry-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 13px 16px;
+  border-top: 1px solid #e1e6ee;
+  background: #fafbfd;
+}
+
+@media (max-width: 600px) {
+  .zielbild-entry-footer {
+    padding: 12px;
+  }
+
+  .zielbild-entry-footer .button {
+    width: 100%;
+  }
+}
