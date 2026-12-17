@@ -1084,63 +1084,60 @@ body {
 }
 
 
-/* Manual Zielbild code and description editor. */
-.zielbild-panel {
-  padding: 22px;
-  margin-bottom: 20px;
-}
-
-.zielbild-description {
-  margin: -5px 0 17px;
-  color: #647084;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.zielbild-list {
+/* Official NPK Zielbild structure: one code with four independent description fields. */
+.zielbild-entry {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 17px;
-}
-
-.zielbild-entry {
-  display: grid;
-  grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 12px;
-  padding: 13px;
+  align-items: stretch;
+  gap: 14px;
+  padding: 16px;
   border: 1px solid #e4e8ef;
   border-radius: 12px;
   background: #fafbfc;
 }
 
-.zielbild-error {
-  margin: 0 0 12px;
-  color: #a12c2c;
-  font-size: 13px;
+.zielbild-entry-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.zielbild-delete {
-  min-height: 42px;
-  padding: 9px 13px;
+.zielbild-code-field {
+  width: min(100%, 220px);
 }
 
-@media (max-width: 600px) {
-  .zielbild-panel {
-    padding: 16px;
-  }
+.zielbild-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
 
-  .zielbild-entry {
-    grid-template-columns: 1fr 1fr;
-  }
+.zielbild-description-field textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 11px 12px;
+  border: 1px solid #d7dee8;
+  border-radius: 9px;
+  background: #fff;
+  color: #172f50;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
 
-  .zielbild-text-field {
-    grid-column: span 2;
-  }
+.zielbild-description-field textarea:focus {
+  outline: 2px solid #8bb5e8;
+  outline-offset: 1px;
+}
 
-  .zielbild-delete {
-    grid-column: span 2;
-    width: 100%;
-  }
+@media (max-width: 700px) {
+  .zielbild-fields { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 460px) {
+  .zielbild-entry-heading { align-items: stretch; flex-direction: column; }
+  .zielbild-code-field { width: 100%; }
+  .zielbild-delete { width: 100%; }
 }
