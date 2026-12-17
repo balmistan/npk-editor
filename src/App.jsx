@@ -333,14 +333,14 @@ function App() {
     if (activities.length <= 1) {
       setDialog({
         title: 'Aufgabe kann nicht entfernt werden',
-        message: 'Die letzte verbleibende Aufgabe einer Tabelle kann nicht gelöscht werden. Füge zuerst eine weitere Aktivität hinzu.',
+        message: 'Die letzte verbleibende Aufgabe einer Tabelle kann nicht gelöscht werden. Zuerst eine weitere Aufgabe hinzufügen.',
         alertOnly: true,
       });
       return;
     }
 
     setDialog({
-      title: 'Aktivität entfernen?',
+      title: 'Aufgabe entfernen?',
       message: 'Möchtest du die ausgewählte Aufgabe wirklich löschen?',
       confirmLabel: 'Entfernen',
       onConfirm: () => {
@@ -417,7 +417,7 @@ function App() {
 
     setDialog({
       title: 'Tabelle löschen?',
-      message: 'Möchtest du die ausgewählte Tabelle wirklich löschen? Alle enthaltenen Aktivitäten gehen dabei verloren.',
+      message: 'Möchtest du die ausgewählte Tabelle wirklich löschen? Alle enthaltenen Aufgaben gehen dabei verloren.',
       confirmLabel: 'Tabelle löschen',
       onConfirm: () => {
         const nextData = cloneData(data);
@@ -651,7 +651,7 @@ function App() {
             )}
 
             {!selectedActivity ? (
-              <p className="empty-editor">Wähle oben eine Aufgabe aus, um sie hier zu bearbeiten.</p>
+              <p className="empty-editor">Oben eine Aufgabe auswählen, um sie zu bearbeiten.</p>
             ) : (
               <ActivityEditor
                 key={`${selectedDay}-${selectedTable}-${selectedActivity.index}`}
