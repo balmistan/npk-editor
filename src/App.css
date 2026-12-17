@@ -1587,3 +1587,17 @@ body {
     width: 100%;
   }
 }
+
+/* Clamp preview text inside the cell without changing native table layout. */
+.zielbild-preview-table td {
+  display: table-cell;
+  overflow: hidden;
+}
+
+.zielbild-preview-cell {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
