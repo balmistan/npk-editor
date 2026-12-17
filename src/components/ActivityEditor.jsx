@@ -24,7 +24,7 @@ export default function ActivityEditor({ row, onChange }) {
       </div>
 
       <div className="field field-wide">
-        <label htmlFor="edit-description">Aktivität / Beschreibung</label>
+        <label htmlFor="edit-description">Aufgabe / Beschreibung</label>
         <input id="edit-description" value={row[1] ?? ''} onChange={event => onChange(1, event.target.value)} />
       </div>
 
@@ -52,7 +52,7 @@ export default function ActivityEditor({ row, onChange }) {
       </div>
 
       <div className="field">
-        <label htmlFor="edit-code">Tätigkeitscode</label>
+        <label htmlFor="edit-code">Aufgabencode</label>
         <input id="edit-code" value={String(row[4] ?? '')} onChange={event => onChange(4, event.target.value)} />
       </div>
     </div>
