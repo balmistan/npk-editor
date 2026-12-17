@@ -7,14 +7,14 @@ function wochenplanSinglePagePlugin() {
   const wochenplanHtml = readFileSync(resolve(process.cwd(), 'public/Wochenplan.html'), 'utf8')
   const wochenplanCss = readFileSync(resolve(process.cwd(), 'public/css/wochenplan.css'), 'utf8')
   const wochenplanJs = readFileSync(resolve(process.cwd(), 'public/js/wochenplan.js'), 'utf8')
-  const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\\s\\S]*?)<\\/body>/i)
+  const bodyMatch = wochenplanHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
 
   if (!bodyMatch) {
     throw new Error('The Wochenplan viewer HTML does not contain a body element.')
   }
 
   const viewerMarkup = bodyMatch[1].replace(
-    /<script\\b[^>]*src=["'][^"']*wochenplan\\.js["'][^>]*>\\s*<\\/script>/i,
+    /<script\b[^>]*src=["'][^"']*wochenplan\.js["'][^>]*>\s*<\/script>/i,
     ''
   )
 
@@ -42,7 +42,7 @@ function wochenplanSinglePagePlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const styles = `<style id="wochenplan-viewer-styles" media="not all">\\n${wochenplanCss}\\n</style>`
+        const styles = `<style id="wochenplan-viewer-styles" media="not all">\n${wochenplanCss}\n</style>`
         const viewer = `<div id="wochenplan-viewer" hidden>${viewerMarkup}</div>
 <script>
 (() => {
@@ -64,7 +64,7 @@ function wochenplanSinglePagePlugin() {
 </script>`
 
         return html
-          .replace('</head>', `${styles}\\n</head>`)
+          .replace('</head>', `${styles}\n</head>`)
           .replace('<!-- Wochenplan_VIEWER -->', viewer)
       },
     },
