@@ -65,7 +65,9 @@ export default function ZielbildPreviewTable({
                   <th scope="row">{code}</th>
                   {PREVIEW_FIELDS.map(field => (
                     <td key={field.key} title={String(description[field.key] ?? '')}>
-                      {String(description[field.key] ?? '') || <span className="zielbild-preview-empty">–</span>}
+                      <span className="zielbild-preview-cell">
+                        {String(description[field.key] ?? '') || <span className="zielbild-preview-empty">–</span>}
+                      </span>
                     </td>
                   ))}
                 </tr>
