@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 const DESCRIPTION_FIELDS = [
   { key: 'be1', label: 'BE1 – Kategorie' },
@@ -22,7 +22,13 @@ function normalizeDescription(value) {
 export default function ZielbildEditor({ zielbild = {}, onChange }) {
   const [pendingDelete, setPendingDelete] = useState(null);
   const [error, setError] = useState('');
+  const [searchCode, setSearchCode] = useState('');
   const entries = Object.entries(zielbild);
+  const filteredEntries = useMemo(() => {
+    const query = searchCode.trim().toLocaleLowerCase();
+    if (!query) return entries;
+    return entries.filter(([code]) => code.toLocaleLowerCase().includes(query));
+  }, [entries, searchCode]);
 
   function updateEntry(oldCode, field, value) {
     const nextCode = field === 'code' ? String(value) : oldCode;
@@ -47,6 +53,7 @@ export default function ZielbildEditor({ zielbild = {}, onChange }) {
     let nextCode = String(Math.max(200, ...numericCodes) + 1);
     while (Object.hasOwn(zielbild, nextCode)) nextCode = String(Number(nextCode) + 1);
     onChange({ ...zielbild, [nextCode]: { be1: '', be2: '', be3: '', be4: '' } });
+    setSearchCode('');
     setError('');
   }
 
@@ -64,16 +71,33 @@ export default function ZielbildEditor({ zielbild = {}, onChange }) {
           <p className="eyebrow">NPK-DATEN</p>
           <h2>Zielbilder bearbeiten</h2>
         </div>
-        <span className="count-badge">{entries.length} Einträge</span>
+        <span className="count-badge">{filteredEntries.length} / {entries.length} Codes</span>
       </div>
 
       <p className="zielbild-description">
-        Zielbild-Codes werden manuell in der jeweiligen Aufgabe eingetragen.
-        Jedes Zielbild enthält die vier Beschreibungsfelder aus der offiziellen NPK-Datenstruktur.
+        Jeder Code bildet eine eigene Einheit mit den vier Beschreibungsfeldern aus der offiziellen NPK-Datenstruktur.
       </p>
 
+      <div className="zielbild-search">
+        <label htmlFor="zielbild-code-search">Code suchen</label>
+        <div className="zielbild-search-control">
+          <input
+            id="zielbild-code-search"
+            type="search"
+            value={searchCode}
+            placeholder="Code eingeben, z. B. F2"
+            onChange={event => setSearchCode(event.target.value)}
+          />
+          {searchCode && (
+            <button className="button button-secondary" type="button" onClick={() => setSearchCode('')}>
+              Zurücksetzen
+            </button>
+          )}
+        </div>
+      </div>
+
       <div className="zielbild-list">
-        {entries.map(([code, value]) => {
+        {filteredEntries.map(([code, value]) => {
           const description = normalizeDescription(value);
           return (
             <article className="zielbild-entry" key={code}>
@@ -98,7 +122,7 @@ export default function ZielbildEditor({ zielbild = {}, onChange }) {
 
               <div className="zielbild-fields">
                 {DESCRIPTION_FIELDS.map(field => (
-                  <div className="field zielbild-description-field" key={field.key}>
+                  <div className={`field zielbild-description-field zielbild-field-${field.key}`} key={field.key}>
                     <label htmlFor={`zielbild-${code}-${field.key}`}>{field.label}</label>
                     <textarea
                       id={`zielbild-${code}-${field.key}`}
@@ -115,6 +139,9 @@ export default function ZielbildEditor({ zielbild = {}, onChange }) {
       </div>
 
       {entries.length === 0 && <p className="empty-editor">Noch keine Zielbilder vorhanden.</p>}
+      {entries.length > 0 && filteredEntries.length === 0 && (
+        <p className="empty-editor">Kein Zielbild-Code für „{searchCode}“ gefunden.</p>
+      )}
       {error && <p className="zielbild-error" role="alert">{error}</p>}
 
       <button className="button button-secondary" type="button" onClick={addEntry}>
