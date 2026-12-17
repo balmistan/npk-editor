@@ -55,20 +55,20 @@ export default function ZielbildEditor({ zielbild = {}, onChange }) {
       </p>
 
       <div className="zielbild-list">
-        {entries.map(([code, description]) => (
-          <div className="zielbild-entry" key={code}>
+        {entries.map(([code, description], index) => (
+          <div className="zielbild-entry" key={index}>
             <div className="field zielbild-code-field">
-              <label htmlFor={`zielbild-code-${code}`}>Code</label>
+              <label htmlFor={`zielbild-code-${index}`}>Code</label>
               <input
-                id={`zielbild-code-${code}`}
+                id={`zielbild-code-${index}`}
                 value={code}
                 onChange={event => updateEntry(code, 'code', event.target.value)}
               />
             </div>
             <div className="field zielbild-text-field">
-              <label htmlFor={`zielbild-text-${code}`}>Beschreibung</label>
+              <label htmlFor={`zielbild-text-${index}`}>Beschreibung</label>
               <input
-                id={`zielbild-text-${code}`}
+                id={`zielbild-text-${index}`}
                 value={String(description ?? '')}
                 onChange={event => updateEntry(code, 'description', event.target.value)}
               />
