@@ -332,8 +332,8 @@ function App() {
 
     if (activities.length <= 1) {
       setDialog({
-        title: 'Aktivität kann nicht entfernt werden',
-        message: 'Die letzte verbleibende Aktivität einer Tabelle kann nicht gelöscht werden. Füge zuerst eine weitere Aktivität hinzu.',
+        title: 'Aufgabe kann nicht entfernt werden',
+        message: 'Die letzte verbleibende Aufgabe einer Tabelle kann nicht gelöscht werden. Füge zuerst eine weitere Aktivität hinzu.',
         alertOnly: true,
       });
       return;
@@ -341,7 +341,7 @@ function App() {
 
     setDialog({
       title: 'Aktivität entfernen?',
-      message: 'Möchtest du die ausgewählte Aktivität wirklich löschen?',
+      message: 'Möchtest du die ausgewählte Aufgabe wirklich löschen?',
       confirmLabel: 'Entfernen',
       onConfirm: () => {
         const nextData = cloneData(data);
@@ -350,7 +350,7 @@ function App() {
         updateJsonText(nextData);
         setSelectedRow(null);
         setHasUnsavedChanges(true);
-        setStatus('Aktivität gelöscht. Änderung noch nicht lokal gespeichert.');
+        setStatus('Aufgabe gelöscht. Änderung noch nicht lokal gespeichert.');
       },
     });
     return;
@@ -369,7 +369,7 @@ function App() {
     updateJsonText(nextData);
     setSelectedRow(newIndex);
     setHasUnsavedChanges(true);
-    setStatus('Neue Aktivität wurde direkt über der ausgewählten Zeile eingefügt. Bitte ausfüllen und lokal speichern.');
+    setStatus('Neue Aufgabe wurde direkt über der ausgewählten Zeile eingefügt. Bitte ausfüllen und lokal speichern.');
   }
 
   function handleAddActivityAfterSelected() {
@@ -385,7 +385,7 @@ function App() {
     updateJsonText(nextData);
     setSelectedRow(newIndex);
     setHasUnsavedChanges(true);
-    setStatus('Neue Aktivität wurde direkt unter der ausgewählten Zeile eingefügt. Bitte ausfüllen und lokal speichern.');
+    setStatus('Neue Aufgabe wurde direkt unter der ausgewählten Zeile eingefügt. Bitte ausfüllen und lokal speichern.');
   }
 
   function handleAddTable() {
@@ -631,7 +631,7 @@ function App() {
             <div className="section-heading">
               <div>
                 <p className="eyebrow">BEARBEITUNG</p>
-                <h2>Aktivität ändern</h2>
+                <h2>Aufgabe bearbeiten</h2>
               </div>
               {selectedActivity && <span className="selected-indicator">Zeile ausgewählt</span>}
             </div>
@@ -651,7 +651,7 @@ function App() {
             )}
 
             {!selectedActivity ? (
-              <p className="empty-editor">Wähle oben eine Aktivität aus, um sie hier zu bearbeiten.</p>
+              <p className="empty-editor">Wähle oben eine Aufgabe aus, um sie hier zu bearbeiten.</p>
             ) : (
               <ActivityEditor
                 key={`${selectedDay}-${selectedTable}-${selectedActivity.index}`}
