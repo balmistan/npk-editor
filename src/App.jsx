@@ -8,6 +8,7 @@ import DaySelector from './components/DaySelector';
 import TableSelector from './components/TableSelector';
 import ActivityTable from './components/ActivityTable';
 import ActivityEditor from './components/ActivityEditor';
+import ZielbildEditor from './components/ZielbildEditor';
 import FileActions from './components/FileActions';
 import VersionList from './components/VersionList';
 import JsonEditorPanel from './components/JsonEditorPanel';
@@ -303,6 +304,17 @@ function App() {
     updateJsonText(nextData);
     setHasUnsavedChanges(true);
     setStatus('Änderung übernommen. Noch nicht gespeichert.');
+  }
+
+  function updateZielbild(nextZielbild) {
+    if (!data) return;
+
+    const nextData = cloneData(data);
+    nextData.zielbild = nextZielbild;
+    setData(nextData);
+    updateJsonText(nextData);
+    setHasUnsavedChanges(true);
+    setStatus('Zielbild geändert. Noch nicht gespeichert.');
   }
 
   async function handleSave() {
@@ -660,6 +672,11 @@ function App() {
               />
             )}
           </section>
+
+          <ZielbildEditor
+            zielbild={data.zielbild ?? {}}
+            onChange={updateZielbild}
+          />
 
           <section className="bottom-actions">
             <button className="button button-secondary" onClick={() => setShowJsonEditor(value => !value)}>
