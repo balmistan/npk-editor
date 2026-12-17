@@ -110,14 +110,6 @@ export default function ZielbildEditor({ zielbild = {}, onChange }) {
                     onChange={event => updateEntry(code, 'code', event.target.value)}
                   />
                 </div>
-                <button
-                  className="button button-delete zielbild-delete"
-                  type="button"
-                  aria-label={`Zielbild ${code} entfernen`}
-                  onClick={() => setPendingDelete(code)}
-                >
-                  Entfernen
-                </button>
               </div>
 
               <div className="zielbild-fields">
@@ -132,6 +124,16 @@ export default function ZielbildEditor({ zielbild = {}, onChange }) {
                     />
                   </div>
                 ))}
+              </div>
+
+              <div className="zielbild-entry-footer">
+                <button
+                  className="button button-delete"
+                  type="button"
+                  onClick={() => setPendingDelete(code)}
+                >
+                  Zielbild entfernen
+                </button>
               </div>
             </article>
           );
@@ -156,11 +158,11 @@ export default function ZielbildEditor({ zielbild = {}, onChange }) {
             <div className="dialog-icon dialog-icon-warning" aria-hidden="true">?</div>
             <div className="dialog-content">
               <h2>Zielbild entfernen?</h2>
-              <p>Der Eintrag mit dem Code „{pendingDelete}“ wird aus dem JSON entfernt. Zugeordnete Aufgaben behalten ihren Code.</p>
+              <p>Der gesamte Eintrag mit dem Code „{pendingDelete}“ einschließlich BE1 bis BE4 wird aus dem JSON entfernt. Zugeordnete Aufgaben behalten ihren Code.</p>
             </div>
             <div className="dialog-actions">
               <button className="button button-secondary" type="button" onClick={() => setPendingDelete(null)}>Abbrechen</button>
-              <button className="button button-delete" type="button" onClick={() => removeEntry(pendingDelete)}>Entfernen</button>
+              <button className="button button-delete" type="button" onClick={() => removeEntry(pendingDelete)}>Zielbild entfernen</button>
             </div>
           </section>
         </div>
