@@ -56,6 +56,29 @@ export function normalizePlanData(source) {
   }
   delete data.bahnhof_ort;
 
+  // Migrate legacy single-string Zielbilder to the official four-field NPK structure.
+  if (data.zielbild && typeof data.zielbild === 'object' && !Array.isArray(data.zielbild)) {
+    data.zielbild = Object.fromEntries(
+      Object.entries(data.zielbild).map(([code, value]) => {
+        if (value && typeof value === 'object' && !Array.isArray(value)) {
+          return [code, {
+            be1: String(value.be1 ?? ''),
+            be2: String(value.be2 ?? ''),
+            be3: String(value.be3 ?? ''),
+            be4: String(value.be4 ?? ''),
+          }];
+        }
+
+        return [code, {
+          be1: '',
+          be2: '',
+          be3: String(value ?? ''),
+          be4: '',
+        }];
+      })
+    );
+  }
+
   for (const day of DAYS) {
     const tables = data?.[day.key];
     if (!Array.isArray(tables)) continue;
