@@ -25,12 +25,12 @@ jobs:
 
       - name: Prepare SSH
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.THEORY7_SSH_PRIVATE_KEY }}
+          SSH_PRIVATE_KEY_B64: ${{ secrets.THEORY7_SSH_PRIVATE_KEY_B64 }}
           SSH_HOST: ${{ secrets.THEORY7_SSH_HOST }}
           SSH_PORT: ${{ secrets.THEORY7_SSH_PORT }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/theory7_key
+          printf '%s' "$SSH_PRIVATE_KEY_B64" | base64 --decode > ~/.ssh/theory7_key
           chmod 600 ~/.ssh/theory7_key
           ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
