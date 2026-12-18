@@ -1,0 +1,43 @@
+name: Deploy to Theory7
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download production build
+        uses: actions/download-artifact@v4
+        with:
+          name: wochenplan-editor-dist
+          path: dist
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Prepare SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.THEORY7_SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.THEORY7_SSH_HOST }}
+          SSH_PORT: ${{ secrets.THEORY7_SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/theory7_key
+          chmod 600 ~/.ssh/theory7_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy dist to Theory7
+        env:
+          SSH_HOST: ${{ secrets.THEORY7_SSH_HOST }}
+          SSH_USER: ${{ secrets.THEORY7_SSH_USER }}
+          SSH_PORT: ${{ secrets.THEORY7_SSH_PORT }}
+        run: |
+          scp -i ~/.ssh/theory7_key -P "$SSH_PORT" -r dist/. "$SSH_USER@$SSH_HOST:/domains/balmistan.de/public_html/"
